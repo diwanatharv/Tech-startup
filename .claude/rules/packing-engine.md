@@ -48,10 +48,12 @@ def pack(items: list[Item], container: Container) -> PackResult:
 - Positive X = length, Y = width, Z = height.
 - Units: centimetres everywhere. No inch support in Phase A.
 
-## Containers (preset dimensions, cm)
+## Containers (preset internal dimensions, cm)
 - `20ft_standard`: 589 × 234 × 239
 - `40ft_standard`: 1203 × 234 × 239
 - `40ft_hc`: 1203 × 234 × 269
+- `40ft_reefer`: 1157 × 228 × 222  (smaller internal due to insulation; weight limit ignored Phase A)
+- `40ft_open_top`: 1203 × 234 × 229  (capped height; overheight cargo Phase B)
 
 ## Benchmark targets (M1 Mac)
 - 100 items: < 100 ms

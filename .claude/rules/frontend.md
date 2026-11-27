@@ -12,7 +12,7 @@
 - Libraries: `@react-three/fiber` + `@react-three/drei`.
 - Wrap `<Canvas>` in an `ErrorBoundary`. WebGL can fail.
 - Fallback: static image + copy "3D view requires WebGL; your browser does not support it."
-- Camera: isometric default, `OrbitControls` on.
+- Camera: `PerspectiveCamera` with low FOV (≈ 35°) for a near-isometric look (true `OrthographicCamera` loses depth cues on long containers). `OrbitControls` on. See `specs/001-container-calculator-design.md` §6 for the full setup.
 - Instancing (`<Instances>`) for >50 boxes. Hitting DOM-per-box above ~200 boxes drops frames.
 - Box colors: distinct hues per layer (HSL rotation by layer index).
 
