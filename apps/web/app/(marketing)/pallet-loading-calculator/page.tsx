@@ -3,7 +3,7 @@ import { FaqStructuredData, LandingShell } from "@/components/landing/landing-sh
 import { planTruck } from "@/lib/truck-engine";
 import { PALLET_PRESETS, TRUCK_PRESETS } from "@/lib/presets";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const URL = `${SITE}/pallet-loading-calculator`;
 const TITLE = "Pallet Loading Calculator — LDM, Floor Rows, 3D Plan";
 const DESCRIPTION =

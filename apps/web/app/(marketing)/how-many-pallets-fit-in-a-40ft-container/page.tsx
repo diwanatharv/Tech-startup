@@ -3,7 +3,7 @@ import { FaqStructuredData, LandingShell } from "@/components/landing/landing-sh
 import { planTruck } from "@/lib/truck-engine";
 import { CONTAINER_PRESETS, type SpacePreset } from "@/lib/presets";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const URL = `${SITE}/how-many-pallets-fit-in-a-40ft-container`;
 const TITLE = "How Many Pallets Fit in a 40 ft Container? Live Answer";
 const DESCRIPTION =

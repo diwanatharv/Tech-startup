@@ -3,7 +3,7 @@ import { FaqStructuredData, LandingShell } from "@/components/landing/landing-sh
 import { planPallet } from "@/lib/pallet-engine";
 import { PALLET_PRESETS } from "@/lib/presets";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const URL = `${SITE}/pallet-configuration-calculator`;
 const TITLE = "Pallet Configuration Calculator — Ti × Hi Boxes Per Pallet";
 const DESCRIPTION =

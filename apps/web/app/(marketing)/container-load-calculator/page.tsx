@@ -5,7 +5,7 @@ import { WaitlistCapture } from "@/components/calculator/waitlist-capture";
 import { strings } from "@/lib/strings";
 import { parseUrlState } from "@/lib/url-state";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const PAGE_URL = `${SITE}/container-load-calculator`;
 const TITLE = "Container Load Calculator — 20 ft & 40 ft 3D Load Plan";
 const DESCRIPTION =
