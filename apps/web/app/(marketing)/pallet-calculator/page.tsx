@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PalletIsland } from "./pallet-island";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const PAGE_URL = `${SITE}/pallet-calculator`;
 const TITLE = "Pallet Calculator — Ti × Hi, Boxes Per Pallet, 3D Preview";
 const DESCRIPTION =

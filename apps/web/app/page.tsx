@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 
 export const metadata: Metadata = {
   title: {

@@ -3,7 +3,7 @@ import { TruckIsland } from "./truck-island";
 import type { TruckFormValue } from "@/components/calculator/truck-form";
 import type { TruckPresetId } from "@/lib/presets";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const PAGE_URL = `${SITE}/truck-load-calculator`;
 const TITLE = "Truck Load Calculator — US & EU Trucks, LDM, 3D Fit";
 const DESCRIPTION =

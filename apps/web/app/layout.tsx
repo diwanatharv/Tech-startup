@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { archivo, plexMono, plexSans } from "./fonts";
 import "./globals.css";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
