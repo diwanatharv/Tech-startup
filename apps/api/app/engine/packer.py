@@ -16,37 +16,87 @@ from app.models import Container, Item, PackResult, Placement
 MAX_RETURNED_PLACEMENTS = 20000
 
 
-def pack(items: list[Item], container: Container) -> PackResult:
-    """Pack items into container. Volume-based fit; no weight constraints in Phase A."""
+def pack(
+    items: list[Item],
+    container: Container,
+    max_weight_kg: float | None = None,
+) -> PackResult:
+    """Pack items into container.
+
+    - Volume-based fit for every item.
+    - If `max_weight_kg` is set AND every item carries a `weight`, the engine
+      caps `fitted_count` so total weight stays within the limit.
+    - Single-SKU takes the fast grid path; multi-SKU falls back to py3dbp.
+    """
     if len(items) == 1:
-        return _grid_pack(items[0], container)
-    return _py3dbp_pack(items, container)
+        return _grid_pack(items[0], container, max_weight_kg)
+    return _py3dbp_pack(items, container, max_weight_kg)
 
 
-def _grid_pack(item: Item, container: Container) -> PackResult:
+U_PER_CM = 10000  # micrometres per centimetre; 1 cm = 10 000 µm exactly
+U_PER_INCH = 25400  # 1 in = 25 400 µm exactly (per NIST definition)
+
+
+def _to_u(cm: float) -> int:
+    """Scale cm → micrometres (int). All geometry runs in this unit."""
+    return round(cm * U_PER_CM)
+
+
+def _from_u(u: int) -> float:
+    """Inverse of `_to_u`; round-trip stable to 4 decimal places of cm."""
+    return u / U_PER_CM
+
+
+def _round_half_up_2dp(numerator: int, denominator: int) -> float:
+    """Round `numerator * 100 / denominator` to 2 dp using round-half-up.
+
+    Both engines use the same explicit rule — integer arithmetic only — so
+    the 2-dp display value is identical byte-for-byte across platforms.
+    """
+    # Compute floor((num * 100 * 100 + denom // 2) / denom) ÷ 100 — i.e.
+    # round-half-up at the 0.01 digit.
+    scaled = numerator * 10000  # 100 (for %) × 100 (for 2 dp)
+    scaled_rounded = (scaled + denominator // 2) // denominator
+    return scaled_rounded / 100
+
+
+def _grid_pack(
+    item: Item,
+    container: Container,
+    max_weight_kg: float | None = None,
+) -> PackResult:
     """Uniform single-SKU grid pack.
 
-    Tries two horizontal orientations (rotation 0 and 90 around the vertical
-    axis) and keeps the one that fits more units. Vertical stacking only —
-    sufficient for Phase A (no rotation around horizontal axes).
+    All geometry is in integer micrometres (1 cm = 10 000 µm; 1 in = 25 400 µm
+    exactly). Fitted/placement counts and coordinates are computed exactly;
+    the final cm values are emitted by dividing by 10 000. Keeps the TS port
+    bit-identical with no float drift and lets inch values round-trip exactly.
     """
-    container_volume = container.l * container.w * container.h
+    CL, CW, CH = _to_u(container.l), _to_u(container.w), _to_u(container.h)
+    IL, IW, IH = _to_u(item.l), _to_u(item.w), _to_u(item.h)
+    container_volume_u = CL * CW * CH  # µm cubed
 
-    def grid_for(eff_l: float, eff_w: float) -> tuple[int, int, int]:
-        nx = int(container.l // eff_l) if eff_l > 0 else 0
-        ny = int(container.w // eff_w) if eff_w > 0 else 0
-        nz = int(container.h // item.h) if item.h > 0 else 0
+    def grid_for(eff_l_u: int, eff_w_u: int) -> tuple[int, int, int]:
+        nx = CL // eff_l_u if eff_l_u > 0 else 0
+        ny = CW // eff_w_u if eff_w_u > 0 else 0
+        nz = CH // IH if IH > 0 else 0
         return nx, ny, nz
 
     cand = [
-        (0, item.l, item.w, grid_for(item.l, item.w)),
-        (90, item.w, item.l, grid_for(item.w, item.l)),
+        (0, IL, IW, grid_for(IL, IW)),
+        (90, IW, IL, grid_for(IW, IL)),
     ]
+    # Stable sort — rotation 0 wins on capacity ties.
     cand.sort(key=lambda c: c[3][0] * c[3][1] * c[3][2], reverse=True)
-    rotation, eff_l, eff_w, (nx, ny, nz) = cand[0]
+    rotation, eff_l_u, eff_w_u, (nx, ny, nz) = cand[0]
 
     capacity = nx * ny * nz
     fitted_count = min(item.qty, capacity)
+    # Weight cap: if both a per-unit weight and a payload limit exist, clamp
+    # fitted_count to what fits under the limit. Truncate down (never over).
+    if max_weight_kg is not None and item.weight is not None and item.weight > 0:
+        weight_cap = int(max_weight_kg // item.weight)
+        fitted_count = min(fitted_count, weight_cap)
 
     placements: list[Placement] = []
     remaining = fitted_count
@@ -64,20 +114,26 @@ def _grid_pack(item: Item, container: Container) -> PackResult:
                     placements.append(
                         Placement(
                             item_name=item.name,
-                            x=ix * eff_l,
-                            y=iy * eff_w,
-                            z=iz * item.h,
-                            l=eff_l,
-                            w=eff_w,
-                            h=item.h,
+                            x=_from_u(ix * eff_l_u),
+                            y=_from_u(iy * eff_w_u),
+                            z=_from_u(iz * IH),
+                            l=_from_u(eff_l_u),
+                            w=_from_u(eff_w_u),
+                            h=_from_u(IH),
                             rotation=rotation,  # type: ignore[arg-type]
                         )
                     )
                 remaining -= 1
 
-    used_volume = fitted_count * item.l * item.w * item.h
+    # Display-only: `utilization_pct` is used by the UI, not by packing
+    # decisions. Compute `used * 100 / container` as an exact integer scaled
+    # by 10 000 (so 2 dp is preserved), then round half up.
+    unit_volume_u = IL * IW * IH
+    used_volume_u = fitted_count * unit_volume_u
     utilization = (
-        round((used_volume / container_volume) * 100, 2) if container_volume > 0 else 0.0
+        _round_half_up_2dp(used_volume_u, container_volume_u)
+        if container_volume_u > 0
+        else 0.0
     )
 
     return PackResult(
@@ -89,7 +145,11 @@ def _grid_pack(item: Item, container: Container) -> PackResult:
     )
 
 
-def _py3dbp_pack(items: list[Item], container: Container) -> PackResult:
+def _py3dbp_pack(
+    items: list[Item],
+    container: Container,
+    max_weight_kg: float | None = None,
+) -> PackResult:
     """Multi-SKU fallback. Slower; limited to API-level 50-SKU requests."""
     packer = Packer()
     bin_ = Bin(
@@ -97,7 +157,7 @@ def _py3dbp_pack(items: list[Item], container: Container) -> PackResult:
         width=container.l,
         height=container.w,
         depth=container.h,
-        max_weight=1_000_000_000,
+        max_weight=(max_weight_kg if max_weight_kg is not None else 1_000_000_000),
     )
     packer.add_bin(bin_)
 
@@ -109,7 +169,7 @@ def _py3dbp_pack(items: list[Item], container: Container) -> PackResult:
                     width=item.l,
                     height=item.w,
                     depth=item.h,
-                    weight=1,
+                    weight=(item.weight if item.weight is not None else 1),
                 )
             )
 

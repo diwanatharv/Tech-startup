@@ -1,0 +1,64 @@
+name: deploy-web
+
+# Deploys apps/web to Cloudflare Pages on push to main. The free-tier flow
+# per the brief (§4). Set these repo secrets before enabling:
+#
+#   CLOUDFLARE_ACCOUNT_ID     — from Cloudflare dashboard → Workers & Pages
+#   CLOUDFLARE_API_TOKEN      — scoped token: Account.Cloudflare Pages:Edit
+#   NEXT_PUBLIC_API_BASE      — e.g. https://api.loadplot.com
+#   NEXT_PUBLIC_SITE_URL      — e.g. https://loadplot.com
+#
+# Project name in Cloudflare Pages must be `loadplot` (edit `projectName` if not).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "packages/engine/**"
+      - "packages/types/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-pages
+      url: https://loadplot.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build web
+        run: pnpm --filter web build
+        env:
+          NEXT_PUBLIC_API_BASE: ${{ secrets.NEXT_PUBLIC_API_BASE }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ secrets.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # `.vercel/output/static` is Next's static export when applicable;
+          # for dynamic pages we rely on Cloudflare's Next on Pages adapter.
+          command: pages deploy apps/web/.next --project-name=loadplot --branch=main

@@ -1,0 +1,119 @@
+name: deploy-api
+
+# Builds the FastAPI image, pushes to GitHub Container Registry, then deploys
+# to Google Cloud Run. Free-tier plan per the brief (§4). Set these repo
+# secrets and variables before enabling:
+#
+#   secrets.GCP_SA_KEY          — JSON key for a service account with
+#                                 "Cloud Run Admin" + "Artifact Registry
+#                                 Writer" + "Service Account User"
+#   vars.GCP_PROJECT_ID         — e.g. loadplot-prod
+#   vars.GCP_REGION             — e.g. us-east1
+#   vars.CLOUD_RUN_SERVICE      — e.g. loadplot-api
+#   secrets.API_DATABASE_URL    — Neon connection string
+#   secrets.API_ALLOWED_ORIGINS — e.g. https://loadplot.com
+#   secrets.API_IP_HASH_SALT    — rotated secret
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}/api
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build + push image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./apps/api
+          file: ./apps/api/Dockerfile
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ env.IMAGE_TAG }}
+            ${{ env.IMAGE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - id: meta
+        run: echo "image=${{ env.IMAGE }}:${{ env.IMAGE_TAG }}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment:
+      name: cloud-run
+      url: https://api.loadplot.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Copy GHCR image into Artifact Registry
+        # Cloud Run pulls private images from Google-hosted registries by
+        # default; copying keeps auth simple and avoids per-request egress.
+        run: |
+          gcloud artifacts repositories describe loadplot \
+            --location=${{ vars.GCP_REGION }} \
+            --project=${{ vars.GCP_PROJECT_ID }} || \
+          gcloud artifacts repositories create loadplot \
+            --repository-format=docker \
+            --location=${{ vars.GCP_REGION }} \
+            --project=${{ vars.GCP_PROJECT_ID }}
+
+          GCR_IMAGE=${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/loadplot/api:${{ github.sha }}
+          echo "GCR_IMAGE=$GCR_IMAGE" >> "$GITHUB_ENV"
+
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker pull ${{ needs.build-and-push.outputs.image }}
+          docker tag ${{ needs.build-and-push.outputs.image }} "$GCR_IMAGE"
+
+          gcloud auth configure-docker ${{ vars.GCP_REGION }}-docker.pkg.dev --quiet
+          docker push "$GCR_IMAGE"
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy ${{ vars.CLOUD_RUN_SERVICE }} \
+            --image="$GCR_IMAGE" \
+            --project=${{ vars.GCP_PROJECT_ID }} \
+            --region=${{ vars.GCP_REGION }} \
+            --platform=managed \
+            --allow-unauthenticated \
+            --min-instances=0 \
+            --max-instances=3 \
+            --memory=512Mi \
+            --cpu=1 \
+            --port=8000 \
+            --set-env-vars=ENV=production,ALLOWED_ORIGINS=${{ secrets.API_ALLOWED_ORIGINS }},IP_HASH_SALT=${{ secrets.API_IP_HASH_SALT }}

@@ -7,24 +7,33 @@ import { parseUrlState } from "@/lib/url-state";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://loadplot.com";
 const PAGE_URL = `${SITE}/container-load-calculator`;
+const TITLE = "Container Load Calculator — 20 ft & 40 ft 3D Load Plan";
 const DESCRIPTION =
-  "Free 3D container load planner. Enter box dimensions and quantity — see exactly what fits in a 20ft or 40ft container. No sign-up.";
+  "Free container load calculator. Enter box dimensions and quantity to see how many fit in a 20 ft, 40 ft, 40 ft high cube, reefer or open-top container — with a live 3D preview, CBM and loading order. No sign-up.";
 
 export const metadata: Metadata = {
-  title: "Container Load Calculator — Free 3D Load Plan | Loadplot",
+  title: TITLE,
   description: DESCRIPTION,
-  robots: "index, follow",
+  keywords: [
+    "container load calculator",
+    "20ft container calculator",
+    "40ft container calculator",
+    "40 high cube loading calculator",
+    "container packing calculator",
+    "CBM calculator",
+    "shipping container load planner",
+  ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
     url: PAGE_URL,
     siteName: "Loadplot",
-    title: "Container Load Calculator — Free 3D Load Plan",
+    title: TITLE,
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Container Load Calculator — Free 3D Load Plan",
+    title: TITLE,
     description: DESCRIPTION,
   },
 };
@@ -79,14 +88,15 @@ export default async function Page({
           Free · No sign-up · Live 3D
         </div>
         <h1
-          className="mt-4 font-display font-extrabold tracking-tight text-ink max-w-3xl"
-          style={{ fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.05 }}
+          className="mt-5 font-display font-extrabold tracking-tight text-ink max-w-4xl"
+          style={{ fontSize: "clamp(34px, 5.5vw, 54px)", lineHeight: 1.03, letterSpacing: "-0.02em" }}
         >
-          See exactly what fits.
+          Container load calculator — see exactly what fits in a 20 ft or 40 ft.
         </h1>
-        <p className="mt-3 text-steel-700 max-w-2xl text-16">
-          {strings.hero.title} Enter your carton dimensions and quantity — the
-          3D load plan, CBM and loading order update live.
+        <p className="mt-4 text-steel-700 max-w-2xl" style={{ fontSize: "clamp(16px, 1.25vw, 18px)", lineHeight: 1.55 }}>
+          {strings.hero.title} Enter carton dimensions and quantity — the 3D
+          load plan, CBM and loading order update live for 20 ft, 40 ft, 40 ft
+          high cube, reefer and open-top containers.
         </p>
       </section>
 

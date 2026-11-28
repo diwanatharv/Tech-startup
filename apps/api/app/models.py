@@ -19,12 +19,18 @@ class Item(BaseModel):
     w: float = Field(..., gt=0, lt=10000)
     h: float = Field(..., gt=0, lt=10000)
     qty: int = Field(..., gt=0, le=100000)
+    # Per-unit weight in kg. Optional so Phase A payloads that omit it still
+    # validate; when present, the engine enforces `max_weight_kg` on the bin.
+    weight: float | None = Field(default=None, ge=0, lt=100000)
 
 
 class ContainerInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     type: ContainerType
+    # Optional per-request payload limit in kg. When None, the engine applies
+    # no weight constraint (volume-only pack).
+    max_weight_kg: float | None = Field(default=None, gt=0, lt=1_000_000)
 
 
 class PackRequest(BaseModel):

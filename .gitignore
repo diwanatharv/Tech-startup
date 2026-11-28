@@ -36,3 +36,6 @@ Screenshot*.jpg
 Screenshot*.jpeg
 reference/
 docs/private/
+
+# Python build artifacts
+*.egg-info/

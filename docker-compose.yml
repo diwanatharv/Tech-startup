@@ -1,0 +1,90 @@
+# Local portability proof per brief §3. One `docker compose up` brings up the
+# full stack with plain Postgres + MinIO, so when we move to AWS (RDS + S3)
+# nothing in the app changes — only env vars.
+#
+# Services:
+#   db     — Postgres 16 (matches Neon prod). `DATABASE_URL` points here.
+#   minio  — S3-compatible storage. `S3_ENDPOINT` points here.
+#   api    — FastAPI on $PORT=8000.
+#   web    — Next.js dev server (hot-reload friendly).
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: loadplot
+      POSTGRES_PASSWORD: loadplot
+      POSTGRES_DB: loadplot
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loadplot -d loadplot"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: loadplot
+      MINIO_ROOT_PASSWORD: loadplot-dev-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      ENV: development
+      ALLOWED_ORIGINS: http://localhost:3000
+      IP_HASH_SALT: dev-salt
+      DATABASE_URL: postgresql://loadplot:loadplot@db:5432/loadplot
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: loadplot-dev
+      S3_ACCESS_KEY_ID: loadplot
+      S3_SECRET_ACCESS_KEY: loadplot-dev-secret
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz', timeout=2).status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    image: node:20-alpine
+    working_dir: /repo/apps/web
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm dev"
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+      - /repo/apps/web/node_modules
+      - /repo/apps/web/.next
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:
+  minio-data:
