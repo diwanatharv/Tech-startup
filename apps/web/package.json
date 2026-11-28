@@ -11,9 +11,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "type-check": "tsc --noEmit",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare deploy",
-    "cf:preview": "opennextjs-cloudflare preview"
+    "cfbuild": "opennextjs-cloudflare build",
+    "cfdeploy": "opennextjs-cloudflare deploy",
+    "cfpreview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
