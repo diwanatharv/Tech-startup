@@ -24,10 +24,20 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <span className="text-steel-500">Truck · soon</span>
+              <Link
+                href="/truck-load-calculator"
+                className="text-steel-700 hover:text-ink"
+              >
+                Truck
+              </Link>
             </li>
             <li>
-              <span className="text-steel-500">Pallet · soon</span>
+              <Link
+                href="/pallet-calculator"
+                className="text-steel-700 hover:text-ink"
+              >
+                Pallet
+              </Link>
             </li>
           </ul>
         </div>

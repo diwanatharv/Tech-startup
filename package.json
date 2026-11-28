@@ -12,9 +12,11 @@
     "dev:web": "pnpm --filter web dev",
     "dev:api": "bash -c 'cd apps/api && source .venv/bin/activate && uvicorn app.main:app --reload --port 8000'",
     "build": "turbo run build",
-    "test": "bash -c 'pnpm --filter web test && cd apps/api && .venv/bin/python -m pytest tests/engine tests/routes -q'",
+    "test": "bash -c 'pnpm --filter @loadplot/engine test && pnpm --filter web test && cd apps/api && .venv/bin/python -m pytest tests/engine tests/routes -q'",
     "test:web": "pnpm --filter web test",
     "test:api": "bash -c 'cd apps/api && .venv/bin/python -m pytest tests/engine tests/routes -q'",
+    "test:engine": "pnpm --filter @loadplot/engine test",
+    "test:parity": "bash -c 'pnpm --filter @loadplot/engine run parity 10000 ci-$(date +%s)'",
     "test:bench": "bash -c 'cd apps/api && .venv/bin/python -m pytest tests/benchmarks --benchmark-only'",
     "lint": "turbo run lint",
     "format": "prettier --write ."

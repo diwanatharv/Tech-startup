@@ -45,7 +45,9 @@ async def pack_endpoint(
 
     try:
         result: PackResult = await asyncio.wait_for(
-            asyncio.to_thread(pack, body.items, container),
+            asyncio.to_thread(
+                pack, body.items, container, body.container.max_weight_kg
+            ),
             timeout=PACK_TIMEOUT_SECONDS,
         )
     except TimeoutError:

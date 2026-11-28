@@ -4,7 +4,6 @@ import type { ContainerType, PackResult } from "@packing-app/types";
 import dynamic from "next/dynamic";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { BottomSheet, type Snap } from "@/components/bottom-sheet";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { FixSuggestions } from "@/components/calculator/fix-suggestions";
 import { ItemRows } from "@/components/calculator/item-rows";
@@ -12,8 +11,9 @@ import { LayerSlider } from "@/components/calculator/layer-slider";
 import { PackResultPanel } from "@/components/calculator/pack-result-panel";
 import { ShareButton } from "@/components/calculator/share-button";
 import { ViewerToolbar } from "@/components/calculator/viewer-toolbar";
-import { CommandPalette, type Command } from "@/components/command-palette";
+import type { Command } from "@/components/command-palette";
 import { CanvasSkeleton } from "@/components/three/canvas-skeleton";
+import { Workbench } from "@/components/workbench";
 import type {
   ToolMode,
   ViewPreset,
@@ -58,7 +58,6 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
   const [measurePts, setMeasurePts] = useState<
     { x: number; y: number; z: number }[]
   >([]);
-  const [sheet, setSheet] = useState<Snap>("peek");
   const viewerRef = useRef<ViewerApi>(null);
 
   const measureDistanceM =
@@ -226,100 +225,80 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
     </>
   );
 
-  return (
-    <section className="max-w-[1440px] mx-auto px-4 pb-16">
-      <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
-        {/* Manifest panel (desktop + tablet landscape) */}
-        <aside className="hidden lg:block rounded-lg border border-steel-200 bg-surface h-fit lg:sticky lg:top-[68px] no-print">
-          {manifestBody}
-        </aside>
-
-        {/* Stage + results */}
-        <div className="space-y-4">
-          <div className="relative rounded-lg overflow-hidden border border-stage-line bg-stage h-[60vh] min-h-[460px] shadow-stage">
-            <ContainerViewer
-              ref={viewerRef}
-              result={result}
-              previewContainer={previewContainer}
-              maxZCm={maxZCm}
-              revealCount={revealCount}
-              focusName={focusName}
-              onBoxPick={(pick) =>
-                setFocusName(pick ? pick.name : null)
-              }
-              tool={tool}
-              onMeasure={(points) =>
-                setMeasurePts(
-                  points.map((p) => ({ x: p.x, y: p.y, z: p.z })),
-                )
-              }
-            />
-            <StageHud result={result} loading={loading} />
-            <FixSuggestions
-              result={result}
-              current={activeContainer}
-              onApply={applyFix}
-            />
-            {result && result.placements.length > 0 ? (
-              <LayerSlider
-                maxHeightCm={result.container.h}
-                value={maxZCm ?? result.container.h}
-                onChange={(v) =>
-                  setMaxZCm(v >= result.container.h ? null : v)
-                }
-              />
-            ) : null}
-            <ViewerToolbar
-              view={view}
-              onView={switchView}
-              onScreenshot={takeScreenshot}
-              playing={playing}
-              onPlay={togglePlay}
-              onReset={resetCamera}
-              stepIndex={stepIndex}
-              totalSteps={totalSteps}
-              onStep={(i) => {
-                setPlaying(false);
-                setRevealCount(i >= totalSteps ? null : i);
-              }}
-            />
-            <PlotRulers containerM={previewContainer.l / 100} />
-            {tool === "measure" ? (
-              <div className="absolute top-14 left-3 pointer-events-none">
-                <span className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip bg-stage-raised border border-orange-700 text-stage-text text-[12px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-orange-600" />
-                  Measure — click two boxes
-                  {measureDistanceM != null ? (
-                    <span className="font-mono tabular text-orange-600 ml-1">
-                      {measureDistanceM.toFixed(2)} m
-                    </span>
-                  ) : null}
+  const stage = (
+    <>
+      <div className="relative rounded-lg overflow-hidden border border-stage-line bg-stage h-[60vh] min-h-[460px] shadow-stage">
+        <ContainerViewer
+          ref={viewerRef}
+          result={result}
+          previewContainer={previewContainer}
+          maxZCm={maxZCm}
+          revealCount={revealCount}
+          focusName={focusName}
+          onBoxPick={(pick) => setFocusName(pick ? pick.name : null)}
+          tool={tool}
+          onMeasure={(points) =>
+            setMeasurePts(points.map((p) => ({ x: p.x, y: p.y, z: p.z })))
+          }
+        />
+        <StageHud result={result} loading={loading} />
+        <FixSuggestions
+          result={result}
+          current={activeContainer}
+          onApply={applyFix}
+        />
+        {result && result.placements.length > 0 ? (
+          <LayerSlider
+            maxHeightCm={result.container.h}
+            value={maxZCm ?? result.container.h}
+            onChange={(v) => setMaxZCm(v >= result.container.h ? null : v)}
+          />
+        ) : null}
+        <ViewerToolbar
+          view={view}
+          onView={switchView}
+          onScreenshot={takeScreenshot}
+          playing={playing}
+          onPlay={togglePlay}
+          onReset={resetCamera}
+          stepIndex={stepIndex}
+          totalSteps={totalSteps}
+          onStep={(i) => {
+            setPlaying(false);
+            setRevealCount(i >= totalSteps ? null : i);
+          }}
+        />
+        <PlotRulers containerM={previewContainer.l / 100} />
+        {tool === "measure" ? (
+          <div className="absolute top-14 left-3 pointer-events-none">
+            <span className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip bg-stage-raised border border-orange-700 text-stage-text text-[12px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange-600" />
+              Measure — click two boxes
+              {measureDistanceM != null ? (
+                <span className="font-mono tabular text-orange-600 ml-1">
+                  {measureDistanceM.toFixed(2)} m
                 </span>
-              </div>
-            ) : null}
+              ) : null}
+            </span>
           </div>
-          <PackResultPanel result={result} isLoading={loading} />
-          <div className="print-title-block">
-            Loadplot · {activeContainer.replace("_", " ")} ·{" "}
-            {new Date().toLocaleDateString()}
-          </div>
-        </div>
+        ) : null}
       </div>
-
-      {/* Mobile bottom sheet mirrors the manifest */}
-      <div className="lg:hidden">
-        <BottomSheet snap={sheet} onSnap={setSheet}>
-          {manifestBody}
-        </BottomSheet>
-        <div style={{ height: "120px" }} aria-hidden />
+      <div className="print-title-block">
+        Loadplot · {activeContainer.replace("_", " ")} ·{" "}
+        {new Date().toLocaleDateString()}
       </div>
+    </>
+  );
 
-      <CommandPalette
-        open={palette}
-        onClose={() => setPalette(false)}
-        commands={commands}
-      />
-    </section>
+  return (
+    <Workbench
+      manifest={manifestBody}
+      stage={stage}
+      result={<PackResultPanel result={result} isLoading={loading} />}
+      commands={commands}
+      paletteOpen={palette}
+      onPaletteOpenChange={setPalette}
+    />
   );
 }
 

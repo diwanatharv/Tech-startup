@@ -1,0 +1,22 @@
+{
+  "name": "@loadplot/engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "parity": "tsx scripts/parity-report.ts",
+    "parity:multi": "tsx scripts/parity-multi.ts",
+    "parity:all": "tsx scripts/parity-report.ts 10000 ci-single && tsx scripts/parity-multi.ts 2000 ci-multi"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.5",
+    "seedrandom": "^3.0.5",
+    "@types/seedrandom": "^3.0.8",
+    "tsx": "^4.19.2"
+  }
+}

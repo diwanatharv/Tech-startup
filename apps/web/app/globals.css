@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Pages */
+    /* Light mode tokens (default). */
     --paper: #F4F2EE;
     --surface: #FFFFFF;
     --ink: #0E1116;
@@ -17,6 +17,9 @@
     --orange-600: #E8590C;
     --orange-700: #C2410C;
     --orange-800: #9A3412;
+    --accent-text: #9A3412;
+
+    --input-border: #7D8796;
 
     --select: #2F81F7;
     --success: #2DA44E;
@@ -24,8 +27,9 @@
     --warning: #BF8700;
     --warning-text: #8A5A00;
     --danger: #CF222E;
+    --danger-text: #B42318;
 
-    /* 3D stage */
+    /* 3D stage (unchanged in dark mode). */
     --stage: #12161C;
     --stage-floor: #1B222B;
     --stage-grid: #2B3440;
@@ -47,7 +51,7 @@
     --dur-drawer: 280ms;
     --dur-camera: 400ms;
 
-    /* Legacy aliases kept so earlier components compile. Map to v2 tokens. */
+    /* Legacy aliases — map to tokens. Dark overrides below cascade through. */
     --background: var(--paper);
     --foreground: var(--ink);
     --surface-1: var(--surface);
@@ -61,16 +65,69 @@
     --destructive: var(--danger);
   }
 
+  /* Dark mode. Driven by `data-theme="dark"` on <html>; picked up before
+     first paint by the inline script in `app/layout.tsx`. */
+  :root[data-theme="dark"] {
+    --paper: #0D1015;
+    --surface: #151A21;
+    --steel-100: #1C222B;
+    --steel-200: #2A323D;
+    --steel-300: #3C4553;
+    --input-border: #6E7988;
+    --ink: #E8ECF1;
+    --steel-700: #C2C9D2;
+    --steel-500: #8D97A5;
+    --accent-text: #FF8C4D;
+    --select: #4C93FF;
+    --success-text: #5CD07A;
+    --warning-text: #FFB86B;
+    --danger: #FF7B72;
+    --danger-text: #FF7B72;
+    /* Button fill unchanged — stays #C2410C with white text in both modes. */
+    --primary: var(--orange-700);
+    --primary-foreground: #FFFFFF;
+    /* Stage keeps its dark palette unchanged; only add a subtle border
+       visible against the dark page in dark mode. */
+  }
+
+  :root[data-theme="dark"] .bg-stage {
+    border-color: var(--stage-line);
+  }
+
   html {
     color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Disable transitions during a theme flip so the swap is instant. */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
   }
 
   body {
     background: var(--paper);
     color: var(--ink);
-    font-feature-settings: "ss01", "cv11", "tnum" 0;
+    font-feature-settings: "ss01", "cv11", "tnum" 0, "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
+
+  h1, h2, h3 {
+    font-family: var(--font-display, var(--font-sans));
+    font-feature-settings: "ss01", "kern" 1, "liga" 1;
+  }
+  h1 { letter-spacing: -0.02em; }
+  h2 { letter-spacing: -0.015em; }
+  h3 { letter-spacing: -0.01em; }
+
+  /* Readable body sizing scale. */
+  .text-16 { font-size: 16px; line-height: 1.55; }
+  .text-15 { font-size: 15px; line-height: 1.55; }
 
   :focus-visible {
     outline: 2px solid var(--select);
@@ -104,6 +161,19 @@
 }
 
 @media print {
+  /* PDF / print always renders the light theme regardless of chosen mode. */
+  :root,
+  :root[data-theme="dark"] {
+    --paper: #F4F2EE;
+    --surface: #FFFFFF;
+    --ink: #0E1116;
+    --steel-700: #2B3440;
+    --steel-500: #5B6675;
+    --steel-300: #A9B2BE;
+    --steel-200: #D3D9E0;
+    --steel-100: #EBEEF2;
+    color-scheme: light;
+  }
   /* Plot-sheet print stylesheet (brief §9). Hides chrome, prints the plan and
      result on A4/Letter with a title block in the bottom-right. */
   header,

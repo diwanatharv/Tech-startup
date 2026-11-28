@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  transpilePackages: ["@packing-app/types"],
+  transpilePackages: ["@packing-app/types", "@loadplot/engine"],
   experimental: {
     typedRoutes: false,
   },
