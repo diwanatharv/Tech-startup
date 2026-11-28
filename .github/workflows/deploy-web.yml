@@ -69,12 +69,15 @@ jobs:
           fi
           echo "✓ CF secrets present"
 
-      - name: Cloudflare whoami (auth smoke)
+      - name: Cloudflare whoami (non-blocking)
         working-directory: apps/web
+        continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler whoami
+        # whoami needs User → User Details → Read; deploy does not. We log
+        # the whoami result for visibility but never fail the pipeline here.
+        run: pnpm exec wrangler whoami || echo "::warning::wrangler whoami failed (token likely missing User scope — safe to ignore if deploy still works)"
 
       - name: Build worker bundle (OpenNext)
         working-directory: apps/web
