@@ -17,10 +17,12 @@ export interface Item {
   w: number;
   h: number;
   qty: number;
+  weight?: number;
 }
 
 export interface ContainerInput {
   type: ContainerType;
+  max_weight_kg?: number;
 }
 
 export interface PackRequest {
