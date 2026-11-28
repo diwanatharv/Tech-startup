@@ -1,14 +1,14 @@
 name: deploy-web
 
-# Deploys apps/web to Cloudflare Pages on push to main. The free-tier flow
-# per the brief (§4). Set these repo secrets before enabling:
-#
-#   CLOUDFLARE_ACCOUNT_ID     — from Cloudflare dashboard → Workers & Pages
-#   CLOUDFLARE_API_TOKEN      — scoped token: Account.Cloudflare Pages:Edit
-#   NEXT_PUBLIC_API_BASE      — e.g. https://api.loadplot.com
-#   NEXT_PUBLIC_SITE_URL      — e.g. https://loadplot.com
-#
-# Project name in Cloudflare Pages must be `loadplot` (edit `projectName` if not).
+# Push to main → run tests → build with OpenNext → deploy Worker to Cloudflare.
+# Required repo secrets:
+#   CLOUDFLARE_API_TOKEN       — Cloudflare → My Profile → API Tokens
+#                                (template: "Edit Cloudflare Workers")
+#   CLOUDFLARE_ACCOUNT_ID      — Cloudflare dashboard right sidebar
+#   NEXT_PUBLIC_SITE_URL       — e.g. https://loadplot.workers.dev or custom
+# Optional:
+#   NEXT_PUBLIC_API_BASE       — only if NEXT_PUBLIC_USE_REMOTE_ENGINE=1
+#   NEXT_PUBLIC_PLAUSIBLE_DOMAIN — analytics
 
 on:
   push:
@@ -33,13 +33,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: cloudflare-pages
-      url: https://loadplot.com
+      name: cloudflare-workers
+      url: https://loadplot.workers.dev
     steps:
       - uses: actions/checkout@v4
+
       - uses: pnpm/action-setup@v4
         with:
           version: 9
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -47,18 +49,24 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build web
-        run: pnpm --filter web build
+      - name: Vitest (unit + WCAG contrast)
+        run: pnpm --filter web test
+
+      - name: Engine tests (Section A)
+        run: pnpm --filter @loadplot/engine test
+
+      - name: Build worker bundle (OpenNext)
+        working-directory: apps/web
+        run: pnpm cfbuild
         env:
           NEXT_PUBLIC_API_BASE: ${{ secrets.NEXT_PUBLIC_API_BASE }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
           NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ secrets.NEXT_PUBLIC_PLAUSIBLE_DOMAIN }}
 
-      - name: Publish to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # `.vercel/output/static` is Next's static export when applicable;
-          # for dynamic pages we rely on Cloudflare's Next on Pages adapter.
-          command: pages deploy apps/web/.next --project-name=loadplot --branch=main
+          workingDirectory: apps/web
+          command: deploy
