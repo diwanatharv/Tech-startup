@@ -1,12 +1,13 @@
 name: deploy-web
 
-# Static Next.js export → Cloudflare Workers static assets.
+# Push to main → build static Next.js export → cloudflare/wrangler-action deploys
+# the out/ dir as Workers static assets.
 #
 # Required repo secrets:
 #   CLOUDFLARE_API_TOKEN   — Cloudflare → My Profile → API Tokens (Edit Workers template)
 #   CLOUDFLARE_ACCOUNT_ID  — Cloudflare dashboard right sidebar
 # Optional:
-#   NEXT_PUBLIC_SITE_URL   — https://<name>.workers.dev or custom
+#   NEXT_PUBLIC_SITE_URL   — e.g. https://loadplot.<subdomain>.workers.dev
 
 on:
   push:
@@ -47,23 +48,11 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: pnpm build
 
-      - name: wrangler version
-        working-directory: apps/web
-        run: pnpm exec wrangler --version
-
       - name: Deploy to Cloudflare Workers
-        working-directory: apps/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_LOG: debug
-        run: |
-          echo "----- out/ tree -----"
-          ls -la out | head -20
-          echo "----- wrangler deploy -----"
-          set +e
-          pnpm exec wrangler deploy 2>&1 | tee /tmp/wrangler.log
-          code=${PIPESTATUS[0]}
-          echo "----- exit: $code -----"
-          tail -60 /tmp/wrangler.log
-          exit $code
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/web
+          command: deploy
+          packageManager: pnpm
