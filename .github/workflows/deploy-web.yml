@@ -90,7 +90,9 @@ jobs:
           echo "NEXT_PUBLIC_API_BASE set: ${{ secrets.NEXT_PUBLIC_API_BASE != '' }}"
 
       - name: Next.js build
+        id: nextbuild
         working-directory: apps/web
+        continue-on-error: true
         env:
           NEXT_PUBLIC_API_BASE: ${{ secrets.NEXT_PUBLIC_API_BASE }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
@@ -98,10 +100,31 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
           NODE_OPTIONS: "--max-old-space-size=4096"
         run: |
-          set -x
+          set -o pipefail
           pnpm next --version
           pnpm next build 2>&1 | tee /tmp/next-build.log
-          tail -80 /tmp/next-build.log
+          echo "exit=$?" > /tmp/next-build.exit
+
+      - name: Emit Next.js build log (last 120 lines)
+        if: always()
+        run: |
+          echo "----- /tmp/next-build.log tail -----"
+          tail -120 /tmp/next-build.log || echo "no log file"
+          echo "----- exit code -----"
+          cat /tmp/next-build.exit || true
+
+      - name: Upload full Next.js build log as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build-log
+          path: /tmp/next-build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Fail if Next.js build failed
+        if: steps.nextbuild.outcome == 'failure'
+        run: exit 1
 
       - name: OpenNext bundle (Cloudflare adapter)
         working-directory: apps/web
