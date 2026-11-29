@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChapterDock } from "@/components/landing/chapter-dock";
+import { FaqRules } from "@/components/landing/faq-rules";
 import { FitQuestion } from "@/components/landing/fit-question";
+import {
+  FaqStructuredData,
+  type FaqItem,
+} from "@/components/landing/landing-shell";
 import {
   ContainerPlot,
   PalletPlot,
@@ -151,154 +157,232 @@ function examples() {
   };
 }
 
+const HOME_FAQ: FaqItem[] = [
+  {
+    q: "Is Loadplot free?",
+    a: "Yes. The container, truck and pallet calculators are free and need no account. Saved plans and PDF export are coming in a paid app; you can join the waitlist on the container calculator.",
+  },
+  {
+    q: "Do my box sizes leave my computer?",
+    a: "No. The packing maths runs in your browser, and your plan lives in the page link, so sharing the link shares the plan. If analytics is on, it counts anonymous events such as which container was picked, never your sizes.",
+  },
+  {
+    q: "How exact are the counts?",
+    a: "Every number comes from the same engine: boxes stacked in a straight grid, turned only around the vertical axis. Hand-built pinwheel layouts can sometimes squeeze in one or two more. Loadplot gives you the safe number.",
+  },
+  {
+    q: "Which containers, trucks and pallets are in it?",
+    a: "Containers: 20 ft, 40 ft, 40 ft high cube, reefer and open top. Trucks: US 53 ft and 48 ft dry vans, box trucks, a cargo van, EU 13.6 m curtainsiders and mega trailers, 7.5 t and 3.5 t trucks. Pallets: EUR 1, 2 and 6, US 48 × 40 in, or your own size.",
+  },
+  {
+    q: "Can I work in inches?",
+    a: "Yes. Switch between cm and in on any calculator. Shared links always store centimetres, so they open the same for everyone.",
+  },
+  {
+    q: "Can I print the plan for the loading bay?",
+    a: "Yes. Printing a calculator gives a clean plot sheet with the plan, the counts and a title block.",
+  },
+];
+
+const CHAPTERS = [
+  { id: "start", label: "Start" },
+  { id: "tools", label: "Tools" },
+  { id: "answers", label: "Answers" },
+  { id: "questions", label: "Questions" },
+];
+
 export default function HomePage() {
   const ex = examples();
 
   return (
-    <main className="max-w-[1180px] mx-auto px-4 pt-8 md:pt-14 pb-24">
+    <main className="pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
+      <FaqStructuredData items={HOME_FAQ} />
 
-      <section aria-labelledby="hero">
-        <h1
-          id="hero"
-          className="flex items-center gap-2 text-[13px] md:text-[14px] font-semibold text-lilac"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden />
-          Free load calculator for containers, trucks and pallets
-        </h1>
-        <div className="mt-5">
-          <FitQuestion />
+      <section
+        id="start"
+        aria-labelledby="hero"
+        className="scroll-mt-16 bg-band-lilac"
+      >
+        <div className="mx-auto max-w-[1180px] px-4 pb-16 pt-8 md:pb-24 md:pt-14">
+          <h1
+            id="hero"
+            className="flex items-center gap-2 font-sans text-[13px] font-semibold tracking-normal text-lilac [font-stretch:100%] md:text-[14px]"
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-on-accent"
+              aria-hidden
+            />
+            Free load calculator for containers, trucks and pallets
+          </h1>
+          <div className="mt-5">
+            <FitQuestion />
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="tools" className="mt-24">
-        <SectionHead
-          id="tools"
-          title="One engine, three ways in"
-          lede="Each calculator, drawn from a real answer. The plans below come straight out of the packing engine the calculators use. Pick the space you are filling."
-        />
-        <div className="mt-8 grid grid-cols-1 gap-3 lg:grid-cols-6">
-          <ToolCard
-            className="lg:col-span-4"
-            href="/container-load-calculator"
-            glyph={<ContainerGlyph />}
-            name="Container"
-            covers="20 ft, 40 ft, high cube, reefer, open top"
-            value={fmt.format(ex.shoe.fitted)}
-            caption="shoe boxes in a 20 ft standard"
-            chips={[
-              "35 × 20 × 13 cm",
-              `${ex.shoe.nx} × ${ex.shoe.ny} per layer`,
-              `${ex.shoe.nz} layers`,
-              `${Math.round(ex.shoe.utilization)} % of the space`,
-            ]}
-            plot={
-              <ContainerPlot
-                length={ex.c20.l}
-                width={ex.c20.w}
-                height={ex.c20.h}
-                fit={ex.shoe}
-                colour={nameToColor("Shoe box")}
-              />
-            }
+      <section
+        id="tools"
+        aria-labelledby="tools-title"
+        className="scroll-mt-16"
+      >
+        <div className="mx-auto max-w-[1180px] px-4 py-20 md:py-28">
+          <SectionHead
+            id="tools-title"
+            title="One engine, three ways in"
+            lede="Each calculator, drawn from a real answer. The plans below come straight out of the packing engine the calculators use."
           />
-          <ToolCard
-            className="lg:col-span-2"
-            href="/pallet-calculator"
-            glyph={<PalletGlyph />}
-            name="Pallet"
-            covers="EUR 1, 2, 6, US 48 × 40, custom"
-            value={`${ex.pallet.boxesPerLayer} × ${ex.pallet.layers}`}
-            caption={`= ${ex.pallet.boxesPerPallet} cartons on a EUR 1`}
-            chips={[
-              "40 × 30 × 20 cm",
-              "1 m load",
-              `${Math.round(ex.pallet.utilizationPct)} % used`,
-            ]}
-            plot={
-              <PalletPlot
-                length={ex.eur1.l}
-                width={ex.eur1.w}
-                deck={ex.eur1.deck_height_cm ?? 0}
-                layer={ex.layer}
-                side={ex.side}
-                colour={nameToColor("Box")}
-              />
-            }
-          />
-          <ToolCard
-            className="lg:col-span-6"
-            wide
-            href="/truck-load-calculator"
-            glyph={<TruckGlyph />}
-            name="Truck"
-            covers="US dry vans, box trucks, EU curtainsiders, LDM"
-            value={String(ex.truck.palletsFitted)}
-            caption="US pallets on the floor of a 53 ft dry van"
-            chips={[
-              "48 × 40 in pallets",
-              "Long side along the trailer",
-              `${ex.rowsAcross} across, ${ex.rowsDeep} deep`,
-              `${ex.truckFloorPct} % of the floor`,
-            ]}
-            plot={
-              <TruckPlot
-                length={ex.trailer.l}
-                width={ex.trailer.w}
-                pallets={ex.pallets}
-                colour={nameToColor("48 × 40 in")}
-              />
-            }
-          />
+          <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-6">
+            <ToolCard
+              tone="white"
+              className="lg:col-span-4"
+              href="/container-load-calculator"
+              glyph={<ContainerGlyph />}
+              name="Container"
+              covers="20 ft, 40 ft, high cube, reefer, open top"
+              value={fmt.format(ex.shoe.fitted)}
+              caption="shoe boxes in a 20 ft standard"
+              chips={[
+                "35 × 20 × 13 cm",
+                `${ex.shoe.nx} × ${ex.shoe.ny} per layer`,
+                `${ex.shoe.nz} layers`,
+                `${Math.round(ex.shoe.utilization)} % of the space`,
+              ]}
+              plot={
+                <ContainerPlot
+                  length={ex.c20.l}
+                  width={ex.c20.w}
+                  height={ex.c20.h}
+                  fit={ex.shoe}
+                  colour={nameToColor("Shoe box")}
+                />
+              }
+            />
+            <ToolCard
+              tone="lime"
+              className="lg:col-span-2"
+              href="/pallet-calculator"
+              glyph={<PalletGlyph />}
+              name="Pallet"
+              covers="EUR 1, 2, 6, US 48 × 40, custom"
+              value={`${ex.pallet.boxesPerLayer} × ${ex.pallet.layers}`}
+              caption={`= ${ex.pallet.boxesPerPallet} cartons on a EUR 1`}
+              chips={[
+                "40 × 30 × 20 cm",
+                "1 m load",
+                `${Math.round(ex.pallet.utilizationPct)} % used`,
+              ]}
+              plot={
+                <PalletPlot
+                  length={ex.eur1.l}
+                  width={ex.eur1.w}
+                  deck={ex.eur1.deck_height_cm ?? 0}
+                  layer={ex.layer}
+                  side={ex.side}
+                  colour={nameToColor("Box")}
+                />
+              }
+            />
+            <ToolCard
+              tone="pink"
+              className="lg:col-span-6"
+              wide
+              href="/truck-load-calculator"
+              glyph={<TruckGlyph />}
+              name="Truck"
+              covers="US dry vans, box trucks, EU curtainsiders, LDM"
+              value={String(ex.truck.palletsFitted)}
+              caption="US pallets on the floor of a 53 ft dry van"
+              chips={[
+                "48 × 40 in pallets",
+                "Long side along the trailer",
+                `${ex.rowsAcross} across, ${ex.rowsDeep} deep`,
+                `${ex.truckFloorPct} % of the floor`,
+              ]}
+              plot={
+                <TruckPlot
+                  length={ex.trailer.l}
+                  width={ex.trailer.w}
+                  pallets={ex.pallets}
+                  colour={nameToColor("48 × 40 in")}
+                />
+              }
+            />
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="answers" className="mt-24">
-        <SectionHead
-          id="answers"
-          title="Quick answers"
-          lede="The questions people search for. Every answer below was worked out by the engine, not typed in."
-        />
-        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Readout
-            href="/how-many-pallets-fit-in-a-53-ft-trailer"
-            q="How many pallets fit in a 53 ft trailer?"
-            value={String(ex.truck.palletsFitted)}
-            unit="pallets"
-            detail={`48 × 40 in, long side along the trailer, one layer: ${ex.rowsAcross} across, ${ex.rowsDeep} deep.`}
-            visual={<Pips cols={ex.rowsDeep} rows={ex.rowsAcross} />}
+      <section
+        id="answers"
+        aria-labelledby="answers-title"
+        className="scroll-mt-16 bg-lime"
+      >
+        <div className="mx-auto max-w-[1180px] px-4 py-20 md:py-28">
+          <SectionHead
+            id="answers-title"
+            title="Quick answers"
+            lede="The questions people search for. Every answer below was worked out by the engine, not typed in."
           />
-          <Readout
-            href="/how-many-pallets-fit-in-a-40ft-container"
-            q="How many pallets fit in a 40 ft container?"
-            value={String(ex.eurIn40.count)}
-            unit="EUR pallets"
-            detail={`EUR 1 on the floor of a 40 ft standard, turned for the best fit: ${ex.eurIn40.across} across, ${ex.eurIn40.deep} deep.`}
-            visual={<Pips cols={ex.eurIn40.deep} rows={ex.eurIn40.across} />}
-          />
-          <Readout
-            href="/pallet-configuration-calculator"
-            q="What is Ti × Hi, and what is mine?"
-            value={`${ex.usTiHi.boxesPerLayer} × ${ex.usTiHi.layers}`}
-            unit={`= ${ex.usTiHi.boxesPerPallet} cartons`}
-            detail="Ti is cartons per layer, Hi is layers. Here: 12 × 10 × 8 in cartons on a 48 × 40 in pallet, 48 in of load."
-            visual={
-              <Pips cols={ex.usTiHi.boxesPerLayer} rows={ex.usTiHi.layers} />
-            }
-          />
-          <Readout
-            href="/pallet-loading-calculator"
-            q="How many loading metres do my pallets take?"
-            value={ex.eu.ldm.toFixed(1)}
-            unit="LDM"
-            detail={`${ex.eu.palletsFitted} EUR pallets on a ${(ex.euTrailer.l / 100).toFixed(1)} m trailer, single stacked. Each EUR pallet takes 0.4 m.`}
-            visual={<Meter value={ex.eu.ldm} max={ex.euTrailer.l / 100} />}
-          />
-        </ul>
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Readout
+              href="/how-many-pallets-fit-in-a-53-ft-trailer"
+              q="How many pallets fit in a 53 ft trailer?"
+              value={String(ex.truck.palletsFitted)}
+              unit="pallets"
+              detail={`48 × 40 in, long side along the trailer, one layer: ${ex.rowsAcross} across, ${ex.rowsDeep} deep.`}
+              visual={<Pips cols={ex.rowsDeep} rows={ex.rowsAcross} />}
+            />
+            <Readout
+              href="/how-many-pallets-fit-in-a-40ft-container"
+              q="How many pallets fit in a 40 ft container?"
+              value={String(ex.eurIn40.count)}
+              unit="EUR pallets"
+              detail={`EUR 1 on the floor of a 40 ft standard, turned for the best fit: ${ex.eurIn40.across} across, ${ex.eurIn40.deep} deep.`}
+              visual={<Pips cols={ex.eurIn40.deep} rows={ex.eurIn40.across} />}
+            />
+            <Readout
+              href="/pallet-configuration-calculator"
+              q="What is Ti × Hi, and what is mine?"
+              value={`${ex.usTiHi.boxesPerLayer} × ${ex.usTiHi.layers}`}
+              unit={`= ${ex.usTiHi.boxesPerPallet} cartons`}
+              detail="Ti is cartons per layer, Hi is layers. Here: 12 × 10 × 8 in cartons on a 48 × 40 in pallet, 48 in of load."
+              visual={
+                <Pips cols={ex.usTiHi.boxesPerLayer} rows={ex.usTiHi.layers} />
+              }
+            />
+            <Readout
+              href="/pallet-loading-calculator"
+              q="How many loading metres do my pallets take?"
+              value={ex.eu.ldm.toFixed(1)}
+              unit="LDM"
+              detail={`${ex.eu.palletsFitted} EUR pallets on a ${(ex.euTrailer.l / 100).toFixed(1)} m trailer, single stacked. Each EUR pallet takes 0.4 m.`}
+              visual={<Meter value={ex.eu.ldm} max={ex.euTrailer.l / 100} />}
+            />
+          </ul>
+        </div>
       </section>
+
+      <section
+        id="questions"
+        aria-labelledby="questions-title"
+        className="scroll-mt-16"
+      >
+        <div className="mx-auto grid max-w-[1180px] gap-10 px-4 py-20 md:py-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
+          <h2
+            id="questions-title"
+            className="text-milk lg:sticky lg:top-24"
+            style={{ fontSize: "clamp(44px, 7vw, 92px)", lineHeight: 0.95 }}
+          >
+            Fair questions
+          </h2>
+          <FaqRules items={HOME_FAQ} />
+        </div>
+      </section>
+
+      <ChapterDock chapters={CHAPTERS} />
     </main>
   );
 }
@@ -313,21 +397,43 @@ function SectionHead({
   lede: string;
 }) {
   return (
-    <div className="max-w-2xl">
+    <div className="max-w-3xl">
       <h2
         id={id}
-        className="text-[26px] md:text-[32px] leading-[1.15] font-bold text-milk"
+        className="text-milk"
+        style={{ fontSize: "clamp(40px, 6vw, 76px)", lineHeight: 0.98 }}
       >
         {title}
       </h2>
-      <p className="mt-2 text-[14px] md:text-[15px] leading-relaxed font-medium text-lilac">
+      <p className="mt-4 max-w-2xl text-[16px] font-medium leading-relaxed text-lilac md:text-[17px]">
         {lede}
       </p>
     </div>
   );
 }
 
+type Tone = "white" | "lime" | "pink";
+
+const TONE: Record<Tone, { card: string; glyph: string; chip: string }> = {
+  white: {
+    card: "bg-surface",
+    glyph: "bg-control",
+    chip: "bg-control text-lilac",
+  },
+  lime: {
+    card: "bg-lime",
+    glyph: "bg-surface",
+    chip: "bg-white/70 text-on-accent",
+  },
+  pink: {
+    card: "bg-pink",
+    glyph: "bg-surface",
+    chip: "bg-white/70 text-on-accent",
+  },
+};
+
 function ToolCard({
+  tone,
   href,
   glyph,
   name,
@@ -339,6 +445,7 @@ function ToolCard({
   wide = false,
   className,
 }: {
+  tone: Tone;
   href: string;
   glyph: ReactNode;
   name: string;
@@ -350,47 +457,43 @@ function ToolCard({
   wide?: boolean;
   className?: string;
 }) {
+  const t = TONE[tone];
   return (
     <Link
       href={href}
       className={cn(
-        "group flex min-w-0 flex-col gap-4 rounded-xl bg-surface p-4 md:p-5",
+        "group flex min-w-0 flex-col gap-5 rounded-[28px] p-5 md:p-6",
+        t.card,
         className,
       )}
     >
       <span className="flex items-center gap-3">
         <span
-          className="key grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-control text-lilac"
+          className={cn(
+            "key grid h-11 w-11 shrink-0 place-items-center rounded-[12px] text-on-accent",
+            t.glyph,
+          )}
           aria-hidden
         >
           {glyph}
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-px">
-          <span className="text-[17px] font-bold leading-tight text-milk">
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="font-display text-[24px] font-extrabold leading-none tracking-[-0.02em] text-milk [font-stretch:85%]">
             {name} calculator
           </span>
-          <span className="truncate text-[12px] font-medium text-lilac-text">
+          <span className="truncate text-[12.5px] font-semibold text-lilac">
             {covers}
           </span>
         </span>
-        <span className="key inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-control px-3 text-[12.5px] font-semibold text-lilac group-hover:bg-lime group-hover:text-on-accent">
+        <span className="key inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[10px] bg-on-accent px-3.5 text-[13px] font-bold text-lime">
           Open
-          <svg viewBox="0 0 12 10" className="h-2.5 w-3" aria-hidden>
-            <path
-              d="M1 5h9M6.5 1.5 10 5 6.5 8.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ArrowGlyph />
         </span>
       </span>
 
       {/* The screen: a dot grid like a plotting sheet (and Clicky's tone pad). */}
       <Reveal
-        className="theme-dark flex-1 rounded-[14px] bg-stage p-3 md:p-4"
+        className="theme-dark flex-1 rounded-[18px] bg-stage p-3 md:p-4"
         style={SCREEN_DOTS}
       >
         {plot}
@@ -403,10 +506,12 @@ function ToolCard({
         )}
       >
         <span className="flex flex-col gap-1">
-          <span className="text-[40px] leading-none font-bold tabular text-milk">
+          <span className="font-display text-[52px] font-extrabold leading-none tracking-[-0.03em] text-milk tabular [font-stretch:85%]">
             {value}
           </span>
-          <span className="text-[13px] font-medium text-lilac">{caption}</span>
+          <span className="text-[14px] font-semibold text-lilac">
+            {caption}
+          </span>
         </span>
         <span
           className={cn("flex flex-wrap gap-1.5", wide && "md:justify-end")}
@@ -414,7 +519,10 @@ function ToolCard({
           {chips.map((c) => (
             <span
               key={c}
-              className="inline-flex h-6 items-center rounded-md bg-control px-2 text-[11.5px] font-semibold tabular text-lilac"
+              className={cn(
+                "inline-flex h-7 items-center rounded-[8px] px-2.5 text-[12px] font-semibold tabular",
+                t.chip,
+              )}
             >
               {c}
             </span>
@@ -445,16 +553,16 @@ function Readout({
     <li className="min-w-0">
       <Link
         href={href}
-        className="group flex h-full flex-col gap-3 rounded-xl bg-surface p-4"
+        className="group flex h-full flex-col gap-3 rounded-[24px] bg-surface p-5"
       >
-        <span className="min-h-[2.6em] text-[15px] font-bold leading-snug text-milk">
+        <span className="min-h-[2.4em] font-display text-[20px] font-extrabold leading-[1.1] tracking-[-0.015em] text-milk [font-stretch:88%]">
           {q}
         </span>
         <ReadoutScreen value={value} unit={unit} visual={visual} />
         <span className="text-[12.5px] font-medium leading-relaxed text-lilac">
           {detail}
         </span>
-        <span className="key mt-auto inline-flex h-8 w-fit items-center gap-1.5 rounded-md bg-control px-3 text-[12.5px] font-semibold text-lilac group-hover:bg-lime group-hover:text-on-accent">
+        <span className="key mt-auto inline-flex h-9 w-fit items-center gap-1.5 rounded-[10px] bg-on-accent px-3.5 text-[13px] font-bold text-lime">
           Full answer
           <ArrowGlyph />
         </span>

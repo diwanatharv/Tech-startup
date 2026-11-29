@@ -48,33 +48,43 @@ export function SiteHeader() {
         scrolled ? "bg-surface" : "bg-paper",
       )}
     >
-      <div className="max-w-[1440px] mx-auto px-4 h-full flex items-center justify-between gap-3">
-        <Link href="/" aria-label="Loadplot home" className="flex items-center rounded-lg -ml-1 p-1">
-          <Brand />
-        </Link>
-        {/* Three calculators: pills, with the current one filled in lilac. */}
-        <nav aria-label="Calculators" className="flex items-center gap-1.5">
-          {CALCULATORS.map((c) => {
-            const current = pathname?.startsWith(c.href) ?? false;
-            return (
-              <Link
-                key={c.href}
-                href={c.href}
-                title={c.hint}
-                aria-current={current ? "page" : undefined}
-                className={cn(
-                  "key h-8 px-3 inline-flex items-center rounded-[10px] text-[13.5px] font-semibold",
-                  current ? "bg-lilac-fill text-on-accent" : "bg-control text-lilac hover:text-milk",
-                )}
-              >
-                {c.label}
-              </Link>
-            );
-          })}
-          <span className="hidden md:inline-flex h-8 ml-2 px-3 items-center gap-1.5 text-[13.5px] font-semibold text-lilac-text">
-            API <span className="text-[11.5px] font-medium text-muted-text">soon</span>
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-3 px-4">
+        <div className="flex items-center gap-1 md:gap-5">
+          <Link href="/" aria-label="Loadplot home" className="-ml-1 flex items-center rounded-lg p-1">
+            <Brand />
+          </Link>
+          {/* Plain text links, the current calculator in a soft lilac pill. */}
+          <nav aria-label="Calculators" className="flex items-center gap-0.5">
+            {CALCULATORS.map((c) => {
+              const current = pathname?.startsWith(c.href) ?? false;
+              return (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  title={c.hint}
+                  aria-current={current ? "page" : undefined}
+                  className={cn(
+                    "inline-flex h-8 items-center rounded-[10px] px-2.5 text-[14px] font-semibold transition-colors sm:px-3",
+                    current ? "bg-lilac-fill text-on-accent" : "text-milk hover:bg-control",
+                  )}
+                >
+                  {c.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="hidden items-center gap-1.5 text-[14px] font-semibold text-milk lg:inline-flex">
+            API <span className="text-[12px] font-medium text-lilac-text">soon</span>
           </span>
-        </nav>
+          <Link
+            href="/container-load-calculator"
+            className="key hidden h-9 items-center rounded-[10px] bg-on-accent px-3.5 text-[14px] font-bold text-lime md:inline-flex"
+          >
+            Open calculator
+          </Link>
+        </div>
       </div>
     </header>
   );

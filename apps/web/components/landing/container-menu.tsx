@@ -84,7 +84,7 @@ export function ContainerMenu({ value, labels, onChange }: ContainerMenuProps) {
             setOpen(true);
           }
         }}
-        className="key inline-flex items-center gap-[0.2em] rounded-[0.22em] bg-lilac-fill pl-[0.25em] pr-[0.3em] text-on-accent hover:brightness-[1.05] aria-expanded:brightness-[1.05]"
+        className="key key-lg inline-flex items-center gap-[0.2em] rounded-[0.2em] bg-on-accent pl-[0.25em] pr-[0.3em] text-lime hover:brightness-[1.15] aria-expanded:brightness-[1.15]"
       >
         {labels[value]}
         <svg

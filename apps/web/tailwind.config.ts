@@ -19,6 +19,10 @@ const config: Config = {
         milk: "var(--milk)",
         lilac: "var(--lilac)",
         "lilac-fill": "var(--lilac-fill)",
+        "band-lilac": "var(--band-lilac)",
+        "band-soft": "var(--band-soft)",
+        pink: "var(--pink)",
+        grape: "var(--grape)",
         "lilac-text": "var(--lilac-text)",
         "muted-text": "var(--muted-text)",
         lime: "var(--lime)",
@@ -76,7 +80,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
-        display: ["var(--font-sans)"],
+        display: ["var(--font-display-stack)"],
         /* One family. Numbers get tabular figures via `.font-mono` in globals.css. */
         mono: ["var(--font-sans)"],
       },

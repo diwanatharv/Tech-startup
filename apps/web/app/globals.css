@@ -29,6 +29,18 @@
     --key-lip: rgb(60 40 110 / 0.2);
     --key-rim: rgb(255 255 255 / 0.85);
     --key-edge: rgb(28 18 49 / 0.08);
+    /* Colour bands, from the Clicking site. */
+    --band-lilac: #C9B8FA;
+    --band-soft: #E8E0FB;
+    --pink: #FFB3D9;
+    --grape: #6A4BD6;
+    /* Keycap sides: a darker tint of each face. */
+    --edge-light: #CFC2EE;
+    --edge-lime: #8AA51E;
+    --edge-plum: #6E57A8;
+    --edge-lilac: #8E76DC;
+    --edge-danger: #8F1A36;
+    --edge-dark: #120B21;
     color-scheme: light;
   }
 
@@ -49,7 +61,7 @@
     --warning: #F5C451;
     --danger: #FF6B85;
     --key-lip: rgb(0 0 0 / 0.36);
-    --key-rim: rgb(255 255 255 / 0.18);
+    --key-rim: rgb(255 255 255 / 0.12);
     --key-edge: rgb(255 255 255 / 0.05);
     color-scheme: dark;
     color: var(--milk);
@@ -125,9 +137,9 @@
     --dur-drawer: 280ms;
     --dur-camera: 400ms;
 
-    /* One family: the system sans (SF Pro on Apple platforms). */
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-      "Helvetica Neue", system-ui, sans-serif;
+    /* Body: Hanken Grotesk. Display: Bricolage Grotesque, condensed. */
+    --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-display-stack: var(--font-display), var(--font-sans);
   }
 
   body {
@@ -138,12 +150,17 @@
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3 {
+  /* Headlines: heavy, condensed, tight. */
+  h1, h2 {
+    font-family: var(--font-display-stack);
+    font-weight: 800;
+    font-stretch: 85%;
+    letter-spacing: -0.025em;
+  }
+  h3 {
     font-family: var(--font-sans);
     font-weight: 700;
   }
-  h1 { letter-spacing: -0.015em; }
-  h2, h3 { letter-spacing: 0; }
 
   /* Readable body sizing scale. */
   .text-16 { font-size: 16px; line-height: 1.55; }
@@ -246,31 +263,59 @@
       display: none;
     }
   }
-  /* Tactile keycap for every button: the face colour comes from the
-     element's background, a darker lip along the bottom, a light top rim.
-     Pressing pushes the key down; a selected key stays latched half-down. */
+  /* Extruded keycap for every button: the element's background is the
+     face, and a solid side in a darker tint of it sits underneath. Pressing
+     sinks the key into its side; a selected key stays latched half-down. */
   .key {
     --lip: 4px;
+    --side: var(--edge-light);
     box-shadow:
-      inset 0 calc(var(--lip) * -1) 0 var(--key-lip),
-      inset 0 1px 0 var(--key-rim),
-      inset 0 0 0 1px var(--key-edge);
+      0 var(--lip) 0 var(--side),
+      inset 0 1px 0 var(--key-rim);
     transition:
-      transform 120ms var(--ease-out),
-      box-shadow 120ms var(--ease-out),
+      transform 110ms var(--ease-out),
+      box-shadow 110ms var(--ease-out),
       background-color 150ms ease,
       color 150ms ease;
+  }
+  .key-lg {
+    --lip: 6px;
+  }
+  .key.bg-lime,
+  .key.hover\:bg-lime-press:hover,
+  .group:hover .key[class*="group-hover:bg-lime"] {
+    --side: var(--edge-lime);
+  }
+  .key.bg-on-accent {
+    --side: var(--edge-plum);
+  }
+  .key.bg-lilac-fill,
+  .group[open] .key[class*="group-open:bg-lilac-fill"] {
+    --side: var(--edge-lilac);
+  }
+  .key.bg-danger {
+    --side: var(--edge-danger);
+  }
+  .theme-dark .key {
+    --side: var(--edge-dark);
+  }
+  .theme-dark .key.bg-lilac-fill {
+    --side: var(--edge-lilac);
   }
   .key[aria-pressed="true"],
   .key[aria-checked="true"],
   .key[aria-selected="true"],
   .key[aria-current="page"] {
-    --lip: 2px;
-    transform: translateY(2px);
+    transform: translateY(calc(var(--lip) / 2));
+    box-shadow:
+      0 calc(var(--lip) / 2) 0 var(--side),
+      inset 0 1px 0 var(--key-rim);
   }
   .key:active:not(:disabled) {
-    --lip: 1px;
-    transform: translateY(3px);
+    transform: translateY(var(--lip));
+    box-shadow:
+      0 0 0 var(--side),
+      inset 0 1px 0 var(--key-rim);
   }
 }
 

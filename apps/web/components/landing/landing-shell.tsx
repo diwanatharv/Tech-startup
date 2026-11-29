@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FaqRules } from "@/components/landing/faq-rules";
 import {
   ArrowGlyph,
   ReadoutScreen,
@@ -198,36 +199,7 @@ export function LandingShell({
           title="Questions people ask"
           lede="Short, checked answers. The numbers come from the same engine as the calculators."
         />
-        <div className="space-y-2">
-          {faq.map(({ q, a }) => (
-            <details key={q} className="group rounded-xl bg-surface open:pb-1">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-4 [&::-webkit-details-marker]:hidden">
-                <span className="text-[14.5px] font-bold leading-snug text-milk">
-                  {q}
-                </span>
-                <span
-                  aria-hidden
-                  className="key grid h-7 w-7 shrink-0 place-items-center rounded-md bg-control text-lilac group-open:bg-lilac-fill group-open:text-on-accent"
-                >
-                  <svg
-                    viewBox="0 0 10 10"
-                    className="h-2.5 w-2.5 transition-transform group-open:rotate-45"
-                  >
-                    <path
-                      d="M5 1v8M1 5h8"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </summary>
-              <p className="px-4 pb-4 text-[14px] font-medium leading-relaxed text-lilac">
-                {a}
-              </p>
-            </details>
-          ))}
-        </div>
+        <FaqRules items={faq} />
       </section>
 
       <section aria-labelledby="next" className="mt-16">
@@ -271,12 +243,13 @@ function SectionTitle({
     <div className="max-w-2xl">
       <h2
         id={id}
-        className="text-[24px] md:text-[28px] font-bold leading-tight text-milk"
+        className="text-milk"
+        style={{ fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1 }}
       >
         {title}
       </h2>
       {lede ? (
-        <p className="mt-2 text-[14px] font-medium leading-relaxed text-lilac">
+        <p className="mt-3 text-[15px] font-medium leading-relaxed text-lilac">
           {lede}
         </p>
       ) : null}

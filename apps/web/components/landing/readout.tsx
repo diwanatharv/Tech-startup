@@ -35,7 +35,7 @@ export function ReadoutScreen({
       <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <span
           className={cn(
-            "font-bold leading-none tabular text-lime",
+            "font-display font-extrabold leading-none tracking-[-0.03em] tabular text-lime [font-stretch:82%]",
             size === "lg" ? "text-[64px] md:text-[84px]" : "text-[40px]",
           )}
         >

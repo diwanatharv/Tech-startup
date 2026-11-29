@@ -14,7 +14,7 @@ Restyle the Loadplot web app (`apps/web`) in the visual language of the uploaded
 
 - **Name stays Loadplot.** Only the visual language changes. The new mark is a lime carton drawn in Clicky's keycap construction (flat faces separated by tone, rim hairline). Clicky's own keycap mark is not reused.
 - **Light, with dark screens.** First shipped dark only (as the kit and 001-design §1 say); switched to light on request (2026-11-29). The page runs a light palette derived from the kit: lavender-white ground, white cards, plum ink, lilac and lime as accents. The 3D stage and the home floor plan use `.theme-dark`, which restores the kit's dark palette, so they read as screens inside the page. There is still no theme toggle.
-- **One family: the system sans.** Archivo and IBM Plex are dropped (no web-font download). Numbers use tabular figures; `font-mono` now means "tabular sans".
+- **Type and UI from the Clicking site (useclicking.vercel.app).** Headlines use Bricolage Grotesque, heavy and condensed (weight 800, 82–88 % width, tight tracking); body and UI use Hanken Grotesk. Both are self-hosted through `next/font`. Numbers use tabular figures. Buttons are extruded keycaps: a solid side in a darker tint of the face that sinks when pressed (lime → olive, plum → purple, light → lilac). Pages are full-width colour bands (lilac, milk, lime) with a bento of colourful cards, a dark plum header button with lime text, a "Fair questions" FAQ in ruled rows, and a floating chapter dock on the home page that lights the current section lime.
 - **Item colours stay the colour-blind-safe palette.** They are data, not chrome. Item swatches are drawn as keycaps.
 
 ## 2. Tokens

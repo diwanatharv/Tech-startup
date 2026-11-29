@@ -5,6 +5,7 @@ import { FAVICON_DATA_URI } from "@/components/brand";
 import { ServiceWorker } from "@/components/service-worker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { body, display } from "./fonts";
 import "./globals.css";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
@@ -75,7 +76,7 @@ const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="flex flex-col min-h-screen font-sans antialiased bg-paper text-ink">
         <SiteHeader />
         <div className="flex-1">{children}</div>

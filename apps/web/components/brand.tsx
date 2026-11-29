@@ -32,10 +32,10 @@ const SOFT = { strokeWidth: 1.4, strokeLinejoin: "round" as const };
 
 export function Brand({ variant = "lockup", size = 30, className }: BrandProps) {
   return (
-    <span className={cn("inline-flex items-center gap-[11px]", className)}>
+    <span className={cn("inline-flex items-center gap-[9px]", className)}>
       <LoadplotMark size={size} />
       {variant === "lockup" ? (
-        <span className="font-sans font-bold text-[17px] leading-[1.2] text-milk">
+        <span className="font-display text-[21px] font-extrabold leading-none tracking-[-0.02em] text-milk [font-stretch:88%]">
           Loadplot
         </span>
       ) : null}

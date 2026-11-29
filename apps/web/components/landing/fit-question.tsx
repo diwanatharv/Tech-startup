@@ -101,8 +101,8 @@ function DimInput({
       onFocus={(e) => e.currentTarget.select()}
       style={{ width: `${Math.max(1, value.length) + 0.7}ch` }}
       className={cn(
-        "key inline-block align-baseline mx-[0.06em] px-[0.12em] rounded-[0.22em] bg-control text-center tabular",
-        "text-lilac caret-select hover:bg-control-selected focus:bg-control-selected",
+        "key key-lg inline-block align-baseline mx-[0.06em] px-[0.12em] rounded-[0.2em] bg-surface text-center tabular",
+        "text-grape caret-select hover:bg-paper focus:bg-paper",
         bad && "text-danger",
       )}
     />
@@ -137,15 +137,15 @@ export function FitQuestion() {
   return (
     <div>
       <div
-        className="font-bold text-milk max-w-[19ch] sm:max-w-none"
-        style={{ fontSize: "clamp(30px, 4.6vw, 58px)", lineHeight: 1.22 }}
+        className="max-w-[16ch] font-display font-extrabold tracking-[-0.03em] text-milk [font-stretch:82%] sm:max-w-none"
+        style={{ fontSize: "clamp(40px, 6.6vw, 96px)", lineHeight: 1.12 }}
       >
         How many{" "}
         <span className="whitespace-nowrap">
           <DimInput label="Length" value={l} onChange={setL} />×
           <DimInput label="Width" value={w} onChange={setW} />×
           <DimInput label="Height" value={h} onChange={setH} />
-          <span className="text-lilac"> cm</span>
+          <span className="text-on-accent"> cm</span>
         </span>{" "}
         boxes fit in a{" "}
         <ContainerMenu
@@ -156,10 +156,8 @@ export function FitQuestion() {
         ?
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="text-[12px] font-semibold text-lilac-text mr-1">
-          Try
-        </span>
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-[13px] font-semibold text-lilac">Try</span>
         {PRESETS.map((p) => (
           <button
             key={p.label}
@@ -169,7 +167,7 @@ export function FitQuestion() {
               setW(String(p.w));
               setH(String(p.h));
             }}
-            className="key h-7 px-2.5 rounded-md bg-control text-[11.5px] font-semibold text-lilac hover:text-milk"
+            className="key h-8 rounded-[10px] bg-surface px-3 text-[13px] font-bold text-on-accent hover:bg-paper"
           >
             {p.label.toLowerCase()}
           </button>
@@ -180,18 +178,18 @@ export function FitQuestion() {
         <div>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <span
-              className="font-bold text-milk tabular leading-none"
-              style={{ fontSize: "clamp(64px, 9vw, 120px)" }}
+              className="font-display font-extrabold leading-none tracking-[-0.035em] text-milk tabular [font-stretch:82%]"
+              style={{ fontSize: "clamp(80px, 12vw, 168px)" }}
               aria-hidden
             >
               {fit ? fmt.format(shown) : "–"}
             </span>
-            <span className="text-[20px] md:text-[24px] font-bold text-milk">
+            <span className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-milk [font-stretch:85%] md:text-[32px]">
               {fit?.fitted === 1 ? "box" : "boxes"}
             </span>
           </div>
           <p
-            className="mt-3 text-[14px] md:text-[15px] font-medium text-lilac max-w-xl"
+            className="mt-3 max-w-xl text-[16px] font-medium leading-relaxed text-lilac md:text-[17px]"
             aria-live="polite"
           >
             {!fit
@@ -204,11 +202,11 @@ export function FitQuestion() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={href}
-            className="key inline-flex items-center justify-center h-11 px-6 rounded-lg bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press"
+            className="key key-lg inline-flex h-14 items-center justify-center rounded-[14px] bg-on-accent px-7 text-[17px] font-bold text-white"
           >
             See it in 3D
           </Link>
-          <span className="text-[12px] font-medium text-lilac-text">
+          <span className="text-[13px] font-medium text-lilac">
             Free. No sign-up.
           </span>
         </div>
@@ -245,94 +243,101 @@ function FloorPlan({
     : 0;
 
   return (
-    <figure className="theme-dark mt-10 rounded-xl bg-stage p-3 md:p-4">
-      <div className="flex items-stretch gap-3">
-        <div className="flex w-3 flex-col items-center gap-1.5" aria-hidden>
-          <span className="flex-1 w-1.5 rounded-chip bg-lime" />
-          <span className="text-[10px] font-semibold text-lilac-text [writing-mode:vertical-rl] rotate-180">
-            Door
-          </span>
-        </div>
-        <div className="flex-1 min-w-0">
-          <div
-            role="img"
-            aria-label={
-              has
-                ? `Floor plan from above: ${fit.nx} boxes along the length, ${fit.ny} across, ${fmt.format(fit.nx * fit.ny)} per layer.`
-                : "Empty container floor."
-            }
-            className="relative rounded-[12px] bg-paper ring-1 ring-inset ring-plum3 overflow-hidden"
-            style={{ aspectRatio: `${length} / ${width}` }}
-          >
-            {has ? (
-              <>
-                <div
-                  key={runKey}
-                  className="floor-fill absolute left-0 top-0"
-                  style={
-                    {
-                      width: `${cols * cellW}%`,
-                      height: `${rows * cellH}%`,
-                      backgroundImage: tile(ITEM, unit, unit * ratio),
-                      backgroundSize: `${100 / cols}% ${100 / rows}%`,
-                      "--cols": cols,
-                      "--dur": `${dur}ms`,
-                    } as CSSProperties
-                  }
-                />
-                <div
-                  key={`${runKey}-front`}
-                  className="floor-front absolute left-0 top-0"
-                  style={
-                    {
-                      width: `${cellW}%`,
-                      height: `${rows * cellH}%`,
-                      backgroundImage: tile(LIME, unit, unit * ratio),
-                      backgroundSize: `100% ${100 / rows}%`,
-                      "--cols": cols,
-                      "--dur": `${dur}ms`,
-                    } as CSSProperties
-                  }
-                />
-              </>
-            ) : null}
+    <figure className="mt-12">
+      <div className="theme-dark rounded-[22px] border-[6px] border-on-accent bg-stage p-3 md:p-5">
+        <div className="flex items-stretch gap-3">
+          <div className="flex w-3 flex-col items-center gap-1.5" aria-hidden>
+            <span className="flex-1 w-1.5 rounded-chip bg-lime" />
+            <span className="text-[10px] font-semibold text-lilac-text [writing-mode:vertical-rl] rotate-180">
+              Door
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <div
+              role="img"
+              aria-label={
+                has
+                  ? `Floor plan from above: ${fit.nx} boxes along the length, ${fit.ny} across, ${fmt.format(fit.nx * fit.ny)} per layer.`
+                  : "Empty container floor."
+              }
+              className="relative rounded-[12px] bg-paper ring-1 ring-inset ring-plum3 overflow-hidden"
+              style={{ aspectRatio: `${length} / ${width}` }}
+            >
+              {has ? (
+                <>
+                  <div
+                    key={runKey}
+                    className="floor-fill absolute left-0 top-0"
+                    style={
+                      {
+                        width: `${cols * cellW}%`,
+                        height: `${rows * cellH}%`,
+                        backgroundImage: tile(ITEM, unit, unit * ratio),
+                        backgroundSize: `${100 / cols}% ${100 / rows}%`,
+                        "--cols": cols,
+                        "--dur": `${dur}ms`,
+                      } as CSSProperties
+                    }
+                  />
+                  <div
+                    key={`${runKey}-front`}
+                    className="floor-front absolute left-0 top-0"
+                    style={
+                      {
+                        width: `${cellW}%`,
+                        height: `${rows * cellH}%`,
+                        backgroundImage: tile(LIME, unit, unit * ratio),
+                        backgroundSize: `100% ${100 / rows}%`,
+                        "--cols": cols,
+                        "--dur": `${dur}ms`,
+                      } as CSSProperties
+                    }
+                  />
+                </>
+              ) : null}
+            </div>
           </div>
         </div>
+        <figcaption className="mt-3 pl-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[12px] font-medium text-lilac tabular">
+          <span>
+            Floor, seen from above ·{" "}
+            <span className="font-bold text-milk">
+              {(length / 100).toFixed(2)} m
+            </span>{" "}
+            ×{" "}
+            <span className="font-bold text-milk">
+              {(width / 100).toFixed(2)} m
+            </span>
+          </span>
+          <span className="flex flex-wrap gap-x-5 gap-y-1">
+            <span>
+              <span className="font-bold text-milk">
+                {has ? fmt.format(fit.nx * fit.ny) : 0}
+              </span>{" "}
+              per layer
+            </span>
+            <span>
+              <span className="font-bold text-milk">{has ? fit.nz : 0}</span>{" "}
+              layers
+            </span>
+            <span>
+              <span className="font-bold text-milk">{floorPct} %</span> of the
+              floor
+            </span>
+            <span>
+              <span className="font-bold text-milk">
+                {has ? Math.round(fit.utilization) : 0} %
+              </span>{" "}
+              of the space
+            </span>
+          </span>
+        </figcaption>
       </div>
-      <figcaption className="mt-3 pl-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[12px] font-medium text-lilac tabular">
-        <span>
-          Floor, seen from above ·{" "}
-          <span className="font-bold text-milk">
-            {(length / 100).toFixed(2)} m
-          </span>{" "}
-          ×{" "}
-          <span className="font-bold text-milk">
-            {(width / 100).toFixed(2)} m
-          </span>
-        </span>
-        <span className="flex flex-wrap gap-x-5 gap-y-1">
-          <span>
-            <span className="font-bold text-milk">
-              {has ? fmt.format(fit.nx * fit.ny) : 0}
-            </span>{" "}
-            per layer
-          </span>
-          <span>
-            <span className="font-bold text-milk">{has ? fit.nz : 0}</span>{" "}
-            layers
-          </span>
-          <span>
-            <span className="font-bold text-milk">{floorPct} %</span> of the
-            floor
-          </span>
-          <span>
-            <span className="font-bold text-milk">
-              {has ? Math.round(fit.utilization) : 0} %
-            </span>{" "}
-            of the space
-          </span>
-        </span>
-      </figcaption>
+      {/* The base, so the screen reads as a laptop like the rest of the page. */}
+      <div
+        aria-hidden
+        className="mx-auto h-3 w-[104%] -translate-x-[2%] rounded-b-[14px] bg-[var(--edge-lilac)]"
+      />
     </figure>
   );
 }
