@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface TabOption<T extends string> {
@@ -17,9 +16,8 @@ export interface TabsProps<T extends string> {
 }
 
 /*
- * Segmented control: a `control` track (7px) with the selected segment in
- * `control-selected` (6px). A 1px divider separates unselected neighbours
- * and disappears beside the selection.
+ * Segmented control as a row of keys in a plum well. The selected key is
+ * latched half-down in `control-selected`.
  */
 export function Tabs<T extends string>({
   value,
@@ -32,35 +30,24 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn("inline-flex items-center rounded-track bg-control", className)}
+      className={cn("inline-flex items-center gap-1 rounded-lg bg-paper p-1", className)}
     >
-      {options.map((option, i) => {
+      {options.map((option) => {
         const active = option.value === value;
-        const prevActive = i > 0 && options[i - 1].value === value;
         return (
-          <React.Fragment key={option.value}>
-            {i > 0 ? (
-              <span
-                aria-hidden
-                className={cn(
-                  "h-3.5 w-px shrink-0",
-                  active || prevActive ? "bg-transparent" : "bg-segment-divider",
-                )}
-              />
-            ) : null}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onValueChange(option.value)}
-              className={cn(
-                "min-w-[44px] h-7 px-3 text-[13px] rounded-md text-milk transition-colors",
-                active ? "bg-control-selected font-semibold" : "font-normal hover:text-lilac",
-              )}
-            >
-              {option.label}
-            </button>
-          </React.Fragment>
+          <button
+            key={option.value}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onValueChange(option.value)}
+            className={cn(
+              "key min-w-[40px] h-7 px-2.5 text-[13px] rounded-md text-milk",
+              active ? "bg-control-selected font-semibold" : "bg-control font-normal hover:text-lilac",
+            )}
+          >
+            {option.label}
+          </button>
         );
       })}
     </div>

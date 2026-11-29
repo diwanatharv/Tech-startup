@@ -22,8 +22,8 @@ export function ChoiceRow({ title, description, selected, onSelect, glyph }: Cho
       aria-checked={selected}
       onClick={onSelect}
       className={cn(
-        "group w-full min-h-[44px] flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left transition-colors",
-        selected ? "bg-lime text-on-accent" : "text-milk hover:bg-control",
+        "key group w-full min-h-[44px] flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left",
+        selected ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
       )}
     >
       {glyph ? (

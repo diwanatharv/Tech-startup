@@ -51,7 +51,7 @@ export function LandingShell({
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link
             href={cta.href}
-            className="inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto h-[42px] px-6 rounded-chip bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press press"
+            className="inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto h-[42px] px-6 rounded-lg bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press key"
           >
             {cta.label}
           </Link>

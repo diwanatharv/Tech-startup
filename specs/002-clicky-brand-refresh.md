@@ -39,10 +39,11 @@ Radii by role: 6 controls, 7 tracks, 12 rows, 14–16 pads and panels, 20 cards,
 
 ## 3. Component rules
 
-- **Primary button:** lime pill, on-accent bold label, scales to 96% when pressed. One per screen.
-- **Soft button:** control fill, 6px radius. **Segmented control** (units): control track, control-selected segment, divider between unselected neighbours.
-- **Pills** (quick start, US/EU, header nav): lilac text; selected is a lilac fill with on-accent text.
-- **Pick-one lists** (containers, trucks, pallets): rows with name, one-line spec and a checkmark; selected row is lime. State never relies on colour alone.
+- **Every button is a tactile keycap** (`.key` in `globals.css`): the element's fill is the face, with a darker 4px lip along the bottom and a light top rim. Pressing pushes the key down 3px; a selected key (`aria-pressed`, `aria-checked`, `aria-selected`, `aria-current`) stays latched 2px down. Corners are keycap radii (6–12px), not pills.
+- **Primary button:** lime key, on-accent bold label. One per screen. **Soft button:** control key.
+- **Segmented control** (units, camera views): keys in a plum well; the selected key is `control-selected` (or lilac for camera views).
+- **Small keys** (quick start, US/EU, header nav): control face with lilac text; selected is a lilac face with on-accent text.
+- **Pick-one lists** (containers, trucks, pallets) and item rows: control keys with name and one-line spec; the selected key is lime with a checkmark. State never relies on colour alone.
 - **Switches:** 36 × 21 pill; off is a lilac knob on plum3, on is an on-accent knob on lime.
 - **Cards:** plum2, radius 20, no border or shadow. Section labels are sentence case, bold, never uppercase or tracked.
 - **Inputs:** control fill, no border, lilac focus ring. Dimension and quantity fields carry a caption (L, W, H, Qty, kg) and an accessible name.

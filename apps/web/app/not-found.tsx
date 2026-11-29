@@ -17,7 +17,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/container-load-calculator"
-          className="inline-flex items-center justify-center mt-6 h-[42px] min-w-[208px] px-6 rounded-chip bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press press"
+          className="inline-flex items-center justify-center mt-6 h-[42px] min-w-[208px] px-6 rounded-lg bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press key"
         >
           Open the calculator
         </Link>

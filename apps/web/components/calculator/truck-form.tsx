@@ -158,7 +158,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
         <Label>Truck</Label>
         <UnitsToggle value={v.units} onValueChange={setUnits} />
       </div>
-      <div className="flex gap-0.5">
+      <div className="flex gap-1.5">
         {([
           ["us", "US", TRUCK_ORDER_US],
           ["eu", "EU", TRUCK_ORDER_EU],
@@ -169,10 +169,10 @@ export function TruckForm({ initial, onPlanChange }: Props) {
             onClick={() => setTruck(order[0])}
             aria-pressed={truck.region === key}
             className={cn(
-              "h-[22px] px-[9px] rounded-chip text-[11.5px] font-semibold transition-colors",
+              "key h-7 px-3 rounded-md text-[11.5px] font-semibold",
               truck.region === key
                 ? "bg-lilac text-on-accent"
-                : "text-lilac hover:bg-control",
+                : "bg-control text-lilac hover:text-milk",
             )}
           >
             {label}
@@ -195,7 +195,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
             onClick={() => setMode("boxes")}
             aria-pressed={v.mode === "boxes"}
             className={cn(
-              "group rounded-lg px-3 py-2 text-left transition-colors press",
+              "group rounded-lg px-3 py-2 text-left key",
               v.mode === "boxes" ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
             )}
           >
@@ -207,7 +207,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
             onClick={() => setMode("pallets")}
             aria-pressed={v.mode === "pallets"}
             className={cn(
-              "group rounded-lg px-3 py-2 text-left transition-colors press",
+              "group rounded-lg px-3 py-2 text-left key",
               v.mode === "pallets" ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
             )}
           >
@@ -231,7 +231,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
                 onClick={() => setRotation(key)}
                 aria-pressed={v.rotationLock === key}
                 className={cn(
-                  "rounded-lg px-2 py-1.5 font-semibold transition-colors press",
+                  "rounded-lg px-2 py-1.5 font-semibold key",
                   v.rotationLock === key
                     ? "bg-lime text-on-accent"
                     : "bg-control text-milk hover:bg-control-selected",
@@ -262,7 +262,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
                       type="button"
                       aria-label={`Remove ${b.name}`}
                       onClick={() => removeBox(i)}
-                      className="h-8 w-8 rounded-md text-lilac hover:bg-control-selected"
+                      className="key h-8 w-8 shrink-0 rounded-md bg-control text-lilac hover:text-milk"
                     >
                       ×
                     </button>
@@ -299,7 +299,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
                       type="button"
                       aria-label={`Remove ${p.name}`}
                       onClick={() => removePallet(i)}
-                      className="h-8 w-8 rounded-md text-lilac hover:bg-control-selected"
+                      className="key h-8 w-8 shrink-0 rounded-md bg-control text-lilac hover:text-milk"
                     >
                       ×
                     </button>

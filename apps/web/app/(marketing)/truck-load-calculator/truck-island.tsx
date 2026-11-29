@@ -95,7 +95,7 @@ export function TruckIsland({ initial }: Props) {
         <button
           type="button"
           onClick={() => setPalette(true)}
-          className="h-6 px-2 rounded-md bg-control text-[12px] font-semibold text-milk hover:bg-control-selected"
+          className="key h-7 px-2 rounded-md bg-control text-[12px] font-semibold text-milk hover:bg-control-selected"
           title="Open command palette"
         >
           ⌘K

@@ -189,7 +189,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
             onClick={() => setHeightMode("total_including_pallet")}
             aria-pressed={value.heightMode === "total_including_pallet"}
             className={cn(
-              "group rounded-lg px-3 py-2 text-left transition-colors press",
+              "group rounded-lg px-3 py-2 text-left key",
               value.heightMode === "total_including_pallet"
                 ? "bg-lime text-on-accent"
                 : "bg-control text-milk hover:bg-control-selected",
@@ -203,7 +203,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
             onClick={() => setHeightMode("load_only")}
             aria-pressed={value.heightMode === "load_only"}
             className={cn(
-              "group rounded-lg px-3 py-2 text-left transition-colors press",
+              "group rounded-lg px-3 py-2 text-left key",
               value.heightMode === "load_only"
                 ? "bg-lime text-on-accent"
                 : "bg-control text-milk hover:bg-control-selected",
@@ -300,7 +300,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                     type="button"
                     onClick={() => removeItem(i)}
                     aria-label={`Remove ${it.name}`}
-                    className="h-8 w-8 rounded-md text-lilac hover:bg-control-selected"
+                    className="key h-8 w-8 shrink-0 rounded-md bg-control text-lilac hover:text-milk"
                   >
                     ×
                   </button>

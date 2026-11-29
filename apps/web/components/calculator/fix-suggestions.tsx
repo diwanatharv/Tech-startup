@@ -44,7 +44,7 @@ export function FixSuggestions({ result, current, onApply }: Props) {
             key={key}
             type="button"
             onClick={() => onApply(key)}
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-chip bg-stage-raised text-stage-text text-[12px] hover:bg-control-selected transition-colors press"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-stage-raised text-stage-text text-[12px] hover:bg-control-selected key"
           >
             <svg viewBox="0 0 16 16" className="h-3 w-3 text-orange-600" aria-hidden>
               <path

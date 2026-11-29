@@ -82,13 +82,13 @@ export default function HomePage() {
           >
             <Link
               href="/container-load-calculator"
-              className="inline-flex items-center justify-center whitespace-nowrap h-[42px] px-6 rounded-chip bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press press"
+              className="inline-flex items-center justify-center whitespace-nowrap h-[42px] px-6 rounded-lg bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press key"
             >
               Open the container calculator
             </Link>
             <Link
               href="/pallet-calculator"
-              className="inline-flex items-center justify-center whitespace-nowrap h-[42px] px-6 rounded-chip bg-control text-milk font-semibold text-[14px] hover:bg-control-selected press"
+              className="inline-flex items-center justify-center whitespace-nowrap h-[42px] px-6 rounded-lg bg-control text-milk font-semibold text-[14px] hover:bg-control-selected key"
             >
               Open the pallet calculator
             </Link>

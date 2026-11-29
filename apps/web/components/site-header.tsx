@@ -53,7 +53,7 @@ export function SiteHeader() {
           <Brand />
         </Link>
         {/* Three calculators: pills, with the current one filled in lilac. */}
-        <nav aria-label="Calculators" className="flex items-center gap-0.5">
+        <nav aria-label="Calculators" className="flex items-center gap-1.5">
           {CALCULATORS.map((c) => {
             const current = pathname?.startsWith(c.href) ?? false;
             return (
@@ -63,8 +63,8 @@ export function SiteHeader() {
                 title={c.hint}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "h-8 px-3 inline-flex items-center rounded-chip text-[13.5px] font-semibold transition-colors",
-                  current ? "bg-lilac text-on-accent" : "text-lilac hover:bg-control",
+                  "key h-8 px-3 inline-flex items-center rounded-[10px] text-[13.5px] font-semibold",
+                  current ? "bg-lilac text-on-accent" : "bg-control text-lilac hover:text-milk",
                 )}
               >
                 {c.label}

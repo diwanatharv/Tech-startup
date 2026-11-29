@@ -21,7 +21,7 @@ function ContainerGlyph() {
 
 export function ContainerPicker({ value, onValueChange }: ContainerPickerProps) {
   return (
-    <div role="radiogroup" aria-label={strings.form.container} className="space-y-0.5 -mx-2.5">
+    <div role="radiogroup" aria-label={strings.form.container} className="space-y-1.5">
       {CONTAINER_ORDER.map((key) => {
         const p = CONTAINER_PRESETS[key];
         const m3 = (p.l * p.w * p.h) / 1_000_000;

@@ -187,12 +187,31 @@
       animation: none;
     }
   }
-  /* Pressed tiles and the primary button scale to 96% with a quick spring. */
-  .press {
-    transition: transform var(--dur-press) var(--ease-spring);
+  /* Tactile keycap for every button: the face colour comes from the
+     element's background, a darker lip along the bottom, a light top rim.
+     Pressing pushes the key down; a selected key stays latched half-down. */
+  .key {
+    --lip: 4px;
+    box-shadow:
+      inset 0 calc(var(--lip) * -1) 0 rgb(0 0 0 / 0.36),
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 0 0 1px rgb(255 255 255 / 0.05);
+    transition:
+      transform 120ms var(--ease-out),
+      box-shadow 120ms var(--ease-out),
+      background-color 150ms ease,
+      color 150ms ease;
   }
-  .press:active {
-    transform: scale(0.96);
+  .key[aria-pressed="true"],
+  .key[aria-checked="true"],
+  .key[aria-selected="true"],
+  .key[aria-current="page"] {
+    --lip: 2px;
+    transform: translateY(2px);
+  }
+  .key:active:not(:disabled) {
+    --lip: 1px;
+    transform: translateY(3px);
   }
 }
 

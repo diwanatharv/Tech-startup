@@ -37,7 +37,7 @@ export function SpacePicker({
   ariaLabel,
 }: SpacePickerProps) {
   return (
-    <div role="radiogroup" aria-label={ariaLabel} className="space-y-0.5 -mx-2.5">
+    <div role="radiogroup" aria-label={ariaLabel} className="space-y-1.5">
       {order.map((id) => {
         const p = presets[id];
         if (!p) return null;

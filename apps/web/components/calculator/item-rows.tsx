@@ -52,7 +52,7 @@ export function ItemRows({ result, focusName, onFocus }: Props) {
   return (
     <div className="mt-4 space-y-1.5">
       <div className="section-label">Items</div>
-      <ul className="space-y-0.5">
+      <ul className="space-y-1.5">
         {rows.map(([name, g], i) => {
           const active = focusName === name;
           return (
@@ -61,8 +61,8 @@ export function ItemRows({ result, focusName, onFocus }: Props) {
                 type="button"
                 onClick={() => onFocus(active ? null : name)}
                 className={cn(
-                  "group w-full flex items-center gap-2.5 h-11 px-2.5 rounded-lg text-left transition-colors",
-                  active ? "bg-lime text-on-accent" : "text-milk hover:bg-control",
+                  "key group w-full flex items-center gap-2.5 h-11 px-2.5 rounded-lg text-left",
+                  active ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
                 )}
                 aria-pressed={active}
               >

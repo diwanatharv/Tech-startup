@@ -90,15 +90,15 @@ export default function DesignPage() {
             <p className="text-[12px] font-medium text-lilac">Paste 40x30x20 to fill all three.</p>
           </Card>
           <Card className="space-y-3">
-            <div className="section-label">Pills</div>
-            <div className="flex flex-wrap gap-0.5">
-              <span className="h-[22px] px-[9px] rounded-chip bg-lilac text-on-accent text-[11.5px] font-semibold inline-flex items-center">
+            <div className="section-label">Keys</div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="key h-7 px-2.5 rounded-md bg-lilac text-on-accent text-[11.5px] font-semibold inline-flex items-center">
                 All
               </span>
-              <span className="h-[22px] px-[9px] rounded-chip text-lilac text-[11.5px] font-semibold inline-flex items-center">
+              <span className="key h-7 px-2.5 rounded-md bg-control text-lilac text-[11.5px] font-semibold inline-flex items-center">
                 Containers
               </span>
-              <span className="h-[22px] px-[9px] rounded-chip text-lilac text-[11.5px] font-semibold inline-flex items-center">
+              <span className="key h-7 px-2.5 rounded-md bg-control text-lilac text-[11.5px] font-semibold inline-flex items-center">
                 Trucks
               </span>
             </div>
