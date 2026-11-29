@@ -2,10 +2,31 @@
  * Canonical brand token values. Mirrors `app/globals.css` — both files must
  * agree. The contrast test in `theme-tokens.test.ts` walks every text and
  * background pair the UI uses, so drift between CSS and this file fails the
- * build. The interface is dark only.
+ * build. The page runs light; the 3D stage and floor plan run `.theme-dark`.
  */
 
 export const TOKENS = {
+  plum: "#F4F1FA",
+  plum2: "#FFFFFF",
+  plum3: "#DCD3EF",
+  control: "#ECE7F7",
+  control_selected: "#DFD8F2",
+  milk: "#1C1231",
+  lilac: "#4A3C78",
+  lilac_fill: "#CEBDFC",
+  lilac_text: "#5E5289",
+  muted_text: "#6E6496",
+  select: "#6A4FD6",
+  lime: "#D6F74C",
+  lime_press: "#C4E43F",
+  on_accent: "#1C1231",
+  success_text: "#4C6A00",
+  warning: "#8A5A00",
+  danger: "#C2244A",
+} as const;
+
+/** `.theme-dark`: the 3D stage and the hero floor plan. */
+export const DARK = {
   plum: "#1C1231",
   plum2: "#2A1C48",
   plum3: "#3A2A62",
@@ -13,11 +34,14 @@ export const TOKENS = {
   control_selected: "#52486B",
   milk: "#F5F1FF",
   lilac: "#CEBDFC",
+  lilac_fill: "#CEBDFC",
   lilac_text: "#B3A4DB",
   muted_text: "#9689BB",
+  select: "#CEBDFC",
   lime: "#D6F74C",
   lime_press: "#C4E43F",
   on_accent: "#1C1231",
+  success_text: "#D6F74C",
   warning: "#F5C451",
   danger: "#FF6B85",
 } as const;

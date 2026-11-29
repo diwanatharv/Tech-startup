@@ -39,14 +39,14 @@ test("header links the three calculators and marks the current one", async ({
   );
 });
 
-test("renders on the plum ground with no theme toggle", async ({ page }) => {
+test("renders on the light lavender ground with no theme toggle", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await expect(page.locator('header button[aria-label*="theme"]')).toHaveCount(0);
   const bg = await page.evaluate(
     () => getComputedStyle(document.body).backgroundColor,
   );
-  expect(bg).toBe("rgb(28, 18, 49)");
+  expect(bg).toBe("rgb(244, 241, 250)");
 });
 
 test("pallet calculator renders the QA A4 result (40 boxes / pallet)", async ({

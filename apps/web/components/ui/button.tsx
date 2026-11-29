@@ -20,7 +20,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       className={cn(
-        "key inline-flex items-center justify-center gap-1.5 rounded-lg",
+        "key inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg",
         "disabled:opacity-50 disabled:pointer-events-none",
         variant === "default" && "bg-lime text-on-accent font-bold hover:bg-lime-press",
         variant === "ghost" && "bg-plum2 text-milk font-semibold hover:bg-control",

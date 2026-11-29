@@ -19,9 +19,9 @@ export default function DesignPage() {
         <div className="text-[12.5px] font-semibold text-lilac">Design system</div>
         <h1 className="font-bold text-32 mt-2 text-milk">Loadplot tokens and components</h1>
         <p className="text-[13.5px] font-medium text-lilac mt-2 max-w-2xl leading-relaxed">
-          Dark only. Plum surfaces, milk text, lilac for navigation and secondary
-          text, one lime for on and the main action. Surfaces separate by tone, not
-          borders. Tokens are CSS variables in <code>globals.css</code>, with
+          Light lavender ground, white cards, plum ink, lilac for navigation and
+          secondary text, one lime for on and the main action. Surfaces separate by
+          tone, not borders. The 3D stage stays dark. Tokens are CSS variables in <code>globals.css</code>, with
           Tailwind utilities under the same names.
         </p>
       </header>
@@ -92,7 +92,7 @@ export default function DesignPage() {
           <Card className="space-y-3">
             <div className="section-label">Keys</div>
             <div className="flex flex-wrap gap-1.5">
-              <span className="key h-7 px-2.5 rounded-md bg-lilac text-on-accent text-[11.5px] font-semibold inline-flex items-center">
+              <span className="key h-7 px-2.5 rounded-md bg-lilac-fill text-on-accent text-[11.5px] font-semibold inline-flex items-center">
                 All
               </span>
               <span className="key h-7 px-2.5 rounded-md bg-control text-lilac text-[11.5px] font-semibold inline-flex items-center">

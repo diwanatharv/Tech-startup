@@ -108,7 +108,7 @@ function LimitingBadge({ factor }: { factor: LimitingFactor }) {
 function FillBar({ pct }: { pct: number }) {
   const clamped = Math.max(0, Math.min(100, pct));
   const tone =
-    clamped >= 80 ? "bg-lime" : "bg-lilac";
+    "bg-select";
   return (
     <div
       role="progressbar"
@@ -145,7 +145,7 @@ function Stat({
       <div
         className={cn(
           "text-[28px] leading-[1.2] font-bold tabular-nums mt-1",
-          tone === "accent" ? "text-lime" : "text-foreground",
+          tone === "accent" ? "text-success-text" : "text-foreground",
         )}
       >
         {value}

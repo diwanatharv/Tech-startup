@@ -148,7 +148,7 @@ function Toggle({
         aria-checked={value}
         onClick={() => onChange(!value)}
         className={cn(
-          "relative h-[21px] w-9 shrink-0 rounded-chip transition-colors",
+          "relative h-[21px] w-9 shrink-0 rounded-chip transition-colors shadow-[inset_0_0_0_1px_var(--key-edge)]",
           value ? "bg-lime" : "bg-plum3",
         )}
       >

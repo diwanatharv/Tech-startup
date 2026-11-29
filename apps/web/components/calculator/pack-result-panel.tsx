@@ -89,7 +89,7 @@ function countLayers(result: PackResult): number {
 function FillBar({ pct }: { pct: number }) {
   const clamped = Math.max(0, Math.min(100, pct));
   const tone =
-    clamped >= 80 ? "bg-lime" : "bg-lilac";
+    "bg-select";
   return (
     <div
       role="progressbar"

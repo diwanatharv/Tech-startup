@@ -108,7 +108,7 @@ function ViewGroup({
           className={cn(
             "key px-2.5 h-7 text-[11.5px] font-semibold rounded-md",
             value === v
-              ? "bg-lilac text-on-accent"
+              ? "bg-lilac-fill text-on-accent"
               : "bg-stage-raised text-lilac hover:text-milk",
           )}
         >

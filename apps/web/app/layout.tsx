@@ -67,8 +67,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1C1231",
-  colorScheme: "dark",
+  themeColor: "#F4F1FA",
+  colorScheme: "light",
 };
 
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="flex-1">{children}</div>
         <SiteFooter />
         <Toaster
-          theme="dark"
+          theme="light"
           position="bottom-right"
           toastOptions={{
             style: {
@@ -89,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               color: "var(--milk)",
               border: "none",
               borderRadius: "16px",
+              boxShadow: "0 10px 32px rgb(28 18 49 / 0.16)",
             },
           }}
         />

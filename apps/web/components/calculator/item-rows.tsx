@@ -19,7 +19,7 @@ const ITEM_COLORS = [
   "#FF9D9A",
 ];
 
-function nameToColor(name: string): string {
+export function nameToColor(name: string): string {
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) | 0;
   return ITEM_COLORS[Math.abs(hash) % ITEM_COLORS.length];

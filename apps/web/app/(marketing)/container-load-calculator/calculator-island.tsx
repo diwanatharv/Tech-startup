@@ -227,7 +227,7 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
 
   const stage = (
     <>
-      <div className="relative rounded-xl overflow-hidden bg-stage h-[60vh] min-h-[460px]">
+      <div className="theme-dark relative rounded-xl overflow-hidden bg-stage h-[60vh] min-h-[460px]">
         <ContainerViewer
           ref={viewerRef}
           result={result}

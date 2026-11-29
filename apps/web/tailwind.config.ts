@@ -18,6 +18,7 @@ const config: Config = {
         "segment-divider": "var(--segment-divider)",
         milk: "var(--milk)",
         lilac: "var(--lilac)",
+        "lilac-fill": "var(--lilac-fill)",
         "lilac-text": "var(--lilac-text)",
         "muted-text": "var(--muted-text)",
         lime: "var(--lime)",
@@ -103,7 +104,7 @@ const config: Config = {
       boxShadow: {
         stage: "none",
         knob: "0 0.5px 2px #00000040",
-        menu: "0 6px 32px #00000059",
+        menu: "0 10px 32px rgb(28 18 49 / 0.16)",
       },
       transitionTimingFunction: {
         "out-ui": "cubic-bezier(0.23, 1, 0.32, 1)",

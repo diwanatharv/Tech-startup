@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Free 3D load planner for containers, trucks and pallets.",
     start_url: "/container-load-calculator",
     display: "standalone",
-    background_color: "#1C1231",
-    theme_color: "#1C1231",
+    background_color: "#F4F1FA",
+    theme_color: "#F4F1FA",
     icons: [
       {
         src: "/icon.svg",

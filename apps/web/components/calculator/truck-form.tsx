@@ -171,7 +171,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
             className={cn(
               "key h-7 px-3 rounded-md text-[11.5px] font-semibold",
               truck.region === key
-                ? "bg-lilac text-on-accent"
+                ? "bg-lilac-fill text-on-accent"
                 : "bg-control text-lilac hover:text-milk",
             )}
           >

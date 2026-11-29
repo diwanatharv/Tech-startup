@@ -64,7 +64,7 @@ export function SiteHeader() {
                 aria-current={current ? "page" : undefined}
                 className={cn(
                   "key h-8 px-3 inline-flex items-center rounded-[10px] text-[13.5px] font-semibold",
-                  current ? "bg-lilac text-on-accent" : "bg-control text-lilac hover:text-milk",
+                  current ? "bg-lilac-fill text-on-accent" : "bg-control text-lilac hover:text-milk",
                 )}
               >
                 {c.label}

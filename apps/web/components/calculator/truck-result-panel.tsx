@@ -113,7 +113,7 @@ function FillBar({
 }) {
   const c = Math.max(0, Math.min(100, pct));
   const cls =
-    tone === "warning" ? "bg-warning" : tone === "primary" || c < 80 ? "bg-lilac" : "bg-lime";
+    tone === "warning" ? "bg-warning" : "bg-select";
   return (
     <div
       role="progressbar"

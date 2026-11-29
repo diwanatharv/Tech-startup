@@ -13,7 +13,7 @@ Restyle the Loadplot web app (`apps/web`) in the visual language of the uploaded
 ## 1. Decisions
 
 - **Name stays Loadplot.** Only the visual language changes. The new mark is a lime carton drawn in Clicky's keycap construction (flat faces separated by tone, rim hairline). Clicky's own keycap mark is not reused.
-- **Dark only.** Matches both the kit ("the interface is dark only") and 001-design §1 ("dark mode default, no light mode in Phase A"). The theme toggle, the no-FOUC script and the light palette are removed. Print still renders on white.
+- **Light, with dark screens.** First shipped dark only (as the kit and 001-design §1 say); switched to light on request (2026-11-29). The page runs a light palette derived from the kit: lavender-white ground, white cards, plum ink, lilac and lime as accents. The 3D stage and the home floor plan use `.theme-dark`, which restores the kit's dark palette, so they read as screens inside the page. There is still no theme toggle.
 - **One family: the system sans.** Archivo and IBM Plex are dropped (no web-font download). Numbers use tabular figures; `font-mono` now means "tabular sans".
 - **Item colours stay the colour-blind-safe palette.** They are data, not chrome. Item swatches are drawn as keycaps.
 
@@ -21,19 +21,22 @@ Restyle the Loadplot web app (`apps/web`) in the visual language of the uploaded
 
 Brand values live in `apps/web/app/globals.css`; existing app token names (`paper`, `surface`, `ink`, `steel-*`, `orange-*`, `stage-*`) now resolve to them, so components keep compiling. `lib/theme-tokens.ts` mirrors the values for the contrast test.
 
-| Role | Token | Value |
-|---|---|---|
-| Page ground | `plum` → `paper` | `#1C1231` |
-| Raised surface (cards, aside, stage) | `plum2` → `surface` | `#2A1C48` |
-| Off track, hairline | `plum3` | `#3A2A62` |
-| Control fill / selected | `control` / `control-selected` | `#392E56` / `#52486B` |
-| Primary text | `milk` → `ink` | `#F5F1FF` |
-| Secondary text, nav selection, focus ring | `lilac` | `#CEBDFC` |
-| Subtitles | `lilac-text` | `#B3A4DB` |
-| Dense descriptions (plum/plum2 only) | `muted-text` | `#9689BB` |
-| On, selected, now, primary action | `lime` → `primary` | `#D6F74C` |
-| Text on lime/lilac | `on-accent` | `#1C1231` |
-| Warning / danger | `warning` / `danger` | `#F5C451` / `#FF6B85` |
+Token names are roles; values differ per scope.
+
+| Role | Token | Light (page) | Dark (`.theme-dark`) |
+|---|---|---|---|
+| Ground | `plum` → `paper` | `#F4F1FA` | `#1C1231` |
+| Raised surface (cards, aside) | `plum2` → `surface` | `#FFFFFF` | `#2A1C48` |
+| Off track, hairline | `plum3` | `#DCD3EF` | `#3A2A62` |
+| Key face / selected | `control` / `control-selected` | `#ECE7F7` / `#DFD8F2` | `#392E56` / `#52486B` |
+| Primary text | `milk` → `ink` | `#1C1231` | `#F5F1FF` |
+| Secondary text | `lilac` | `#4A3C78` | `#CEBDFC` |
+| Navigation selection fill | `lilac-fill` | `#CEBDFC` | `#CEBDFC` |
+| Subtitles | `lilac-text` | `#5E5289` | `#B3A4DB` |
+| Focus ring, fill bars | `select` | `#6A4FD6` | `#CEBDFC` |
+| On, selected, primary action (fills only) | `lime` | `#D6F74C` | `#D6F74C` |
+| Text on lime / lilac fills | `on-accent` | `#1C1231` | `#1C1231` |
+| Success text / warning / danger | `success-text` / `warning` / `danger` | `#4C6A00` / `#8A5A00` / `#C2244A` | `#D6F74C` / `#F5C451` / `#FF6B85` |
 
 Radii by role: 6 controls, 7 tracks, 12 rows, 14–16 pads and panels, 20 cards, full pills for switches, pills and the primary button.
 
@@ -56,7 +59,8 @@ Radii by role: 6 controls, 7 tracks, 12 rows, 14–16 pads and panels, 20 cards,
 3. Pickers become rows: names no longer wrap over three lines, and selection shows a checkmark.
 4. Filled dimension inputs keep their meaning (L/W/H captions).
 5. Hero CTAs never wrap inside the pill; on phones they stack full width.
-6. Home hero gains a top-down load plan drawn as keycaps that light from the door (CSS only, static under reduced motion).
+6. Home page rebuilt around a live question: "How many L × W × H cm boxes fit in a [container]?" The dimensions are editable keys and the container is a custom dropdown (normal-size options with spec lines; arrow keys, Enter and Escape work). The engine answers as you type, with a count-up number and a dark floor plan that loads column by column from the door. Below it are engine-computed examples for each calculator, a "press a key" feature keyboard (keys 1–8) with a notch display, and quick answers with real numbers.
+7. Buttons never wrap their label (`whitespace-nowrap`, `shrink-0`); the waitlist form stacks on phones and its email field has a label and `autocomplete="email"`.
 
 ## 5. Acceptance
 
