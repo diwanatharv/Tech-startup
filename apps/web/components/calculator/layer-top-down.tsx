@@ -55,8 +55,8 @@ export function LayerTopDown({
         y={0}
         width={palletL}
         height={palletW}
-        fill="#F4F2EE"
-        stroke="#2B3440"
+        fill="var(--paper)"
+        stroke="var(--steel-300)"
         strokeWidth={0.6}
       />
       {firstLayer.map((p, i) => (
@@ -68,7 +68,7 @@ export function LayerTopDown({
             height={p.w}
             fill={colorFor(p.item_name)}
             fillOpacity={0.85}
-            stroke="#0E1116"
+            stroke="var(--on-accent)"
             strokeWidth={0.25}
           />
           <text
@@ -77,8 +77,9 @@ export function LayerTopDown({
             fontSize={Math.min(p.l, p.w) * 0.35}
             textAnchor="middle"
             dominantBaseline="middle"
-            fill="#0E1116"
-            fontFamily="var(--font-mono)"
+            fill="var(--on-accent)"
+            fontFamily="var(--font-sans)"
+            fontWeight={700}
           >
             {i + 1}
           </text>
@@ -90,8 +91,8 @@ export function LayerTopDown({
         y={-1}
         fontSize={Math.max(3, palletL * 0.025)}
         textAnchor="middle"
-        fill="#5B6675"
-        fontFamily="var(--font-mono)"
+        fill="var(--steel-500)"
+        fontFamily="var(--font-sans)"
       >
         {palletL.toFixed(0)} cm
       </text>
@@ -100,8 +101,8 @@ export function LayerTopDown({
         y={palletW / 2}
         fontSize={Math.max(3, palletW * 0.03)}
         textAnchor="middle"
-        fill="#5B6675"
-        fontFamily="var(--font-mono)"
+        fill="var(--steel-500)"
+        fontFamily="var(--font-sans)"
         transform={`rotate(-90 ${-1} ${palletW / 2})`}
       >
         {palletW.toFixed(0)} cm

@@ -62,7 +62,7 @@ export function CommandPalette({ open, onClose, commands }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 bg-black/50"
       onClick={onClose}
       role="presentation"
     >
@@ -71,10 +71,10 @@ export function CommandPalette({ open, onClose, commands }: Props) {
         aria-label="Command palette"
         aria-modal
         onClick={(e) => e.stopPropagation()}
-        className="mx-auto mt-[12vh] max-w-xl rounded-lg border border-steel-200 bg-surface shadow-stage overflow-hidden"
+        className="mx-auto mt-[12vh] max-w-xl rounded-xl bg-surface shadow-menu overflow-hidden p-2"
       >
-        <div className="flex items-center gap-2 border-b border-steel-200 px-3">
-          <svg viewBox="0 0 16 16" className="h-4 w-4 text-steel-500" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className="flex items-center gap-2 rounded-lg bg-control px-3 mb-1">
+          <svg viewBox="0 0 16 16" className="h-4 w-4 text-lilac" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="7" cy="7" r="4.5" />
             <path d="M11 11l3 3" strokeLinecap="round" />
           </svg>
@@ -86,15 +86,15 @@ export function CommandPalette({ open, onClose, commands }: Props) {
               setCursor(0);
             }}
             placeholder="Type a command…"
-            className="flex-1 h-11 bg-transparent focus:outline-none text-sm placeholder:text-steel-500"
+            className="flex-1 h-10 bg-transparent focus:outline-none text-[13.5px] text-milk placeholder:text-lilac-text"
           />
-          <span className="text-[10px] font-mono text-steel-500 border border-steel-200 rounded px-1.5 py-0.5">
+          <span className="text-[11px] font-semibold text-milk bg-control-selected rounded-md px-1.5 py-0.5">
             Esc
           </span>
         </div>
-        <ul role="listbox" className="max-h-80 overflow-auto py-1">
+        <ul role="listbox" className="max-h-80 overflow-auto space-y-0.5">
           {filtered.length === 0 ? (
-            <li className="px-3 py-2 text-sm text-steel-500">No matches.</li>
+            <li className="px-3 py-2 text-[12.5px] font-medium text-lilac">No matches.</li>
           ) : (
             filtered.map((c, i) => (
               <li key={c.id}>
@@ -108,17 +108,17 @@ export function CommandPalette({ open, onClose, commands }: Props) {
                     onClose();
                   }}
                   className={cn(
-                    "w-full flex items-center justify-between px-3 py-2 text-left text-sm",
-                    i === cursor ? "bg-steel-100 text-ink" : "text-steel-700",
+                    "w-full flex items-center justify-between min-h-[40px] px-3 py-2 rounded-lg text-left text-[13.5px] font-semibold",
+                    i === cursor ? "bg-control text-milk" : "text-lilac",
                   )}
                 >
                   <span>{c.label}</span>
                   <span className="flex items-center gap-2">
                     {c.hint ? (
-                      <span className="text-xs text-steel-500">{c.hint}</span>
+                      <span className="text-[11.5px] font-medium text-lilac-text">{c.hint}</span>
                     ) : null}
                     {c.keys ? (
-                      <span className="text-[10px] font-mono text-steel-500 border border-steel-200 rounded px-1.5 py-0.5">
+                      <span className="text-[11px] font-semibold text-milk bg-control-selected rounded-md px-1.5 py-0.5">
                         {c.keys}
                       </span>
                     ) : null}

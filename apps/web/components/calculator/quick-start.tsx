@@ -25,7 +25,7 @@ interface QuickStartProps {
 
 export function QuickStart({ onPick, activeLabel }: QuickStartProps) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-0.5 -ml-[9px]">
       {PRESETS.map((p) => {
         const active = p.label === activeLabel;
         return (
@@ -34,11 +34,8 @@ export function QuickStart({ onPick, activeLabel }: QuickStartProps) {
             type="button"
             onClick={() => onPick(p)}
             className={cn(
-              "text-xs px-2.5 py-1 rounded-full border transition-colors",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-              active
-                ? "border-primary bg-primary/10 text-foreground"
-                : "border-border bg-surface-1 text-muted-foreground hover:text-foreground hover:bg-surface-2",
+              "h-[22px] px-[9px] rounded-chip text-[11.5px] font-semibold whitespace-nowrap transition-colors",
+              active ? "bg-lilac text-on-accent" : "text-lilac hover:bg-control",
             )}
             aria-pressed={active}
           >

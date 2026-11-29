@@ -81,18 +81,18 @@ export default function Page() {
         lede={`Live engine answer for US 48 × 40 in and EUR 1 pallets. Interior ${truck.l / 100} × ${truck.w / 100} × ${truck.h / 100} m.`}
         cta={{ href: "/truck-load-calculator?mode=pallets&truck=us_53ft_dry_van", label: "Open the 3D plan" }}
         answer={
-          <div className="rounded-lg border border-steel-200 bg-surface p-5">
+          <div className="rounded-xl bg-surface p-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-steel-500">US 48 × 40 in · 1 layer</div>
+                <div className="text-[11px] text-steel-500">US 48 × 40 in · 1 layer</div>
                 <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{usNonStack.palletsFitted}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-steel-500">US 48 × 40 in · stacked 2×</div>
+                <div className="text-[11px] text-steel-500">US 48 × 40 in · stacked 2×</div>
                 <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{usStackable2.palletsFitted}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-steel-500">EUR 1 · 1 layer, rotation allowed</div>
+                <div className="text-[11px] text-steel-500">EUR 1 · 1 layer, rotation allowed</div>
                 <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{eurNonStack.palletsFitted}</div>
               </div>
             </div>

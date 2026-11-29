@@ -72,8 +72,8 @@ export default function Page() {
         lede="Load EUR or US pallets into trucks and shipping containers. Loadplot computes loading metres (LDM), floor rows, rotation hints and payload in seconds — with a printable floor plan for the dock."
         cta={{ href: "/truck-load-calculator?mode=pallets", label: "Open the truck calculator" }}
         answer={
-          <div className="rounded-lg border border-steel-200 bg-surface p-5">
-            <div className="text-[11px] uppercase tracking-wider text-steel-500">
+          <div className="rounded-xl bg-surface p-5">
+            <div className="text-[11px] text-steel-500">
               Example · 33 EUR 1 pallets · 13.6 m curtainsider
             </div>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-8 gap-y-3">
@@ -100,7 +100,7 @@ export default function Page() {
 function KeyNum({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wider text-steel-500">{label}</div>
+      <div className="text-[11px] text-steel-500">{label}</div>
       <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{value}</div>
     </div>
   );

@@ -25,34 +25,28 @@ for (const r of ROUTES) {
   });
 }
 
-test("header Calculators menu lists the three calculators", async ({ page }) => {
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  const button = page
-    .locator("header")
-    .getByRole("button", { name: /Calculators/i });
-  await expect(button).toBeVisible();
-  await button.click();
-  const menu = page.locator('[role="menu"]');
-  await expect(menu).toBeVisible({ timeout: 5_000 });
-  await expect(menu).toContainText("Container");
-  await expect(menu).toContainText("Truck");
-  await expect(menu).toContainText("Pallet");
-});
-
-test("theme toggle flips data-theme on <html> without reload", async ({
+test("header links the three calculators and marks the current one", async ({
   page,
 }) => {
+  await page.goto("/truck-load-calculator");
+  await page.waitForLoadState("networkidle");
+  const nav = page.getByRole("navigation", { name: "Calculators" });
+  await expect(nav.getByRole("link", { name: "Container" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Pallet" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Truck" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
+test("renders on the plum ground with no theme toggle", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const toggle = page.locator('header button[aria-label*="theme"]');
-  await expect(toggle).toBeVisible();
-  // Starts in light → first click goes dark.
-  await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  // Click again → back to light.
-  await toggle.click();
-  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
+  await expect(page.locator('header button[aria-label*="theme"]')).toHaveCount(0);
+  const bg = await page.evaluate(
+    () => getComputedStyle(document.body).backgroundColor,
+  );
+  expect(bg).toBe("rgb(28, 18, 49)");
 });
 
 test("pallet calculator renders the QA A4 result (40 boxes / pallet)", async ({

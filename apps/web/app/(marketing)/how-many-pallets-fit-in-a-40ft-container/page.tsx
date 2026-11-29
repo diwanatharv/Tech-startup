@@ -82,18 +82,18 @@ export default function Page() {
         lede="Live engine answer for EUR and US pallets, standard and high-cube, with or without stacking."
         cta={{ href: "/container-load-calculator", label: "Open the container calculator" }}
         answer={
-          <div className="rounded-lg border border-steel-200 bg-surface p-5">
+          <div className="rounded-xl bg-surface p-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-steel-500">EUR 1 · 40 ft standard</div>
+                <div className="text-[11px] text-steel-500">EUR 1 · 40 ft standard</div>
                 <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{stdEur.palletsFitted}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-steel-500">US 48 × 40 · 40 ft standard</div>
+                <div className="text-[11px] text-steel-500">US 48 × 40 · 40 ft standard</div>
                 <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{stdUs.palletsFitted}</div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-steel-500">EUR 1 · high-cube, stacked 2×</div>
+                <div className="text-[11px] text-steel-500">EUR 1 · high-cube, stacked 2×</div>
                 <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{hcEurStackable.palletsFitted}</div>
               </div>
             </div>

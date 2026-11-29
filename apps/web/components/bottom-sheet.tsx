@@ -93,7 +93,7 @@ export function BottomSheet({ children, snap, onSnap }: Props) {
     <div
       ref={ref}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 rounded-t-2xl bg-surface border-t border-steel-200 shadow-[0_-8px_24px_rgba(0,0,0,0.12)] lg:hidden",
+        "fixed inset-x-0 bottom-0 z-40 rounded-t-[20px] bg-surface shadow-menu lg:hidden",
         "transition-[height] duration-280 ease-drawer",
       )}
       style={{ height: `${heightPx ?? 0}px` }}
@@ -107,7 +107,7 @@ export function BottomSheet({ children, snap, onSnap }: Props) {
         onPointerUp={onUp}
         onPointerCancel={onUp}
       >
-        <div className="h-1.5 w-10 rounded-full bg-steel-300" />
+        <div className="h-1.5 w-10 rounded-chip bg-plum3" />
       </div>
       <div
         className="h-[calc(100%-28px)] overflow-y-auto overscroll-contain pb-6"

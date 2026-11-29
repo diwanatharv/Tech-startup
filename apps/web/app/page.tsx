@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { HeroLoadGrid } from "@/components/landing/hero-load-grid";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 
@@ -47,47 +48,60 @@ const JSON_LD = {
 
 export default function HomePage() {
   return (
-    <main className="max-w-[1100px] mx-auto px-4 pt-10 md:pt-16 pb-24">
+    <main className="max-w-[1180px] mx-auto px-4 pt-10 md:pt-16 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-      <div className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip border border-steel-200 bg-surface text-[11px] text-steel-500 uppercase tracking-wider font-medium">
-        <span className="h-1.5 w-1.5 rounded-full bg-success" />
-        Free · No sign-up · Live 3D
-      </div>
-      <h1
-        className="mt-5 font-display font-extrabold tracking-tight text-ink max-w-4xl"
-        style={{ fontSize: "clamp(40px, 7vw, 68px)", lineHeight: 1.02, letterSpacing: "-0.02em" }}
-      >
-        Free load calculator for containers, trucks and pallets.
-      </h1>
-      <p className="mt-5 text-steel-700 max-w-2xl" style={{ fontSize: "clamp(16px, 1.3vw, 19px)", lineHeight: 1.55 }}>
-        Plan shipments in seconds. Enter box dimensions and quantity — Loadplot
-        computes the fit, utilisation, pallet count and LDM live, with a 3D
-        preview you can rotate, slice and print. No sign-up, no upload, no
-        credit card.
-      </p>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Link
-          href="/container-load-calculator"
-          className="inline-flex items-center h-11 px-5 rounded-md bg-primary text-primary-foreground font-medium hover:bg-orange-800 transition-colors"
-        >
-          Open the container calculator
-        </Link>
-        <Link
-          href="/pallet-calculator"
-          className="inline-flex items-center h-11 px-5 rounded-md border border-steel-200 bg-surface text-ink font-medium hover:bg-steel-100 transition-colors"
-        >
-          Open the pallet calculator
-        </Link>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
+        <div>
+          <div
+            className="inline-flex items-center gap-2 h-7 px-3 rounded-chip bg-surface text-[11.5px] font-semibold text-lilac rise"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+            Free · No sign-up · Live 3D
+          </div>
+          <h1
+            className="mt-5 font-bold text-milk"
+            style={{ fontSize: "clamp(38px, 5.4vw, 64px)", lineHeight: 1.03 }}
+          >
+            Free load calculator for containers, trucks and pallets.
+          </h1>
+          <p
+            className="mt-5 text-lilac font-medium max-w-xl"
+            style={{ fontSize: "clamp(15px, 1.3vw, 18px)", lineHeight: 1.55 }}
+          >
+            Plan shipments in seconds. Enter box dimensions and quantity — Loadplot
+            computes the fit, utilisation, pallet count and LDM live, with a 3D
+            preview you can rotate, slice and print. No sign-up, no upload, no
+            credit card.
+          </p>
+          <div
+            className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 rise"
+            style={{ "--d": "0.06s" } as React.CSSProperties}
+          >
+            <Link
+              href="/container-load-calculator"
+              className="inline-flex items-center justify-center whitespace-nowrap h-[42px] px-6 rounded-chip bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press press"
+            >
+              Open the container calculator
+            </Link>
+            <Link
+              href="/pallet-calculator"
+              className="inline-flex items-center justify-center whitespace-nowrap h-[42px] px-6 rounded-chip bg-control text-milk font-semibold text-[14px] hover:bg-control-selected press"
+            >
+              Open the pallet calculator
+            </Link>
+          </div>
+        </div>
+        <HeroLoadGrid />
       </div>
 
-      <section aria-labelledby="calcs" className="mt-14">
-        <h2 id="calcs" className="font-display text-2xl md:text-3xl font-bold text-ink tracking-tight">
+      <section aria-labelledby="calcs" className="mt-20">
+        <h2 id="calcs" className="text-[24px] md:text-[28px] font-bold text-milk">
           Pick a calculator
         </h2>
-        <p className="mt-2 text-steel-700 max-w-2xl text-15">
+        <p className="mt-2 text-lilac font-medium max-w-2xl text-15">
           Every tool is free, works in the browser and shares a URL you can
           paste into email.
         </p>
@@ -96,19 +110,19 @@ export default function HomePage() {
             <Link
               key={c.href}
               href={c.href}
-              className="block rounded-lg border border-steel-200 bg-surface p-5 hover:bg-steel-100 transition-colors"
+              className="flex flex-col rounded-xl bg-surface p-5 hover:bg-control transition-colors"
             >
-              <h3 className="text-base font-semibold text-ink">{c.label}</h3>
-              <div className="text-[12px] text-steel-500 mt-1">{c.keyword}</div>
-              <p className="text-[13px] text-steel-700 mt-3 leading-relaxed">{c.body}</p>
-              <div className="mt-4 text-[12px] text-accent-text font-medium">Open →</div>
+              <h3 className="text-[15px] font-bold text-milk">{c.label}</h3>
+              <div className="text-[11.5px] font-medium text-lilac-text mt-1">{c.keyword}</div>
+              <p className="text-[13px] font-medium text-lilac mt-3 leading-relaxed">{c.body}</p>
+              <div className="mt-auto pt-4 text-[12.5px] text-lilac font-semibold">Open calculator</div>
             </Link>
           ))}
         </div>
       </section>
 
       <section aria-labelledby="why" className="mt-16">
-        <h2 id="why" className="font-display text-2xl md:text-3xl font-bold text-ink tracking-tight">
+        <h2 id="why" className="text-[24px] md:text-[28px] font-bold text-milk">
           Why Loadplot
         </h2>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -128,7 +142,7 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="deep-links" className="mt-16">
-        <h2 id="deep-links" className="font-display text-2xl md:text-3xl font-bold text-ink tracking-tight">
+        <h2 id="deep-links" className="text-[24px] md:text-[28px] font-bold text-milk">
           Common questions
         </h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -152,9 +166,9 @@ export default function HomePage() {
 
 function Bullet({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className="rounded-xl bg-surface p-5">
       <h3 className="section-label">{title}</h3>
-      <p className="mt-2 text-steel-700 text-sm leading-relaxed">{children}</p>
+      <p className="mt-2 text-lilac text-[13.5px] font-medium leading-relaxed">{children}</p>
     </div>
   );
 }
@@ -164,7 +178,7 @@ function DeepLink({ href, children }: { href: string; children: React.ReactNode 
     <li>
       <Link
         href={href}
-        className="block rounded-md border border-steel-200 bg-surface px-4 py-3 text-sm text-ink hover:bg-steel-100"
+        className="flex items-center min-h-[44px] rounded-lg bg-surface px-4 py-3 text-[13.5px] font-semibold text-milk hover:bg-control transition-colors"
       >
         {children}
       </Link>

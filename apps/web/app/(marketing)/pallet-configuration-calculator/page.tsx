@@ -62,8 +62,8 @@ export default function Page() {
         lede="Enter a box size and pallet type. Loadplot computes Ti (boxes per layer), Hi (layers) and boxes per pallet live, with a 3D view and a printable first-layer pattern."
         cta={{ href: "/pallet-calculator", label: "Open the full calculator" }}
         answer={
-          <div className="rounded-lg border border-steel-200 bg-surface p-5">
-            <div className="text-[11px] uppercase tracking-wider text-steel-500">
+          <div className="rounded-xl bg-surface p-5">
+            <div className="text-[11px] text-steel-500">
               Worked example · 40 × 30 × 20 cm box, EUR 1, 100 cm load height
             </div>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-8 gap-y-3">
@@ -91,7 +91,7 @@ export default function Page() {
 function KeyNum({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wider text-steel-500">{label}</div>
+      <div className="text-[11px] text-steel-500">{label}</div>
       <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{value}</div>
     </div>
   );

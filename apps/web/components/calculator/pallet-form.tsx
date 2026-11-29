@@ -177,6 +177,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
           order={order}
           onValueChange={(id) => setPallet(id as PalletPresetId | "custom")}
           showDeckHeight
+          ariaLabel="Pallet"
         />
       </div>
 
@@ -188,28 +189,28 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
             onClick={() => setHeightMode("total_including_pallet")}
             aria-pressed={value.heightMode === "total_including_pallet"}
             className={cn(
-              "rounded-md border px-3 py-2 text-left",
+              "group rounded-lg px-3 py-2 text-left transition-colors press",
               value.heightMode === "total_including_pallet"
-                ? "border-primary bg-surface-2"
-                : "border-steel-200 hover:bg-steel-100",
+                ? "bg-lime text-on-accent"
+                : "bg-control text-milk hover:bg-control-selected",
             )}
           >
-            <div className="text-sm font-medium">Total height</div>
-            <div className="text-[11px] text-steel-500">incl. pallet deck</div>
+            <div className="text-[13.5px] font-bold">Total height</div>
+            <div className="text-[11px] font-medium text-lilac-text group-aria-pressed:text-on-accent-62">incl. pallet deck</div>
           </button>
           <button
             type="button"
             onClick={() => setHeightMode("load_only")}
             aria-pressed={value.heightMode === "load_only"}
             className={cn(
-              "rounded-md border px-3 py-2 text-left",
+              "group rounded-lg px-3 py-2 text-left transition-colors press",
               value.heightMode === "load_only"
-                ? "border-primary bg-surface-2"
-                : "border-steel-200 hover:bg-steel-100",
+                ? "bg-lime text-on-accent"
+                : "bg-control text-milk hover:bg-control-selected",
             )}
           >
-            <div className="text-sm font-medium">Load height</div>
-            <div className="text-[11px] text-steel-500">above the pallet</div>
+            <div className="text-[13.5px] font-bold">Load height</div>
+            <div className="text-[11px] font-medium text-lilac-text group-aria-pressed:text-on-accent-62">above the pallet</div>
           </button>
         </div>
         <div className="flex items-center gap-2">
@@ -282,7 +283,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
           {value.items.map((it, i) => (
             <div
               key={i}
-              className="rounded-md border border-steel-200 p-2 space-y-2"
+              className="rounded-lg bg-paper p-2 space-y-2"
             >
               <div className="flex items-center gap-2">
                 <Input
@@ -299,7 +300,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                     type="button"
                     onClick={() => removeItem(i)}
                     aria-label={`Remove ${it.name}`}
-                    className="h-8 w-8 rounded-md text-steel-500 hover:bg-steel-100"
+                    className="h-8 w-8 rounded-md text-lilac hover:bg-control-selected"
                   >
                     ×
                   </button>
@@ -314,7 +315,8 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                   onChange={(e) =>
                     updateItem(i, { l: Number(e.target.value) || 0 })
                   }
-                  placeholder="L"
+                  lead="L"
+                  aria-label="Length"
                   className="h-8 text-sm font-mono tabular"
                 />
                 <Input
@@ -324,7 +326,8 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                   onChange={(e) =>
                     updateItem(i, { w: Number(e.target.value) || 0 })
                   }
-                  placeholder="W"
+                  lead="W"
+                  aria-label="Width"
                   className="h-8 text-sm font-mono tabular"
                 />
                 <Input
@@ -334,7 +337,8 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                   onChange={(e) =>
                     updateItem(i, { h: Number(e.target.value) || 0 })
                   }
-                  placeholder="H"
+                  lead="H"
+                  aria-label="Height"
                   className="h-8 text-sm font-mono tabular"
                 />
               </div>
@@ -347,7 +351,7 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                     onChange={(e) =>
                       updateItem(i, { qty: Number(e.target.value) || 0 })
                     }
-                    placeholder="Qty"
+                    lead="Qty"
                     className="h-8 text-sm font-mono tabular"
                     aria-label="Quantity"
                   />
@@ -365,9 +369,10 @@ export function PalletForm({ initial, onPlanChange }: PalletFormProps) {
                             : Number(e.target.value),
                       })
                     }
-                    placeholder="kg / box"
+                    lead="kg"
+                    placeholder="per box"
                     className="h-8 text-sm font-mono tabular"
-                    aria-label="Box weight"
+                    aria-label="Box weight in kg"
                   />
                 </div>
               </div>

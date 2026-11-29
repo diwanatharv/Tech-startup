@@ -106,7 +106,7 @@ const ViewerCanvas = forwardRef<ViewerApi, Props>(function ViewerCanvas(
     const target = new THREE.Vector3(l / 2, h / 2, w / 2);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#12161C");
+    scene.background = new THREE.Color("#2A1C48");
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
@@ -119,7 +119,7 @@ const ViewerCanvas = forwardRef<ViewerApi, Props>(function ViewerCanvas(
 
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 200);
 
-    const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x1a1f26, 0.9);
+    const hemi = new THREE.HemisphereLight(0xece4ff, 0x1c1231, 0.9);
     scene.add(hemi);
     const key = new THREE.DirectionalLight(0xffffff, 1.2);
     key.position.set(l * 1.5, Math.max(h * 2.5, 6), w * 1.2);
@@ -138,13 +138,13 @@ const ViewerCanvas = forwardRef<ViewerApi, Props>(function ViewerCanvas(
     const floorPad = Math.max(l, w) * 2;
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(floorPad, floorPad),
-      new THREE.MeshStandardMaterial({ color: "#1B222B", roughness: 0.95 }),
+      new THREE.MeshStandardMaterial({ color: "#1C1231", roughness: 0.95 }),
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(l / 2, 0, w / 2);
     floor.receiveShadow = true;
     scene.add(floor);
-    const grid = new THREE.GridHelper(floorPad, floorPad * 10, "#2B3440", "#2B3440");
+    const grid = new THREE.GridHelper(floorPad, floorPad * 10, "#41335F", "#41335F");
     grid.position.set(l / 2, 0.001, w / 2);
     (grid.material as THREE.Material).transparent = true;
     (grid.material as THREE.Material).opacity = 0.6;
@@ -153,7 +153,7 @@ const ViewerCanvas = forwardRef<ViewerApi, Props>(function ViewerCanvas(
     const shellGeo = new THREE.BoxGeometry(l, h, w);
     const shellEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(shellGeo, 15),
-      new THREE.LineBasicMaterial({ color: "#A9B2BE" }),
+      new THREE.LineBasicMaterial({ color: "#B3A4DB" }),
     );
     shellEdges.position.copy(target);
     scene.add(shellEdges);
@@ -186,7 +186,7 @@ const ViewerCanvas = forwardRef<ViewerApi, Props>(function ViewerCanvas(
     const placementZs: number[] = [];
     const placementNames: string[] = [];
     const palette = new THREE.Color();
-    const dimColor = new THREE.Color("#394250");
+    const dimColor = new THREE.Color("#3A2A62");
     if (items.length > 0) {
       const boxGeo = new THREE.BoxGeometry(1, 1, 1);
       const boxMat = new THREE.MeshStandardMaterial({
@@ -240,7 +240,7 @@ const ViewerCanvas = forwardRef<ViewerApi, Props>(function ViewerCanvas(
       const boxGeo = new THREE.BoxGeometry(sl, sh, sw);
       const outline = new THREE.LineSegments(
         new THREE.EdgesGeometry(boxGeo),
-        new THREE.LineBasicMaterial({ color: "#2F81F7" }),
+        new THREE.LineBasicMaterial({ color: "#D6F74C" }),
       );
       outline.position.set(bx, by, bz);
       selectionGroup.add(outline);
@@ -505,7 +505,7 @@ function dimLine(a: THREE.Vector3, b: THREE.Vector3, label: string): THREE.Group
   const geom = new THREE.BufferGeometry().setFromPoints([a, b]);
   const line = new THREE.Line(
     geom,
-    new THREE.LineBasicMaterial({ color: "#E6EAF0" }),
+    new THREE.LineBasicMaterial({ color: "#F5F1FF" }),
   );
   g.add(line);
   // End ticks (short perpendicular segment).
@@ -520,7 +520,7 @@ function dimLine(a: THREE.Vector3, b: THREE.Vector3, label: string): THREE.Group
   ]);
   const ticks = new THREE.LineSegments(
     tickGeom,
-    new THREE.LineBasicMaterial({ color: "#E6EAF0" }),
+    new THREE.LineBasicMaterial({ color: "#F5F1FF" }),
   );
   g.add(ticks);
   // Label as 3D sprite for readability.
@@ -539,14 +539,11 @@ function makeLabelTexture(text: string): THREE.CanvasTexture {
   c.width = 256;
   c.height = 80;
   const ctx = c.getContext("2d")!;
-  ctx.fillStyle = "#1B212A";
-  roundRect(ctx, 4, 8, c.width - 8, c.height - 16, 8);
+  ctx.fillStyle = "#392E56";
+  roundRect(ctx, 4, 8, c.width - 8, c.height - 16, 16);
   ctx.fill();
-  ctx.strokeStyle = "#323C49";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#E6EAF0";
-  ctx.font = "bold 36px 'IBM Plex Mono', monospace";
+  ctx.fillStyle = "#F5F1FF";
+  ctx.font = "700 36px -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, c.width / 2, c.height / 2);
@@ -580,12 +577,12 @@ function makeDoorTexture(): THREE.CanvasTexture {
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = "rgba(0,0,0,0)";
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = "#E8590C";
-  ctx.font = "bold 120px 'IBM Plex Mono', monospace";
+  ctx.fillStyle = "#D6F74C";
+  ctx.font = "700 120px -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText("DOOR", c.width / 2, c.height / 2);
-  ctx.fillStyle = "#A9B2BE";
+  ctx.fillStyle = "#B3A4DB";
   ctx.fillRect(40, 20, 8, 24);
   ctx.fillRect(40, 148, 8, 24);
   ctx.fillRect(c.width - 48, 20, 8, 24);

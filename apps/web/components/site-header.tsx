@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Brand } from "@/components/brand";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 interface CalcLink {
   href: string;
   label: string;
   hint: string;
-  live: boolean;
 }
 
 const CALCULATORS: CalcLink[] = [
@@ -18,26 +17,22 @@ const CALCULATORS: CalcLink[] = [
     href: "/container-load-calculator",
     label: "Container",
     hint: "20 ft, 40 ft, HC, reefer, open-top",
-    live: true,
   },
   {
     href: "/truck-load-calculator",
     label: "Truck",
     hint: "US dry vans, box trucks, EU curtainsiders",
-    live: true,
   },
   {
     href: "/pallet-calculator",
     label: "Pallet",
     hint: "EUR 1/2/6, US 48 × 40, custom",
-    live: true,
   },
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -46,109 +41,38 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onClick = (e: MouseEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onClick);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 h-[52px] bg-paper/85 backdrop-blur transition-colors",
-        scrolled ? "border-b border-steel-200" : "border-b border-transparent",
+        "sticky top-0 z-30 h-[60px] transition-colors",
+        scrolled ? "bg-surface" : "bg-paper",
       )}
     >
-      <div className="max-w-[1440px] mx-auto px-4 h-full flex items-center justify-between">
-        <Link
-          href="/"
-          className="flex items-center rounded-md -ml-1 px-1 py-1 hover:bg-steel-100"
-        >
+      <div className="max-w-[1440px] mx-auto px-4 h-full flex items-center justify-between gap-3">
+        <Link href="/" aria-label="Loadplot home" className="flex items-center rounded-lg -ml-1 p-1">
           <Brand />
         </Link>
-        <nav className="flex items-center gap-1 text-sm" aria-label="Primary">
-          <div className="relative" ref={menuRef}>
-            <button
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
-              className="px-3 py-1.5 rounded-md text-steel-700 hover:bg-steel-100 transition-colors inline-flex items-center gap-1.5"
-            >
-              Calculators
-              <svg
-                viewBox="0 0 12 12"
+        {/* Three calculators: pills, with the current one filled in lilac. */}
+        <nav aria-label="Calculators" className="flex items-center gap-0.5">
+          {CALCULATORS.map((c) => {
+            const current = pathname?.startsWith(c.href) ?? false;
+            return (
+              <Link
+                key={c.href}
+                href={c.href}
+                title={c.hint}
+                aria-current={current ? "page" : undefined}
                 className={cn(
-                  "h-2.5 w-2.5 transition-transform",
-                  open && "rotate-180",
+                  "h-8 px-3 inline-flex items-center rounded-chip text-[13.5px] font-semibold transition-colors",
+                  current ? "bg-lilac text-on-accent" : "text-lilac hover:bg-control",
                 )}
-                fill="currentColor"
-                aria-hidden
               >
-                <path d="M2 4l4 4 4-4H2z" />
-              </svg>
-            </button>
-            {open ? (
-              <div
-                role="menu"
-                className="absolute right-0 top-full mt-1.5 w-[280px] rounded-lg border border-steel-200 bg-surface shadow-lg p-1.5"
-              >
-                {CALCULATORS.map((c) =>
-                  c.live ? (
-                    <Link
-                      key={c.href}
-                      href={c.href}
-                      role="menuitem"
-                      onClick={() => setOpen(false)}
-                      className="block px-2.5 py-2 rounded-md hover:bg-steel-100"
-                    >
-                      <div className="text-sm text-ink font-medium">
-                        {c.label}
-                      </div>
-                      <div className="text-[11px] text-steel-500 mt-0.5">
-                        {c.hint}
-                      </div>
-                    </Link>
-                  ) : (
-                    <div
-                      key={c.href}
-                      role="menuitem"
-                      aria-disabled="true"
-                      className="block px-2.5 py-2 rounded-md opacity-70 cursor-not-allowed"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-ink font-medium">
-                          {c.label}
-                        </span>
-                        <span className="text-[10px] text-steel-500 uppercase tracking-wider">
-                          soon
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-steel-500 mt-0.5">
-                        {c.hint}
-                      </div>
-                    </div>
-                  ),
-                )}
-              </div>
-            ) : null}
-          </div>
-          <span className="px-3 py-1.5 rounded-md text-steel-500">
-            API <span className="text-[10px] text-steel-500/80">(soon)</span>
-          </span>
-          <ThemeToggle />
-          <span className="hidden md:inline-flex ml-3 items-center gap-1 text-[11px] font-mono text-steel-500 border border-steel-200 rounded-md px-1.5 py-0.5">
-            ⌘K
+                {c.label}
+              </Link>
+            );
+          })}
+          <span className="hidden md:inline-flex h-8 ml-2 px-3 items-center gap-1.5 text-[13.5px] font-semibold text-lilac-text">
+            API <span className="text-[11.5px] font-medium text-muted-text">soon</span>
           </span>
         </nav>
       </div>

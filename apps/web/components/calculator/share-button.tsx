@@ -30,10 +30,10 @@ export function ShareButton() {
   }
 
   return (
-    <div className="flex w-full gap-2 items-center rounded-lg border border-border bg-surface-1 px-3 py-2">
+    <div className="flex w-full gap-2 items-center rounded-lg bg-paper pl-3 pr-1.5 py-1.5">
       <svg
         viewBox="0 0 24 24"
-        className="h-4 w-4 text-muted-foreground shrink-0"
+        className="h-4 w-4 text-lilac shrink-0"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
@@ -49,7 +49,7 @@ export function ShareButton() {
         value={url}
         aria-label="Shareable plan URL"
         onFocus={(e) => e.currentTarget.select()}
-        className="flex-1 bg-transparent text-xs text-foreground tabular-nums focus:outline-none truncate"
+        className="flex-1 bg-transparent text-[12px] font-medium text-lilac-text tabular-nums focus:outline-none truncate"
       />
       <Button variant="outline" size="sm" onClick={copy} aria-label={strings.share.label}>
         Copy

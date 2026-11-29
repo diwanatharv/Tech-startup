@@ -36,26 +36,26 @@ export function LandingShell({
     <main>
       <section className="max-w-[1100px] mx-auto px-4 pt-10 md:pt-14 pb-6">
         {eyebrow ? (
-          <div className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip border border-steel-200 bg-surface text-[11px] text-steel-500 uppercase tracking-wider font-medium">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+          <div className="inline-flex items-center gap-2 h-7 px-3 rounded-chip bg-surface text-[11.5px] font-semibold text-lilac">
+            <span className="h-1.5 w-1.5 rounded-full bg-lime" />
             {eyebrow}
           </div>
         ) : null}
         <h1
-          className="mt-5 font-display font-extrabold tracking-tight text-ink max-w-4xl"
+          className="mt-5 font-bold text-milk max-w-4xl"
           style={{ fontSize: "clamp(34px, 5.5vw, 54px)", lineHeight: 1.03, letterSpacing: "-0.02em" }}
         >
           {title}
         </h1>
-        <p className="mt-4 text-steel-700 max-w-2xl" style={{ fontSize: "clamp(16px, 1.25vw, 18px)", lineHeight: 1.55 }}>{lede}</p>
-        <div className="mt-6 flex items-center gap-3">
+        <p className="mt-4 text-lilac font-medium max-w-2xl" style={{ fontSize: "clamp(15px, 1.25vw, 17px)", lineHeight: 1.55 }}>{lede}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link
             href={cta.href}
-            className="inline-flex items-center h-10 px-4 rounded-md bg-primary text-primary-foreground font-medium hover:bg-orange-800 transition-colors"
+            className="inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto h-[42px] px-6 rounded-chip bg-lime text-on-accent font-bold text-[14px] hover:bg-lime-press press"
           >
             {cta.label}
           </Link>
-          <span className="text-[12px] text-steel-500">Free · No sign-up</span>
+          <span className="text-[12px] font-medium text-lilac-text">Free, no sign-up</span>
         </div>
       </section>
 
@@ -75,12 +75,12 @@ export function LandingShell({
           {faq.map(({ q, a }, i) => (
             <details
               key={i}
-              className="rounded-md border border-steel-200 bg-surface px-4 py-3"
+              className="rounded-lg bg-surface px-4 py-3"
             >
-              <summary className="cursor-pointer text-ink font-medium">
+              <summary className="cursor-pointer text-[13.5px] font-bold text-milk">
                 {q}
               </summary>
-              <p className="mt-2 text-steel-700 text-sm leading-relaxed">{a}</p>
+              <p className="mt-2 text-lilac text-[13.5px] font-medium leading-relaxed">{a}</p>
             </details>
           ))}
         </div>
@@ -93,10 +93,10 @@ export function LandingShell({
             <Link
               key={x.href}
               href={x.href}
-              className="block rounded-md border border-steel-200 bg-surface p-4 hover:bg-steel-100"
+              className="block rounded-xl bg-surface p-4 hover:bg-control transition-colors"
             >
-              <div className="text-sm font-medium text-ink">{x.label}</div>
-              <div className="text-[12px] text-steel-500 mt-0.5">{x.hint}</div>
+              <div className="text-[13.5px] font-bold text-milk">{x.label}</div>
+              <div className="text-[11.5px] font-medium text-lilac-text mt-0.5">{x.hint}</div>
             </Link>
           ))}
         </div>

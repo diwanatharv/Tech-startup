@@ -1,76 +1,28 @@
 /**
- * Canonical theme token values. Mirrors `app/globals.css` — both files must
- * agree. The contrast test in `theme-tokens.test.ts` reads this map and
- * walks every text/background pair, so drift between CSS and this file
- * fails the build.
+ * Canonical brand token values. Mirrors `app/globals.css` — both files must
+ * agree. The contrast test in `theme-tokens.test.ts` walks every text and
+ * background pair the UI uses, so drift between CSS and this file fails the
+ * build. The interface is dark only.
  */
 
-export type ThemeMode = "light" | "dark";
+export const TOKENS = {
+  plum: "#1C1231",
+  plum2: "#2A1C48",
+  plum3: "#3A2A62",
+  control: "#392E56",
+  control_selected: "#52486B",
+  milk: "#F5F1FF",
+  lilac: "#CEBDFC",
+  lilac_text: "#B3A4DB",
+  muted_text: "#9689BB",
+  lime: "#D6F74C",
+  lime_press: "#C4E43F",
+  on_accent: "#1C1231",
+  warning: "#F5C451",
+  danger: "#FF6B85",
+} as const;
 
-export type TokenMap = {
-  paper: string;
-  surface: string;
-  ink: string;
-  steel_700: string;
-  steel_500: string;
-  steel_300: string;
-  steel_200: string;
-  steel_100: string;
-  orange_600: string;
-  orange_700: string;
-  orange_800: string;
-  accent_text: string;
-  input_border: string;
-  select: string;
-  success_text: string;
-  warning_text: string;
-  danger_text: string;
-  primary_fg: string;
-};
-
-export const LIGHT: TokenMap = {
-  paper: "#F4F2EE",
-  surface: "#FFFFFF",
-  ink: "#0E1116",
-  steel_700: "#2B3440",
-  steel_500: "#5B6675",
-  steel_300: "#A9B2BE",
-  steel_200: "#D3D9E0",
-  steel_100: "#EBEEF2",
-  orange_600: "#E8590C",
-  orange_700: "#C2410C",
-  orange_800: "#9A3412",
-  accent_text: "#9A3412",
-  input_border: "#7D8796",
-  select: "#2F81F7",
-  success_text: "#1A7F37",
-  warning_text: "#8A5A00",
-  danger_text: "#B42318",
-  primary_fg: "#FFFFFF",
-};
-
-export const DARK: TokenMap = {
-  paper: "#0D1015",
-  surface: "#151A21",
-  ink: "#E8ECF1",
-  steel_700: "#C2C9D2",
-  steel_500: "#8D97A5",
-  steel_300: "#3C4553",
-  steel_200: "#2A323D",
-  steel_100: "#1C222B",
-  orange_600: "#E8590C",
-  orange_700: "#C2410C",
-  orange_800: "#9A3412",
-  accent_text: "#FF8C4D",
-  input_border: "#6E7988",
-  select: "#4C93FF",
-  success_text: "#5CD07A",
-  warning_text: "#FFB86B",
-  danger_text: "#FF7B72",
-  primary_fg: "#FFFFFF",
-};
-
-export const THEMES: Record<ThemeMode, TokenMap> = { light: LIGHT, dark: DARK };
+export type TokenName = keyof typeof TOKENS;
 
 /** sRGB → linear. Per WCAG 2.1 §1.4.3. */
 function srgbChannel(c: number): number {

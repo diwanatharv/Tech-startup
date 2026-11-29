@@ -5,7 +5,6 @@ import { FAVICON_DATA_URI } from "@/components/brand";
 import { ServiceWorker } from "@/components/service-worker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { archivo, plexMono, plexSans } from "./fonts";
 import "./globals.css";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
@@ -68,48 +67,28 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#1C1231",
+  colorScheme: "dark",
 };
 
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
-// Runs before first paint: reads the stored choice (or system preference)
-// and sets `data-theme` on <html> so the correct palette is live from the
-// first frame. No FOUC. Safe for the static export.
-const NO_FOUC_SCRIPT = `
-(function () {
-  try {
-    // Default light; dark only when the user explicitly picked it.
-    var dark = localStorage.getItem("loadplot.theme") === "dark";
-    if (dark) document.documentElement.setAttribute("data-theme", "dark");
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#0D1015" : "#F4F2EE");
-  } catch (e) {}
-})();
-`.trim();
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}
-    >
-      <head>
-        <meta name="theme-color" content="#F4F2EE" />
-        <script dangerouslySetInnerHTML={{ __html: NO_FOUC_SCRIPT }} />
-      </head>
+    <html lang="en">
       <body className="flex flex-col min-h-screen font-sans antialiased bg-paper text-ink">
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
         <Toaster
-          theme="system"
+          theme="dark"
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "var(--surface)",
-              color: "var(--ink)",
-              border: "1px solid var(--steel-200)",
+              background: "var(--plum2)",
+              color: "var(--milk)",
+              border: "none",
+              borderRadius: "16px",
             },
           }}
         />

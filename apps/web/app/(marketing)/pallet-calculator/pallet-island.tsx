@@ -125,12 +125,12 @@ export function PalletIsland() {
 
   const manifestBody = (
     <>
-      <div className="px-4 pt-4 pb-3 flex items-center justify-between border-b border-steel-200">
+      <div className="px-4 pt-4 pb-1 flex items-center justify-between">
         <div className="section-label">Manifest</div>
         <button
           type="button"
           onClick={() => setPalette(true)}
-          className="text-[11px] font-mono text-steel-500 border border-steel-200 rounded-md px-1.5 py-0.5 hover:text-ink"
+          className="h-6 px-2 rounded-md bg-control text-[12px] font-semibold text-milk hover:bg-control-selected"
           title="Open command palette"
         >
           ⌘K
@@ -142,14 +142,14 @@ export function PalletIsland() {
           onPlanChange={(p, pl) => { setPlan(p); setPallet(pl); }}
         />
       </div>
-      <div className="px-4 py-3 border-t border-steel-200">
+      <div className="px-4 pb-4">
         <ShareButton />
       </div>
     </>
   );
 
   const stage = (
-    <div className="relative rounded-lg overflow-hidden border border-stage-line bg-stage h-[60vh] min-h-[460px] shadow-stage">
+    <div className="relative rounded-xl overflow-hidden bg-stage h-[60vh] min-h-[460px]">
       <ContainerViewer
         ref={viewerRef}
         result={plan?.pack ?? null}
@@ -174,15 +174,15 @@ export function PalletIsland() {
       <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
         {plan ? (
           <>
-            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-stage-text text-[12px]">
+            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
               <span className="font-mono tabular">{plan.boxesPerPallet}</span> / pallet
             </span>
-            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-stage-text text-[12px]">
+            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
               Ti <span className="font-mono tabular ml-1">{plan.boxesPerLayer}</span> · Hi {plan.layers}
             </span>
             {plan.palletsNeeded > 1 ? (
-              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-orange-700 text-stage-text text-[12px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-orange-600" />
+              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-lime" />
                 {plan.palletsNeeded} pallets needed
               </span>
             ) : null}
@@ -214,7 +214,7 @@ export function PalletIsland() {
   );
 
   const footer = plan && plan.palletsNeeded > 0 ? (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-steel-200 bg-surface p-3">
+    <div className="flex items-center justify-between gap-3 rounded-xl bg-surface p-3">
       <div>
         <div className="text-sm font-medium text-ink">Loading onto a truck?</div>
         <div className="text-[11px] text-steel-500">

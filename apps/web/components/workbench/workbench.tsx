@@ -46,7 +46,7 @@ export function Workbench({
   return (
     <section className="max-w-[1440px] mx-auto px-4 pb-16">
       <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
-        <aside className="hidden lg:block rounded-lg border border-steel-200 bg-surface h-fit lg:sticky lg:top-[68px] no-print">
+        <aside className="hidden lg:block rounded-xl bg-surface h-fit lg:sticky lg:top-[68px] no-print">
           {manifest}
         </aside>
         <div className="space-y-4">
