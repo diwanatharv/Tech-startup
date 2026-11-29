@@ -1,13 +1,7 @@
 name: deploy-web
 
-# Push to main → build static Next.js export → wrangler deploys apps/web/out
-# as Cloudflare Workers static assets.
-#
-# Required repo secrets:
-#   CLOUDFLARE_API_TOKEN   — Cloudflare → My Profile → API Tokens (Edit Workers template)
-#   CLOUDFLARE_ACCOUNT_ID  — Cloudflare dashboard right sidebar
-# Optional:
-#   NEXT_PUBLIC_SITE_URL   — e.g. https://loadplot.<subdomain>.workers.dev
+# On deploy failure the full wrangler log is committed to
+# ci-logs/last-deploy.log so the error is visible without admin log access.
 
 on:
   push:
@@ -21,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   deployments: write
 
 concurrency:
@@ -57,9 +51,26 @@ jobs:
           cat wrangler.jsonc
 
       - name: Deploy to Cloudflare Workers
+        id: deploy
         working-directory: apps/web
+        continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_LOG: debug
-        run: pnpm exec wrangler deploy
+        run: pnpm exec wrangler deploy 2>&1 | tee /tmp/wrangler.log
+
+      - name: Commit failure log
+        if: steps.deploy.outcome == 'failure'
+        run: |
+          mkdir -p ci-logs
+          cp /tmp/wrangler.log ci-logs/last-deploy.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci-logs/last-deploy.log
+          git commit -m "ci(log): capture failing wrangler deploy output [skip ci]" || echo "no changes"
+          git push
+
+      - name: Fail job if deploy failed
+        if: steps.deploy.outcome == 'failure'
+        run: exit 1
