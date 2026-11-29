@@ -2,28 +2,8 @@
 
 import type { PackResult } from "@packing-app/types";
 import { KeycapSwatch } from "@/components/keycap-swatch";
+import { nameToColor } from "@/lib/item-colours";
 import { cn } from "@/lib/utils";
-
-const ITEM_COLORS = [
-  "#56B4E9",
-  "#009E73",
-  "#F0E442",
-  "#0072B2",
-  "#D55E00",
-  "#CC79A7",
-  "#E69F00",
-  "#8CD17D",
-  "#B6992D",
-  "#499894",
-  "#A0CBE8",
-  "#FF9D9A",
-];
-
-export function nameToColor(name: string): string {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) | 0;
-  return ITEM_COLORS[Math.abs(hash) % ITEM_COLORS.length];
-}
 
 interface Props {
   result: PackResult | null;
@@ -62,7 +42,9 @@ export function ItemRows({ result, focusName, onFocus }: Props) {
                 onClick={() => onFocus(active ? null : name)}
                 className={cn(
                   "key group w-full flex items-center gap-2.5 h-11 px-2.5 rounded-lg text-left",
-                  active ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
+                  active
+                    ? "bg-lime text-on-accent"
+                    : "bg-control text-milk hover:bg-control-selected",
                 )}
                 aria-pressed={active}
               >

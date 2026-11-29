@@ -198,6 +198,41 @@
       floor-front var(--dur) steps(var(--cols), jump-start) both,
       floor-front-out 300ms ease-out var(--dur) forwards;
   }
+  /* Plot sheets on the home page: covers step away column by column (and
+     layer by layer), pallets and boxes drop into place in loading order.
+     Finished by default; `.reveal` pauses them until scrolled into view. */
+  .plot-drop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .plot-cover-x {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    transform: scaleX(0);
+  }
+  .plot-cover-y {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+  }
+  .reveal[data-in="false"] .plot-drop {
+    opacity: 0;
+  }
+  .reveal[data-in="false"] .plot-cover-x {
+    transform: scaleX(1);
+  }
+  .reveal[data-in="false"] .plot-cover-y {
+    transform: scaleY(1);
+  }
+  .reveal[data-in="true"] .plot-drop {
+    animation: plot-drop 420ms var(--ease-out) calc(var(--i, 0) * 34ms) both;
+  }
+  .reveal[data-in="true"] .plot-cover-x {
+    animation: cover-x 1100ms steps(var(--n), jump-end) both;
+  }
+  .reveal[data-in="true"] .plot-cover-y {
+    animation: cover-y 900ms steps(var(--n), jump-end) 250ms both;
+  }
   /* Entrance: rise in once, short and soft. */
   .rise {
     animation: rise 0.4s var(--ease-out) var(--d, 0s) both;
@@ -251,6 +286,21 @@
 
 @keyframes floor-front-out {
   to { opacity: 0; }
+}
+
+@keyframes plot-drop {
+  from { opacity: 0; transform: translateY(-40%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cover-x {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes cover-y {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
 }
 
 @keyframes rise {

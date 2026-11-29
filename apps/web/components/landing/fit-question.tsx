@@ -1,6 +1,5 @@
 "use client";
 
-import { pack } from "@loadplot/engine";
 import type { ContainerType } from "@packing-app/types";
 import Link from "next/link";
 import {
@@ -10,10 +9,11 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { nameToColor } from "@/components/calculator/item-rows";
 import { PRESETS } from "@/components/calculator/quick-start";
 import { ContainerMenu } from "@/components/landing/container-menu";
 import { CONTAINER_PRESETS } from "@/lib/containers";
+import { gridFit, type GridFit } from "@/lib/grid-fit";
+import { darken, nameToColor } from "@/lib/item-colours";
 import { cn } from "@/lib/utils";
 
 const LABELS: Record<ContainerType, string> = {
@@ -26,54 +26,15 @@ const LABELS: Record<ContainerType, string> = {
 
 const MIN_CM = 5;
 const MAX_CM = 2000;
-const U = 10000; // engine units per cm
 const LIME = "#D6F74C"; // token-literal-ok: data-URI tiles can't read CSS variables
 const ITEM = nameToColor("Box A"); // same colour the 3D plan gives the first box
 const fmt = new Intl.NumberFormat("en-US");
 
-interface Fit {
-  fitted: number;
-  nx: number;
-  ny: number;
-  nz: number;
-  effL: number;
-  effW: number;
-  utilization: number;
-}
+type Fit = GridFit;
 
 function parseCm(raw: string): number | null {
   const n = Number(raw.replace(",", "."));
   return Number.isFinite(n) && n >= MIN_CM && n <= MAX_CM ? n : null;
-}
-
-/** Ask the packing engine how many of one box fit, and how the floor is laid. */
-function solve(l: number, w: number, h: number, container: ContainerType): Fit {
-  const c = CONTAINER_PRESETS[container];
-  const r = pack([{ name: "Box A", l, w, h, qty: 1_000_000 }], c);
-  const first = r.placements[0];
-  if (!first)
-    return { fitted: 0, nx: 0, ny: 0, nz: 0, effL: l, effW: w, utilization: 0 };
-  const nx = Math.floor(Math.round(c.l * U) / Math.round(first.l * U));
-  const ny = Math.floor(Math.round(c.w * U) / Math.round(first.w * U));
-  const nz = Math.floor(Math.round(c.h * U) / Math.round(h * U));
-  return {
-    fitted: r.fitted_count,
-    nx,
-    ny,
-    nz,
-    effL: first.l,
-    effW: first.w,
-    utilization: r.utilization_pct,
-  };
-}
-
-function darken(hex: string, k: number): string {
-  const v = parseInt(hex.slice(1), 16);
-  const ch = (s: number) =>
-    Math.round(((v >> s) & 255) * k)
-      .toString(16)
-      .padStart(2, "0");
-  return `#${ch(16)}${ch(8)}${ch(0)}`;
 }
 
 /** One carton seen from above, drawn as a keycap: skirt, lit face, rim. */
@@ -157,7 +118,13 @@ export function FitQuestion() {
   const dims = { l: parseCm(l), w: parseCm(w), h: parseCm(h) };
   const valid = dims.l !== null && dims.w !== null && dims.h !== null;
   const fit = useMemo(
-    () => (valid ? solve(dims.l!, dims.w!, dims.h!, container) : null),
+    () =>
+      valid
+        ? gridFit(
+            { l: dims.l!, w: dims.w!, h: dims.h! },
+            CONTAINER_PRESETS[container],
+          )
+        : null,
     [valid, dims.l, dims.w, dims.h, container],
   );
   const shown = useCountUp(fit?.fitted ?? 0);
@@ -181,7 +148,11 @@ export function FitQuestion() {
           <span className="text-lilac"> cm</span>
         </span>{" "}
         boxes fit in a{" "}
-        <ContainerMenu value={container} labels={LABELS} onChange={setContainer} />
+        <ContainerMenu
+          value={container}
+          labels={LABELS}
+          onChange={setContainer}
+        />
         ?
       </div>
 
