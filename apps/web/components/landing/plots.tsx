@@ -358,19 +358,26 @@ export function TruckPlot({
   width,
   pallets,
   colour,
+  title = "Trailer floor, from above",
+  runningGear = true,
+  hatchId = "plot-hatch-truck",
 }: {
   length: number;
   width: number;
   pallets: Rect[];
   colour: string;
+  title?: string;
+  /** Trailers: draw the hidden axles and kingpin. Containers: leave off. */
+  runningGear?: boolean;
+  hatchId?: string;
 }) {
   const pad = 14;
   const usedL = pallets.reduce((a, p) => Math.max(a, p.x + p.l), 0);
   // Sliding tandem near the rear and the kingpin near the nose, drawn hidden.
-  const axles = [150, 275];
+  const axles = runningGear ? [150, 275] : [];
   return (
     <Drawing
-      title="Trailer floor, from above"
+      title={title}
       note="Door on the left · numbers are loading order"
       width={m(length)}
       height={m(width)}
@@ -381,14 +388,14 @@ export function TruckPlot({
         aria-hidden
       >
         <defs>
-          <Hatch id="plot-hatch-truck" size={16} />
+          <Hatch id={hatchId} size={16} />
         </defs>
         <rect width={length} height={width} fill={FLOOR} />
         <rect
           x={usedL}
           width={length - usedL}
           height={width}
-          fill="url(#plot-hatch-truck)"
+          fill={`url(#${hatchId})`}
         />
         {axles.map((ax) => (
           <rect
@@ -405,16 +412,18 @@ export function TruckPlot({
             {...hair}
           />
         ))}
-        <circle
-          cx={length - 90}
-          cy={width / 2}
-          r={12}
-          stroke={OUTLINE}
-          strokeWidth={1}
-          strokeDasharray="3 3"
-          strokeOpacity={0.6}
-          {...hair}
-        />
+        {runningGear ? (
+          <circle
+            cx={length - 90}
+            cy={width / 2}
+            r={12}
+            stroke={OUTLINE}
+            strokeWidth={1}
+            strokeDasharray="3 3"
+            strokeOpacity={0.6}
+            {...hair}
+          />
+        ) : null}
         {pallets.map((p, i) => (
           <Item
             key={i}

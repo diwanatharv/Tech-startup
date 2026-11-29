@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { FaqStructuredData, LandingShell } from "@/components/landing/landing-shell";
-import { planTruck } from "@/lib/truck-engine";
+import {
+  FaqStructuredData,
+  LandingShell,
+} from "@/components/landing/landing-shell";
+import { Pips } from "@/components/landing/readout";
+import { TruckPlot } from "@/components/landing/plots";
+import { nameToColor } from "@/lib/item-colours";
+import { planTruck, type TruckPlan } from "@/lib/truck-engine";
 import { TRUCK_PRESETS } from "@/lib/presets";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
@@ -21,9 +27,31 @@ export const metadata: Metadata = {
     "dry van inside dimensions",
   ],
   alternates: { canonical: URL },
-  openGraph: { type: "website", url: URL, siteName: "Loadplot", title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  openGraph: {
+    type: "website",
+    url: URL,
+    siteName: "Loadplot",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
+
+/** Floor positions of a plan, and how many across and deep. */
+function floorOf(plan: TruckPlan) {
+  const floor = plan.pack.placements
+    .filter((p) => p.z < 0.1)
+    .map(({ x, y, l, w }) => ({ x, y, l, w }));
+  return {
+    floor,
+    across: new Set(floor.map((p) => p.y)).size,
+    deep: new Set(floor.map((p) => p.x)).size,
+  };
+}
 
 export default function Page() {
   const truck = TRUCK_PRESETS.us_53ft_dry_van;
@@ -33,7 +61,14 @@ export default function Page() {
     mode: "pallets",
     rotationLock: "long-side",
     pallets: [
-      { name: "48 × 40 in", l: 121.92, w: 101.6, h: 150, qty: 60, stackable: false },
+      {
+        name: "48 × 40 in",
+        l: 121.92,
+        w: 101.6,
+        h: 150,
+        qty: 60,
+        stackable: false,
+      },
     ],
   });
   const usStackable2 = planTruck({
@@ -41,7 +76,15 @@ export default function Page() {
     mode: "pallets",
     rotationLock: "long-side",
     pallets: [
-      { name: "48 × 40 in", l: 121.92, w: 101.6, h: 120, qty: 60, stackable: true, maxStackLayers: 2 },
+      {
+        name: "48 × 40 in",
+        l: 121.92,
+        w: 101.6,
+        h: 120,
+        qty: 60,
+        stackable: true,
+        maxStackLayers: 2,
+      },
     ],
   });
   const eurNonStack = planTruck({
@@ -52,6 +95,10 @@ export default function Page() {
       { name: "EUR 1", l: 120, w: 80, h: 150, qty: 60, stackable: false },
     ],
   });
+
+  const us = floorOf(usNonStack);
+  const eur = floorOf(eurNonStack);
+  const m = (cm: number) => (cm / 100).toFixed(2);
 
   const faq = [
     {
@@ -79,33 +126,68 @@ export default function Page() {
         eyebrow="Trailer loading · 53 ft dry van"
         title="How many pallets fit in a 53 ft trailer?"
         lede={`Live engine answer for US 48 × 40 in and EUR 1 pallets. Interior ${truck.l / 100} × ${truck.w / 100} × ${truck.h / 100} m.`}
-        cta={{ href: "/truck-load-calculator?mode=pallets&truck=us_53ft_dry_van", label: "Open the 3D plan" }}
-        answer={
-          <div className="rounded-xl bg-surface p-5">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div>
-                <div className="text-[11px] text-steel-500">US 48 × 40 in · 1 layer</div>
-                <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{usNonStack.palletsFitted}</div>
-              </div>
-              <div>
-                <div className="text-[11px] text-steel-500">US 48 × 40 in · stacked 2×</div>
-                <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{usStackable2.palletsFitted}</div>
-              </div>
-              <div>
-                <div className="text-[11px] text-steel-500">EUR 1 · 1 layer, rotation allowed</div>
-                <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{eurNonStack.palletsFitted}</div>
-              </div>
-            </div>
-            <p className="mt-3 text-[12px] text-steel-500">
-              Computed live by the Loadplot engine from the 53 ft trailer preset.
-            </p>
-          </div>
-        }
+        cta={{
+          href: "/truck-load-calculator?mode=pallets&truck=us_53ft_dry_van",
+          label: "Open the 3D plan",
+        }}
+        answers={[
+          {
+            label: "48 × 40 in pallets, one layer",
+            value: String(usNonStack.palletsFitted),
+            unit: "pallets",
+            note: `Long side along the trailer: ${us.across} across, ${us.deep} deep. This is the safe floor count; hand-built pinwheel layouts can sometimes add one or two.`,
+            visual: <Pips cols={us.deep} rows={us.across} size={18} />,
+          },
+          {
+            label: "48 × 40 in, stacked two high",
+            value: String(usStackable2.palletsFitted),
+            unit: "pallets",
+            note: "Pallets 1.2 m tall, two layers under the 2.79 m roof.",
+          },
+          {
+            label: "EUR 1, one layer",
+            value: String(eurNonStack.palletsFitted),
+            unit: "pallets",
+            note: `Turned for the best fit: ${eur.across} across, ${eur.deep} deep.`,
+            visual: <Pips cols={eur.deep} rows={eur.across} />,
+          },
+        ]}
+        plot={{
+          title: "The plan, drawn",
+          caption:
+            "Where the engine puts 48 × 40 in pallets on a 53 ft dry van floor, in loading order from the door.",
+          node: (
+            <TruckPlot
+              length={truck.l}
+              width={truck.w}
+              pallets={us.floor}
+              colour={nameToColor("48 × 40 in")}
+              title="53 ft dry van floor, from above"
+            />
+          ),
+        }}
+        specs={[
+          { label: "Inside length", value: `${m(truck.l)} m` },
+          { label: "Inside width", value: `${m(truck.w)} m` },
+          { label: "Inside height", value: `${m(truck.h)} m` },
+        ]}
         faq={faq}
         seeAlso={[
-          { href: "/truck-load-calculator", label: "Truck load calculator", hint: "pick other trucks" },
-          { href: "/how-many-pallets-fit-in-a-40ft-container", label: "40 ft container", hint: "same question, ocean" },
-          { href: "/pallet-loading-calculator", label: "Pallet loading", hint: "LDM + floor plan" },
+          {
+            href: "/truck-load-calculator",
+            label: "Truck load calculator",
+            hint: "Pick other trucks",
+          },
+          {
+            href: "/how-many-pallets-fit-in-a-40ft-container",
+            label: "40 ft container",
+            hint: "Same question, ocean",
+          },
+          {
+            href: "/pallet-loading-calculator",
+            label: "Pallet loading",
+            hint: "LDM + floor plan",
+          },
         ]}
       />
     </>

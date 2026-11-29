@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { FitQuestion } from "@/components/landing/fit-question";
 import {
   ContainerPlot,
   PalletPlot,
   TruckPlot,
 } from "@/components/landing/plots";
+import {
+  ArrowGlyph,
+  Meter,
+  Pips,
+  ReadoutScreen,
+  SCREEN_DOTS,
+} from "@/components/landing/readout";
 import { Reveal } from "@/components/landing/reveal";
 import { gridFit } from "@/lib/grid-fit";
 import { nameToColor } from "@/lib/item-colours";
@@ -384,12 +391,7 @@ function ToolCard({
       {/* The screen: a dot grid like a plotting sheet (and Clicky's tone pad). */}
       <Reveal
         className="theme-dark flex-1 rounded-[14px] bg-stage p-3 md:p-4"
-        style={{
-          backgroundImage:
-            "radial-gradient(var(--stage-grid) 1px, transparent 1.5px)",
-          backgroundSize: "16px 16px",
-          backgroundPosition: "8px 8px",
-        }}
+        style={SCREEN_DOTS}
       >
         {plot}
       </Reveal>
@@ -448,82 +450,16 @@ function Readout({
         <span className="min-h-[2.6em] text-[15px] font-bold leading-snug text-milk">
           {q}
         </span>
-        <Reveal
-          className="theme-dark flex flex-col gap-4 rounded-[14px] bg-stage p-4"
-          style={{
-            backgroundImage:
-              "radial-gradient(var(--stage-grid) 1px, transparent 1.5px)",
-            backgroundSize: "14px 14px",
-            backgroundPosition: "7px 7px",
-          }}
-        >
-          <span className="flex items-baseline gap-2">
-            <span className="text-[40px] leading-none font-bold tabular text-lime">
-              {value}
-            </span>
-            <span className="text-[12px] font-semibold text-lilac">{unit}</span>
-          </span>
-          {visual}
-        </Reveal>
+        <ReadoutScreen value={value} unit={unit} visual={visual} />
         <span className="text-[12.5px] font-medium leading-relaxed text-lilac">
           {detail}
         </span>
         <span className="key mt-auto inline-flex h-8 w-fit items-center gap-1.5 rounded-md bg-control px-3 text-[12.5px] font-semibold text-lilac group-hover:bg-lime group-hover:text-on-accent">
           Full answer
-          <svg viewBox="0 0 12 10" className="h-2.5 w-3" aria-hidden>
-            <path
-              d="M1 5h9M6.5 1.5 10 5 6.5 8.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ArrowGlyph />
         </span>
       </Link>
     </li>
-  );
-}
-
-/** A dot-matrix of the answer: one lit pip per pallet or carton, in its grid. */
-function Pips({ cols, rows }: { cols: number; rows: number }) {
-  return (
-    <span
-      aria-hidden
-      className="grid gap-[3px]"
-      style={{
-        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-        maxWidth: `${cols * 16}px`,
-      }}
-    >
-      {Array.from({ length: cols * rows }, (_, i) => (
-        <span
-          key={i}
-          className="plot-drop aspect-square rounded-[2px] bg-lime"
-          style={{ "--i": (i % cols) * 0.7 } as CSSProperties}
-        />
-      ))}
-    </span>
-  );
-}
-
-/** A fill meter along a trailer: loading metres used out of its length. */
-function Meter({ value, max }: { value: number; max: number }) {
-  const pct = Math.min(100, (value / max) * 100);
-  return (
-    <span aria-hidden className="flex flex-col gap-1.5">
-      <span className="relative h-3 overflow-hidden rounded-[3px] bg-plum3">
-        <span
-          className="plot-drop absolute inset-y-0 left-0 bg-lime"
-          style={{ width: `${pct}%` }}
-        />
-      </span>
-      <span className="flex justify-between text-[10px] font-semibold tabular text-lilac-text">
-        <span>0 m</span>
-        <span>{max.toFixed(1)} m</span>
-      </span>
-    </span>
   );
 }
 
