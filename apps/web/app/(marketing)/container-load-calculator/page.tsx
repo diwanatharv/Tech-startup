@@ -3,7 +3,6 @@ import { CalculatorIsland } from "./calculator-island";
 import { SeoTable } from "@/components/seo-table";
 import { WaitlistCapture } from "@/components/calculator/waitlist-capture";
 import { strings } from "@/lib/strings";
-import { parseUrlState } from "@/lib/url-state";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://loadplot.com";
 const PAGE_URL = `${SITE}/container-load-calculator`;
@@ -62,16 +61,18 @@ const breadcrumbLd = {
   ],
 };
 
-type PageSearchParams = Record<string, string | string[] | undefined>;
+// Defaults only — the island hydrates from `window.location.search` on
+// mount so share URLs still work. Page is static (`output: "export"`).
+const initial = {
+  l: 40,
+  w: 30,
+  h: 25,
+  qty: 500,
+  container: "20ft_standard" as const,
+  u: "cm" as const,
+};
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<PageSearchParams>;
-}) {
-  const params = await searchParams;
-  const initial = parseUrlState(params);
-
+export default function Page() {
   return (
     <main>
       <script

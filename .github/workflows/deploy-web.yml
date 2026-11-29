@@ -1,14 +1,12 @@
 name: deploy-web
 
-# Push to main → build with OpenNext → deploy Worker to Cloudflare.
-# Minimal, mirror of local `cd apps/web && pnpm cfbuild && pnpm exec wrangler deploy`.
+# Static Next.js export → Cloudflare Workers static assets.
 #
 # Required repo secrets:
-#   CLOUDFLARE_API_TOKEN       — Cloudflare → My Profile → API Tokens (Edit Workers template)
-#   CLOUDFLARE_ACCOUNT_ID      — Cloudflare dashboard right sidebar
+#   CLOUDFLARE_API_TOKEN   — Cloudflare → My Profile → API Tokens (Edit Workers template)
+#   CLOUDFLARE_ACCOUNT_ID  — Cloudflare dashboard right sidebar
 # Optional:
-#   NEXT_PUBLIC_SITE_URL       — https://<name>.workers.dev or custom
-#   NEXT_PUBLIC_API_BASE       — only if NEXT_PUBLIC_USE_REMOTE_ENGINE=1
+#   NEXT_PUBLIC_SITE_URL   — https://<name>.workers.dev or custom
 
 on:
   push:
@@ -42,13 +40,12 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build worker bundle
+      - name: Next.js static export
         working-directory: apps/web
         env:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
-          NEXT_PUBLIC_API_BASE: ${{ secrets.NEXT_PUBLIC_API_BASE }}
           NEXT_TELEMETRY_DISABLED: "1"
-        run: pnpm cfbuild
+        run: pnpm build
 
       - name: Deploy to Cloudflare Workers
         working-directory: apps/web

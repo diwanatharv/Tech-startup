@@ -46,11 +46,9 @@ const breadcrumbLd = {
   ],
 };
 
-type PageSearchParams = Record<string, string | string[] | undefined>;
+const initial = parseInitial({});
 
-export default async function Page({ searchParams }: { searchParams: Promise<PageSearchParams> }) {
-  const params = await searchParams;
-  const initial = parseInitial(params);
+export default function Page() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -76,6 +74,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Pag
     </main>
   );
 }
+
+type PageSearchParams = Record<string, string | string[] | undefined>;
 
 function parseInitial(params: PageSearchParams): TruckFormValue {
   const asStr = (k: string) =>
