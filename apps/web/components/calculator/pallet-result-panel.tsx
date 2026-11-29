@@ -11,7 +11,7 @@ interface Props {
 export function PalletResultPanel({ plan }: Props) {
   if (!plan) {
     return (
-      <Card className="text-sm text-muted-foreground">
+      <Card className="text-[12.5px] font-medium text-lilac">
         Enter dimensions to see pallet fit.
       </Card>
     );
@@ -54,7 +54,7 @@ export function PalletResultPanel({ plan }: Props) {
 
       <FillBar pct={utilizationPct} />
 
-      <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
+      <div className="grid grid-cols-3 gap-4 pt-1">
         <MiniStat
           label="Total height"
           value={`${totalHeightCm.toFixed(0)} cm`}
@@ -78,17 +78,15 @@ export function PalletResultPanel({ plan }: Props) {
 function LimitingBadge({ factor }: { factor: LimitingFactor }) {
   if (factor === "none") {
     return (
-      <p className="text-sm text-muted-foreground">
+      <p className="text-[12.5px] font-medium text-lilac">
         All input boxes fit on a single pallet.
       </p>
     );
   }
   const tone =
     factor === "weight"
-      ? "border-warning text-warning"
-      : factor === "height"
-        ? "border-select text-select"
-        : "border-steel-200 text-steel-700";
+      ? "text-warning"
+      : "text-lilac";
   const label =
     factor === "weight"
       ? "Weight is the limiting factor"
@@ -98,7 +96,7 @@ function LimitingBadge({ factor }: { factor: LimitingFactor }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 h-7 px-2.5 rounded-chip border bg-surface text-[12px]",
+        "inline-flex items-center gap-2 h-7 px-3 rounded-chip bg-control text-[12px] font-semibold",
         tone,
       )}
     >
@@ -110,7 +108,7 @@ function LimitingBadge({ factor }: { factor: LimitingFactor }) {
 function FillBar({ pct }: { pct: number }) {
   const clamped = Math.max(0, Math.min(100, pct));
   const tone =
-    clamped >= 80 ? "bg-success" : clamped >= 50 ? "bg-primary" : "bg-warning";
+    "bg-select";
   return (
     <div
       role="progressbar"
@@ -118,7 +116,7 @@ function FillBar({ pct }: { pct: number }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={`Volume used ${clamped.toFixed(1)}%`}
-      className="h-2 w-full rounded-full bg-surface-2 overflow-hidden"
+      className="h-2.5 w-full rounded-chip bg-plum3 overflow-hidden"
     >
       <div
         className={cn("h-full rounded-full transition-[width] duration-300", tone)}
@@ -141,19 +139,19 @@ function Stat({
 }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
+      <div className="text-[12.5px] font-semibold text-lilac">
         {label}
       </div>
       <div
         className={cn(
-          "text-3xl font-semibold tabular-nums mt-1",
-          tone === "accent" ? "text-primary" : "text-foreground",
+          "text-[28px] leading-[1.2] font-bold tabular-nums mt-1",
+          tone === "accent" ? "text-success-text" : "text-foreground",
         )}
       >
         {value}
       </div>
       {hint ? (
-        <div className="text-xs text-muted-foreground tabular-nums mt-0.5">
+        <div className="text-[11.5px] font-medium text-lilac-text tabular-nums mt-0.5">
           {hint}
         </div>
       ) : null}
@@ -172,12 +170,12 @@ function MiniStat({
 }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+      <div className="text-[11.5px] font-semibold text-lilac">
         {label}
       </div>
-      <div className="text-base font-medium tabular-nums mt-0.5">{value}</div>
+      <div className="text-[15px] font-bold text-milk tabular-nums mt-0.5">{value}</div>
       {hint ? (
-        <div className="text-[11px] text-subtle-foreground">{hint}</div>
+        <div className="text-[11px] font-medium text-muted-text">{hint}</div>
       ) : null}
     </div>
   );

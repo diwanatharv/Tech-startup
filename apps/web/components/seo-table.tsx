@@ -38,7 +38,7 @@ export function SeoTable() {
         pack. Real loads usually fit 10–30&nbsp;% fewer boxes. Enter your exact box
         above for a true 3D load plan.
       </p>
-      <div className="overflow-x-auto rounded-xl border border-border">
+      <div className="overflow-x-auto rounded-xl bg-surface">
         <table className="w-full text-sm">
           <thead className="bg-surface-1">
             <tr>

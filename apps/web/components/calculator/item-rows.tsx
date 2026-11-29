@@ -1,28 +1,9 @@
 "use client";
 
 import type { PackResult } from "@packing-app/types";
+import { KeycapSwatch } from "@/components/keycap-swatch";
+import { nameToColor } from "@/lib/item-colours";
 import { cn } from "@/lib/utils";
-
-const ITEM_COLORS = [
-  "#56B4E9",
-  "#009E73",
-  "#F0E442",
-  "#0072B2",
-  "#D55E00",
-  "#CC79A7",
-  "#E69F00",
-  "#8CD17D",
-  "#B6992D",
-  "#499894",
-  "#A0CBE8",
-  "#FF9D9A",
-];
-
-function nameToColor(name: string): string {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) | 0;
-  return ITEM_COLORS[Math.abs(hash) % ITEM_COLORS.length];
-}
 
 interface Props {
   result: PackResult | null;
@@ -51,7 +32,7 @@ export function ItemRows({ result, focusName, onFocus }: Props) {
   return (
     <div className="mt-4 space-y-1.5">
       <div className="section-label">Items</div>
-      <ul className="rounded-md border border-steel-200 divide-y divide-steel-200 overflow-hidden">
+      <ul className="space-y-1.5">
         {rows.map(([name, g], i) => {
           const active = focusName === name;
           return (
@@ -60,26 +41,24 @@ export function ItemRows({ result, focusName, onFocus }: Props) {
                 type="button"
                 onClick={() => onFocus(active ? null : name)}
                 className={cn(
-                  "w-full flex items-center gap-2 px-3 py-2 text-left transition-colors",
-                  active ? "bg-steel-100" : "hover:bg-steel-100/60",
+                  "key group w-full flex items-center gap-2.5 h-11 px-2.5 rounded-lg text-left",
+                  active
+                    ? "bg-lime text-on-accent"
+                    : "bg-control text-milk hover:bg-control-selected",
                 )}
                 aria-pressed={active}
               >
-                <span className="w-5 shrink-0 text-center text-[11px] font-mono text-steel-500">
+                <span className="w-4 shrink-0 text-center text-[11px] font-semibold tabular text-lilac-text group-aria-pressed:text-on-accent-62">
                   {i + 1}
                 </span>
-                <span
-                  className="h-4 w-4 rounded-sm border border-steel-300 shrink-0"
-                  style={{ background: nameToColor(name) }}
-                  aria-hidden
-                />
-                <span className="flex-1 min-w-0 text-sm text-ink truncate">
+                <KeycapSwatch colour={nameToColor(name)} size={24} />
+                <span className="flex-1 min-w-0 text-[13.5px] font-bold truncate">
                   {name}
                 </span>
-                <span className="text-[11px] font-mono tabular text-steel-500 shrink-0">
+                <span className="text-[11px] font-medium tabular text-lilac-text group-aria-pressed:text-on-accent-62 shrink-0">
                   {g.l.toFixed(0)}×{g.w.toFixed(0)}×{g.h.toFixed(0)}
                 </span>
-                <span className="text-[11px] font-mono tabular text-steel-700 shrink-0 w-10 text-right">
+                <span className="text-[11px] font-semibold tabular text-lilac group-aria-pressed:text-on-accent shrink-0 w-10 text-right">
                   ×{g.count}
                 </span>
               </button>

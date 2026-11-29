@@ -9,7 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* v2 brand tokens */
+        /* Brand palette */
+        plum: "var(--plum)",
+        plum2: "var(--plum2)",
+        plum3: "var(--plum3)",
+        control: "var(--control)",
+        "control-selected": "var(--control-selected)",
+        "segment-divider": "var(--segment-divider)",
+        milk: "var(--milk)",
+        lilac: "var(--lilac)",
+        "lilac-fill": "var(--lilac-fill)",
+        "band-lilac": "var(--band-lilac)",
+        "band-soft": "var(--band-soft)",
+        pink: "var(--pink)",
+        grape: "var(--grape)",
+        "lilac-text": "var(--lilac-text)",
+        "muted-text": "var(--muted-text)",
+        lime: "var(--lime)",
+        "lime-press": "var(--lime-press)",
+        "on-accent": "var(--on-accent)",
+        "on-accent-62": "var(--on-accent-62)",
+
+        /* App tokens (resolve to the brand palette in globals.css) */
         paper: "var(--paper)",
         surface: "var(--surface)",
         ink: "var(--ink)",
@@ -21,6 +42,7 @@ const config: Config = {
         "orange-600": "var(--orange-600)",
         "orange-700": "var(--orange-700)",
         "orange-800": "var(--orange-800)",
+        "accent-text": "var(--accent-text)",
         select: "var(--select)",
         "success-text": "var(--success-text)",
         "warning-text": "var(--warning-text)",
@@ -46,7 +68,7 @@ const config: Config = {
         border: "var(--border)",
         "border-strong": "var(--border-strong)",
         input: "var(--border)",
-        ring: "var(--primary)",
+        ring: "var(--select)",
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
@@ -57,12 +79,12 @@ const config: Config = {
         accent: "var(--surface-2)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)"],
+        display: ["var(--font-display-stack)"],
+        /* One family. Numbers get tabular figures via `.font-mono` in globals.css. */
+        mono: ["var(--font-sans)"],
       },
       fontSize: {
-        /* v2 scale */
         "12": ["12px", "16px"],
         "14": ["14px", "20px"],
         "16": ["16px", "24px"],
@@ -73,18 +95,26 @@ const config: Config = {
         "64": ["64px", "68px"],
       },
       borderRadius: {
-        lg: "10px",
-        md: "6px",
+        /* Radii by role: 6 controls, 7 tracks, 10 nav items, 12 rows,
+           14–16 pads and panels, 20 cards, full pills. */
         sm: "4px",
-        chip: "999px",
+        md: "6px",
+        track: "7px",
+        lg: "12px",
+        xl: "20px",
+        panel: "16px",
+        chip: "9999px",
       },
       boxShadow: {
-        stage: "0 8px 24px rgba(0,0,0,0.35)",
+        stage: "none",
+        knob: "0 0.5px 2px #00000040",
+        menu: "0 10px 32px rgb(28 18 49 / 0.16)",
       },
       transitionTimingFunction: {
         "out-ui": "cubic-bezier(0.23, 1, 0.32, 1)",
         "in-out-ui": "cubic-bezier(0.77, 0, 0.175, 1)",
         drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
+        spring: "cubic-bezier(0.3, 1.3, 0.5, 1)",
       },
     },
   },

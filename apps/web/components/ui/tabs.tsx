@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface TabOption<T extends string> {
@@ -16,6 +15,10 @@ export interface TabsProps<T extends string> {
   className?: string;
 }
 
+/*
+ * Segmented control as a row of keys in a plum well. The selected key is
+ * latched half-down in `control-selected`.
+ */
 export function Tabs<T extends string>({
   value,
   onValueChange,
@@ -27,10 +30,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn(
-        "inline-flex rounded-lg border border-border bg-surface-1 p-0.5",
-        className,
-      )}
+      className={cn("inline-flex items-center gap-1 rounded-lg bg-paper p-1", className)}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -42,10 +42,8 @@ export function Tabs<T extends string>({
             aria-selected={active}
             onClick={() => onValueChange(option.value)}
             className={cn(
-              "px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
-              active
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
+              "key min-w-[40px] h-7 px-2.5 text-[13px] rounded-md text-milk",
+              active ? "bg-control-selected font-semibold" : "bg-control font-normal hover:text-lilac",
             )}
           >
             {option.label}

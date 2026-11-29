@@ -59,18 +59,18 @@ export default function Page() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <section className="max-w-[1440px] mx-auto px-4 pt-8 md:pt-10 pb-6">
-        <div className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip border border-steel-200 bg-surface text-[11px] text-steel-500 uppercase tracking-wider font-medium">
-          <span className="h-1.5 w-1.5 rounded-full bg-success" />
+      <section className="max-w-[1440px] mx-auto px-4 pt-5 md:pt-7 pb-5">
+        <div className="inline-flex items-center gap-2 h-7 px-3 rounded-chip bg-surface text-[11.5px] font-semibold text-lilac">
+          <span className="h-1.5 w-1.5 rounded-full bg-lime" />
           Free · No sign-up · Ti × Hi + 3D
         </div>
         <h1
-          className="mt-5 font-display font-extrabold tracking-tight text-ink max-w-4xl"
-          style={{ fontSize: "clamp(34px, 5.5vw, 54px)", lineHeight: 1.03, letterSpacing: "-0.02em" }}
+          className="mt-3 font-bold text-milk max-w-5xl"
+          style={{ fontSize: "clamp(26px, 3.2vw, 38px)", lineHeight: 1.12 }}
         >
           Pallet calculator — Ti × Hi, boxes per pallet, live 3D.
         </h1>
-        <p className="mt-4 text-steel-700 max-w-2xl" style={{ fontSize: "clamp(16px, 1.25vw, 18px)", lineHeight: 1.55 }}>
+        <p className="mt-2 text-lilac font-medium max-w-3xl text-[14px] md:text-[15px] leading-[1.5]">
           Enter boxes, pick EUR 1, EUR 2, EUR 6 or US 48 × 40, and the engine
           computes Ti, Hi, boxes per pallet, total height and gross weight.
           Step through the 3D plan or print a first-layer pattern for the dock.

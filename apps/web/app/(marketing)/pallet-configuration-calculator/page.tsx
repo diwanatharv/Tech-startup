@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { FaqStructuredData, LandingShell } from "@/components/landing/landing-shell";
+import {
+  FaqStructuredData,
+  LandingShell,
+} from "@/components/landing/landing-shell";
+import { PalletPlot } from "@/components/landing/plots";
+import { Pips } from "@/components/landing/readout";
+import { nameToColor } from "@/lib/item-colours";
 import { planPallet } from "@/lib/pallet-engine";
 import { PALLET_PRESETS } from "@/lib/presets";
 
@@ -21,8 +27,18 @@ export const metadata: Metadata = {
     "GMA pallet Ti Hi",
   ],
   alternates: { canonical: URL },
-  openGraph: { type: "website", url: URL, siteName: "Loadplot", title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  openGraph: {
+    type: "website",
+    url: URL,
+    siteName: "Loadplot",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function Page() {
@@ -33,6 +49,26 @@ export default function Page() {
     heightCapCm: 100,
     items: [{ name: "Box", l: 40, w: 30, h: 20, qty: 1000 }],
   });
+
+  // The same carton on the other common pallets, same 1 m of load.
+  const onPallet = (
+    pallet: (typeof PALLET_PRESETS)[keyof typeof PALLET_PRESETS],
+  ) =>
+    planPallet({
+      pallet,
+      heightMode: "load_only",
+      heightCapCm: 100,
+      items: [{ name: "Box", l: 40, w: 30, h: 20, qty: 1000 }],
+    });
+  const eur2 = onPallet(PALLET_PRESETS.eur2);
+  const us = onPallet(PALLET_PRESETS.us_48x40);
+  const eur1 = PALLET_PRESETS.eur1;
+  const layer = example.pack.placements
+    .filter((p) => p.z < 0.01)
+    .map(({ x, y, l, w }) => ({ x, y, l, w }));
+  const side = example.pack.placements
+    .filter((p) => p.y < 0.01)
+    .map(({ x, z, l, h }) => ({ x, z, l, h }));
 
   const faq = [
     {
@@ -61,38 +97,79 @@ export default function Page() {
         title="Pallet configuration calculator — Ti × Hi for every pallet"
         lede="Enter a box size and pallet type. Loadplot computes Ti (boxes per layer), Hi (layers) and boxes per pallet live, with a 3D view and a printable first-layer pattern."
         cta={{ href: "/pallet-calculator", label: "Open the full calculator" }}
-        answer={
-          <div className="rounded-lg border border-steel-200 bg-surface p-5">
-            <div className="text-[11px] uppercase tracking-wider text-steel-500">
-              Worked example · 40 × 30 × 20 cm box, EUR 1, 100 cm load height
+        answers={[
+          {
+            label: "40 × 30 × 20 cm boxes on a EUR 1, 1 m of load",
+            value: `${example.boxesPerLayer} × ${example.layers}`,
+            unit: `= ${example.boxesPerPallet} boxes`,
+            note: `Ti is boxes per layer (${example.boxesPerLayer}), Hi is layers (${example.layers}). Ti × Hi is the boxes on one pallet. This load uses ${example.utilizationPct.toFixed(0)} % of the space.`,
+            visual: (
+              <Pips
+                cols={example.boxesPerLayer}
+                rows={example.layers}
+                size={20}
+              />
+            ),
+          },
+          {
+            label: "Same box on a EUR 2 (1.2 × 1.0 m)",
+            value: `${eur2.boxesPerLayer} × ${eur2.layers}`,
+            unit: `= ${eur2.boxesPerPallet}`,
+            note: `${eur2.utilizationPct.toFixed(0)} % of the space used.`,
+            visual: <Pips cols={eur2.boxesPerLayer} rows={eur2.layers} />,
+          },
+          {
+            label: "Same box on a US 48 × 40 in",
+            value: `${us.boxesPerLayer} × ${us.layers}`,
+            unit: `= ${us.boxesPerPallet}`,
+            note: `${us.utilizationPct.toFixed(0)} % of the space used.`,
+            visual: <Pips cols={us.boxesPerLayer} rows={us.layers} />,
+          },
+        ]}
+        plot={{
+          title: "The plan, drawn",
+          caption:
+            "The first layer as the engine lays it, numbered in placing order, and the stack from the side on a EUR 1.",
+          node: (
+            <div className="mx-auto max-w-2xl">
+              <PalletPlot
+                length={eur1.l}
+                width={eur1.w}
+                deck={eur1.deck_height_cm ?? 0}
+                layer={layer}
+                side={side}
+                colour={nameToColor("Box")}
+              />
             </div>
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-8 gap-y-3">
-              <KeyNum label="Ti" value={String(example.boxesPerLayer)} />
-              <KeyNum label="Hi" value={String(example.layers)} />
-              <KeyNum label="Boxes / pallet" value={String(example.boxesPerPallet)} />
-              <KeyNum label="Volume used" value={`${example.utilizationPct.toFixed(0)}%`} />
-            </div>
-            <p className="mt-3 text-[12px] text-steel-500">
-              Computed live by the Loadplot engine.
-            </p>
-          </div>
-        }
+          ),
+        }}
+        specs={[
+          { label: "EUR 1 pallet", value: "1.20 × 0.80 m" },
+          {
+            label: "Deck height",
+            value: `${((eur1.deck_height_cm ?? 0) / 100).toFixed(3)} m`,
+          },
+          { label: "Load height", value: "1.00 m" },
+        ]}
         faq={faq}
         seeAlso={[
-          { href: "/pallet-calculator", label: "Pallet calculator", hint: "full 3D plan" },
-          { href: "/pallet-loading-calculator", label: "Pallet loading calculator", hint: "truck loading plan" },
-          { href: "/truck-load-calculator", label: "Truck load calculator", hint: "fit pallets into trucks" },
+          {
+            href: "/pallet-calculator",
+            label: "Pallet calculator",
+            hint: "Full 3D plan",
+          },
+          {
+            href: "/pallet-loading-calculator",
+            label: "Pallet loading calculator",
+            hint: "Truck loading plan",
+          },
+          {
+            href: "/truck-load-calculator",
+            label: "Truck load calculator",
+            hint: "Fit pallets into trucks",
+          },
         ]}
       />
     </>
-  );
-}
-
-function KeyNum({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <div className="text-[11px] uppercase tracking-wider text-steel-500">{label}</div>
-      <div className="text-3xl font-semibold tabular-nums mt-1 text-ink">{value}</div>
-    </div>
   );
 }

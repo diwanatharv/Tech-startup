@@ -6,7 +6,7 @@
  * Allowed:
  *   - lib/theme-tokens.ts (canonical token map)
  *   - app/globals.css (variable definitions)
- *   - components/brand.tsx (favicon SVG; brand mark keeps literal orange)
+ *   - components/brand.tsx (mark + app icon SVG; the mark is never recoloured)
  *
  * Fails CI with a list of offenders otherwise.
  */
@@ -20,15 +20,16 @@ const ALLOWLIST = new Set([
   "app/globals.css",
   "components/brand.tsx",
   "components/favicon.tsx",
-  // Bootstrap: inline no-FOUC script + PWA manifest + design-token showcase.
+  // Viewport theme colour + PWA manifest + design-token showcase.
   "app/layout.tsx",
   "app/manifest.ts",
   "app/design/page.tsx",
   // Item/box colours are *data*, not UI chrome — they identify SKUs in the
-  // manifest and 3D view, and stay the same in light and dark mode per brief.
+  // manifest and 3D view.
   "components/calculator/item-rows.tsx",
   "components/calculator/layer-top-down.tsx",
-  // The 3D stage keeps its dark palette in both modes per brief §4.
+  // three.js materials and canvas textures need literal colours; they mirror
+  // the stage tokens in globals.css.
   "components/three/container-viewer.tsx",
 ]);
 

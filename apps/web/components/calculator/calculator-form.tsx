@@ -179,7 +179,7 @@ export function CalculatorForm({
       className="space-y-4"
     >
       <div>
-        <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">
+        <div className="text-[11px] text-muted-foreground mb-2">
           Quick start
         </div>
         <QuickStart onPick={applyPreset} />
@@ -200,7 +200,8 @@ export function CalculatorForm({
           {...register("l")}
           onPaste={handlePaste}
           aria-invalid={!!formState.errors.l}
-          placeholder="L"
+          lead="L"
+          aria-label="Length"
           title="Tip: paste '40x30x20' to fill all three"
         />
         <Input
@@ -209,7 +210,8 @@ export function CalculatorForm({
           defaultValue={initial.w}
           {...register("w")}
           aria-invalid={!!formState.errors.w}
-          placeholder="W"
+          lead="W"
+          aria-label="Width"
         />
         <Input
           type="number"
@@ -217,7 +219,8 @@ export function CalculatorForm({
           defaultValue={initial.h}
           {...register("h")}
           aria-invalid={!!formState.errors.h}
-          placeholder="H"
+          lead="H"
+          aria-label="Height"
         />
       </div>
       {(formState.errors.l || formState.errors.w || formState.errors.h) && (
@@ -230,6 +233,7 @@ export function CalculatorForm({
         <Label htmlFor="qty-input">{strings.form.quantity}</Label>
         <Input
           id="qty-input"
+          lead="Qty"
           type="number"
           step="1"
           defaultValue={initial.qty}

@@ -24,7 +24,7 @@ export function RulesSection({ value, onChange }: Props) {
     (value.keepTogether ? 1 : 0);
 
   return (
-    <div className="border-t border-steel-200 -mx-4 px-4 pt-3 mt-1">
+    <div className="pt-2">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -32,9 +32,9 @@ export function RulesSection({ value, onChange }: Props) {
         aria-expanded={open}
       >
         <span className="section-label">Rules</span>
-        <span className="text-xs text-steel-500 flex items-center gap-1.5">
+        <span className="text-[12px] font-semibold text-lilac flex items-center gap-1.5">
           {activeCount > 0 ? (
-            <span className="h-4 min-w-4 inline-flex items-center justify-center px-1 text-[10px] rounded-chip bg-orange-700 text-white font-medium">
+            <span className="h-[18px] min-w-[18px] inline-flex items-center justify-center px-1.5 text-[11px] rounded-chip bg-lime text-on-accent font-bold tabular">
               {activeCount}
             </span>
           ) : (
@@ -113,7 +113,7 @@ function NumberRule({
             const n = Number(e.target.value);
             onChange(e.target.value === "" || !Number.isFinite(n) ? null : n);
           }}
-          className="h-9 w-full rounded-md border border-steel-200 bg-surface pl-3 pr-10 text-sm font-mono tabular focus:outline-none focus:ring-2 focus:ring-select"
+          className="h-9 w-full rounded-md bg-control pl-3 pr-10 text-[13.5px] text-milk tabular placeholder:text-lilac-text"
         />
         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-steel-500">
           {unit}
@@ -137,9 +137,9 @@ function Toggle({
   return (
     <label className="flex items-center justify-between gap-3 cursor-pointer">
       <span className="flex-1">
-        <span className="text-sm text-ink block">{label}</span>
+        <span className="text-[13.5px] font-semibold text-milk block">{label}</span>
         {hint ? (
-          <span className="text-[11px] text-steel-500 block">{hint}</span>
+          <span className="text-[11.5px] font-medium text-lilac-text block mt-[3px]">{hint}</span>
         ) : null}
       </span>
       <button
@@ -148,16 +148,14 @@ function Toggle({
         aria-checked={value}
         onClick={() => onChange(!value)}
         className={cn(
-          "relative h-5 w-9 rounded-full border transition-colors",
-          value
-            ? "bg-orange-700 border-orange-700"
-            : "bg-steel-100 border-steel-200",
+          "relative h-[21px] w-9 shrink-0 rounded-chip transition-colors shadow-[inset_0_0_0_1px_var(--key-edge)]",
+          value ? "bg-lime" : "bg-plum3",
         )}
       >
         <span
           className={cn(
-            "absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform shadow",
-            value ? "translate-x-4" : "translate-x-0.5",
+            "absolute top-[2.5px] left-[2.5px] h-4 w-4 rounded-full transition-[transform,background-color] duration-[250ms] ease-spring",
+            value ? "translate-x-[15px] bg-on-accent" : "translate-x-0 bg-lilac",
           )}
         />
       </button>

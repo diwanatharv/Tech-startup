@@ -9,21 +9,26 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: ButtonSize;
 }
 
+/*
+ * Every button is a keycap (`.key`): a face, a darker lip and a rim, pressed
+ * down on click. `default` is the lime key: the one main action on a screen.
+ * `outline` is the soft key for secondary actions. `ghost` is a quiet key on
+ * the plum ground.
+ */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", ...props }, ref) => (
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center rounded-lg font-medium transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "key inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg",
         "disabled:opacity-50 disabled:pointer-events-none",
-        variant === "default" && "bg-primary text-primary-foreground hover:bg-primary/90",
-        variant === "ghost" && "text-foreground hover:bg-surface-2",
-        variant === "outline" && "border border-border text-foreground hover:bg-surface-2",
-        variant === "destructive" && "bg-destructive text-foreground hover:bg-destructive/90",
-        size === "default" && "h-10 px-4 text-sm",
-        size === "sm" && "h-8 px-3 text-xs",
-        size === "lg" && "h-12 px-6 text-base",
+        variant === "default" && "bg-lime text-on-accent font-bold hover:bg-lime-press",
+        variant === "ghost" && "bg-plum2 text-milk font-semibold hover:bg-control",
+        variant === "outline" && "bg-control text-milk font-semibold hover:bg-control-selected",
+        variant === "destructive" && "bg-danger text-on-accent font-bold",
+        size === "default" && "h-10 px-5 text-[14px]",
+        size === "sm" && "h-8 px-3 rounded-md text-[13px]",
+        size === "lg" && "h-11 px-6 text-[14px] min-w-[208px]",
         size === "icon" && "h-10 w-10",
         className,
       )}

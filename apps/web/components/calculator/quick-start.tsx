@@ -34,11 +34,8 @@ export function QuickStart({ onPick, activeLabel }: QuickStartProps) {
             type="button"
             onClick={() => onPick(p)}
             className={cn(
-              "text-xs px-2.5 py-1 rounded-full border transition-colors",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-              active
-                ? "border-primary bg-primary/10 text-foreground"
-                : "border-border bg-surface-1 text-muted-foreground hover:text-foreground hover:bg-surface-2",
+              "key h-7 px-2.5 rounded-md text-[11.5px] font-semibold whitespace-nowrap",
+              active ? "bg-lilac-fill text-on-accent" : "bg-control text-lilac hover:text-milk",
             )}
             aria-pressed={active}
           >

@@ -1,25 +1,16 @@
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 
-export const archivo = Archivo({
+/* Display: Bricolage Grotesque, run condensed and heavy for headlines. */
+export const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["700", "800"],
+  axes: ["wdth", "opsz"],
   variable: "--font-display",
   display: "swap",
-  preload: true,
 });
 
-export const plexSans = IBM_Plex_Sans({
+/* Body and UI: Hanken Grotesk, with tabular figures where numbers count. */
+export const body = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-body",
   display: "swap",
-  preload: true,
-});
-
-export const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-  preload: false,
 });

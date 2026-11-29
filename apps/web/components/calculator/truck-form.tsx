@@ -158,7 +158,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
         <Label>Truck</Label>
         <UnitsToggle value={v.units} onValueChange={setUnits} />
       </div>
-      <div className="flex gap-1 text-[11px]">
+      <div className="flex gap-1.5">
         {([
           ["us", "US", TRUCK_ORDER_US],
           ["eu", "EU", TRUCK_ORDER_EU],
@@ -167,11 +167,12 @@ export function TruckForm({ initial, onPlanChange }: Props) {
             key={key}
             type="button"
             onClick={() => setTruck(order[0])}
+            aria-pressed={truck.region === key}
             className={cn(
-              "px-2 py-1 rounded-md border",
+              "key h-7 px-3 rounded-md text-[11.5px] font-semibold",
               truck.region === key
-                ? "border-primary bg-surface-2 text-ink"
-                : "border-steel-200 text-steel-500 hover:bg-steel-100",
+                ? "bg-lilac-fill text-on-accent"
+                : "bg-control text-lilac hover:text-milk",
             )}
           >
             {label}
@@ -183,6 +184,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
         presets={picker}
         order={regionOrder}
         onValueChange={setTruck}
+        ariaLabel="Truck"
       />
 
       <div className="space-y-2">
@@ -193,24 +195,24 @@ export function TruckForm({ initial, onPlanChange }: Props) {
             onClick={() => setMode("boxes")}
             aria-pressed={v.mode === "boxes"}
             className={cn(
-              "rounded-md border px-3 py-2 text-left",
-              v.mode === "boxes" ? "border-primary bg-surface-2" : "border-steel-200 hover:bg-steel-100",
+              "group rounded-lg px-3 py-2 text-left key",
+              v.mode === "boxes" ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
             )}
           >
-            <div className="text-sm font-medium">Boxes</div>
-            <div className="text-[11px] text-steel-500">free-packing cartons</div>
+            <div className="text-[13.5px] font-bold">Boxes</div>
+            <div className="text-[11px] font-medium text-lilac-text group-aria-pressed:text-on-accent-62">free-packing cartons</div>
           </button>
           <button
             type="button"
             onClick={() => setMode("pallets")}
             aria-pressed={v.mode === "pallets"}
             className={cn(
-              "rounded-md border px-3 py-2 text-left",
-              v.mode === "pallets" ? "border-primary bg-surface-2" : "border-steel-200 hover:bg-steel-100",
+              "group rounded-lg px-3 py-2 text-left key",
+              v.mode === "pallets" ? "bg-lime text-on-accent" : "bg-control text-milk hover:bg-control-selected",
             )}
           >
-            <div className="text-sm font-medium">Pallets</div>
-            <div className="text-[11px] text-steel-500">loaded, upright, LDM</div>
+            <div className="text-[13.5px] font-bold">Pallets</div>
+            <div className="text-[11px] font-medium text-lilac-text group-aria-pressed:text-on-accent-62">loaded, upright, LDM</div>
           </button>
         </div>
       </div>
@@ -229,10 +231,10 @@ export function TruckForm({ initial, onPlanChange }: Props) {
                 onClick={() => setRotation(key)}
                 aria-pressed={v.rotationLock === key}
                 className={cn(
-                  "rounded-md border px-2 py-1.5",
+                  "rounded-lg px-2 py-1.5 font-semibold key",
                   v.rotationLock === key
-                    ? "border-primary bg-surface-2 text-ink"
-                    : "border-steel-200 text-steel-500 hover:bg-steel-100",
+                    ? "bg-lime text-on-accent"
+                    : "bg-control text-milk hover:bg-control-selected",
                 )}
               >
                 {label}
@@ -252,7 +254,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
           </div>
           <div className="space-y-2">
             {v.boxes.map((b, i) => (
-              <div key={i} className="rounded-md border border-steel-200 p-2 space-y-2">
+              <div key={i} className="rounded-lg bg-paper p-2 space-y-2">
                 <div className="flex items-center gap-2">
                   <Input value={b.name} onChange={(e) => updateBox(i, { name: e.target.value })} className="h-8 text-sm" />
                   {v.boxes.length > 1 ? (
@@ -260,20 +262,20 @@ export function TruckForm({ initial, onPlanChange }: Props) {
                       type="button"
                       aria-label={`Remove ${b.name}`}
                       onClick={() => removeBox(i)}
-                      className="h-8 w-8 rounded-md text-steel-500 hover:bg-steel-100"
+                      className="key h-8 w-8 shrink-0 rounded-md bg-control text-lilac hover:text-milk"
                     >
                       ×
                     </button>
                   ) : null}
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
-                  <Input type="number" step="any" value={b.l} onChange={(e) => updateBox(i, { l: Number(e.target.value) || 0 })} placeholder={`L ${unitShort}`} className="h-8 text-sm font-mono tabular" />
-                  <Input type="number" step="any" value={b.w} onChange={(e) => updateBox(i, { w: Number(e.target.value) || 0 })} placeholder={`W ${unitShort}`} className="h-8 text-sm font-mono tabular" />
-                  <Input type="number" step="any" value={b.h} onChange={(e) => updateBox(i, { h: Number(e.target.value) || 0 })} placeholder={`H ${unitShort}`} className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={b.l} onChange={(e) => updateBox(i, { l: Number(e.target.value) || 0 })} lead="L" aria-label="Length" placeholder={unitShort} className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={b.w} onChange={(e) => updateBox(i, { w: Number(e.target.value) || 0 })} lead="W" aria-label="Width" placeholder={unitShort} className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={b.h} onChange={(e) => updateBox(i, { h: Number(e.target.value) || 0 })} lead="H" aria-label="Height" placeholder={unitShort} className="h-8 text-sm font-mono tabular" />
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
-                  <Input type="number" step="1" value={b.qty} onChange={(e) => updateBox(i, { qty: Number(e.target.value) || 0 })} placeholder="Qty" className="h-8 text-sm font-mono tabular" />
-                  <Input type="number" step="any" value={b.weight ?? ""} onChange={(e) => updateBox(i, { weight: e.target.value === "" ? undefined : Number(e.target.value) })} placeholder="kg / box" className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="1" value={b.qty} onChange={(e) => updateBox(i, { qty: Number(e.target.value) || 0 })} lead="Qty" aria-label="Quantity" className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={b.weight ?? ""} onChange={(e) => updateBox(i, { weight: e.target.value === "" ? undefined : Number(e.target.value) })} lead="kg" placeholder="per box" aria-label="Weight per box in kg" className="h-8 text-sm font-mono tabular" />
                 </div>
               </div>
             ))}
@@ -289,7 +291,7 @@ export function TruckForm({ initial, onPlanChange }: Props) {
           </div>
           <div className="space-y-2">
             {v.pallets.map((p, i) => (
-              <div key={i} className="rounded-md border border-steel-200 p-2 space-y-2">
+              <div key={i} className="rounded-lg bg-paper p-2 space-y-2">
                 <div className="flex items-center gap-2">
                   <Input value={p.name} onChange={(e) => updatePallet(i, { name: e.target.value })} className="h-8 text-sm" />
                   {v.pallets.length > 1 ? (
@@ -297,20 +299,20 @@ export function TruckForm({ initial, onPlanChange }: Props) {
                       type="button"
                       aria-label={`Remove ${p.name}`}
                       onClick={() => removePallet(i)}
-                      className="h-8 w-8 rounded-md text-steel-500 hover:bg-steel-100"
+                      className="key h-8 w-8 shrink-0 rounded-md bg-control text-lilac hover:text-milk"
                     >
                       ×
                     </button>
                   ) : null}
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
-                  <Input type="number" step="any" value={p.l} onChange={(e) => updatePallet(i, { l: Number(e.target.value) || 0 })} placeholder={`L ${unitShort}`} className="h-8 text-sm font-mono tabular" />
-                  <Input type="number" step="any" value={p.w} onChange={(e) => updatePallet(i, { w: Number(e.target.value) || 0 })} placeholder={`W ${unitShort}`} className="h-8 text-sm font-mono tabular" />
-                  <Input type="number" step="any" value={p.h} onChange={(e) => updatePallet(i, { h: Number(e.target.value) || 0 })} placeholder={`H ${unitShort}`} className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={p.l} onChange={(e) => updatePallet(i, { l: Number(e.target.value) || 0 })} lead="L" aria-label="Length" placeholder={unitShort} className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={p.w} onChange={(e) => updatePallet(i, { w: Number(e.target.value) || 0 })} lead="W" aria-label="Width" placeholder={unitShort} className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={p.h} onChange={(e) => updatePallet(i, { h: Number(e.target.value) || 0 })} lead="H" aria-label="Height" placeholder={unitShort} className="h-8 text-sm font-mono tabular" />
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
-                  <Input type="number" step="1" value={p.qty} onChange={(e) => updatePallet(i, { qty: Number(e.target.value) || 0 })} placeholder="Qty" className="h-8 text-sm font-mono tabular" />
-                  <Input type="number" step="any" value={p.weight ?? ""} onChange={(e) => updatePallet(i, { weight: e.target.value === "" ? undefined : Number(e.target.value) })} placeholder="kg / pallet" className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="1" value={p.qty} onChange={(e) => updatePallet(i, { qty: Number(e.target.value) || 0 })} lead="Qty" aria-label="Quantity" className="h-8 text-sm font-mono tabular" />
+                  <Input type="number" step="any" value={p.weight ?? ""} onChange={(e) => updatePallet(i, { weight: e.target.value === "" ? undefined : Number(e.target.value) })} lead="kg" placeholder="per pallet" aria-label="Weight per pallet in kg" className="h-8 text-sm font-mono tabular" />
                 </div>
                 <label className="flex items-center gap-2 text-[11px] text-steel-700">
                   <input type="checkbox" checked={p.stackable} onChange={(e) => updatePallet(i, { stackable: e.target.checked })} />

@@ -90,12 +90,12 @@ export function TruckIsland({ initial }: Props) {
 
   const manifestBody = (
     <>
-      <div className="px-4 pt-4 pb-3 flex items-center justify-between border-b border-steel-200">
+      <div className="px-4 pt-4 pb-1 flex items-center justify-between">
         <div className="section-label">Manifest</div>
         <button
           type="button"
           onClick={() => setPalette(true)}
-          className="text-[11px] font-mono text-steel-500 border border-steel-200 rounded-md px-1.5 py-0.5 hover:text-ink"
+          className="key h-7 px-2 rounded-md bg-control text-[12px] font-semibold text-milk hover:bg-control-selected"
           title="Open command palette"
         >
           ⌘K
@@ -107,14 +107,14 @@ export function TruckIsland({ initial }: Props) {
           onPlanChange={(p, t) => { setPlan(p); setTruck(t); }}
         />
       </div>
-      <div className="px-4 py-3 border-t border-steel-200">
+      <div className="px-4 pb-4">
         <ShareButton />
       </div>
     </>
   );
 
   const stage = (
-    <div className="relative rounded-lg overflow-hidden border border-stage-line bg-stage h-[60vh] min-h-[460px] shadow-stage">
+    <div className="theme-dark relative rounded-xl overflow-hidden bg-stage h-[60vh] min-h-[460px]">
       <ContainerViewer
         ref={viewerRef}
         result={plan?.pack ?? null}
@@ -139,16 +139,16 @@ export function TruckIsland({ initial }: Props) {
       <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
         {plan ? (
           <>
-            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-stage-text text-[12px]">
+            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
               <span className="font-mono tabular">{plan.itemsFitted}</span> fit
             </span>
             {plan.palletsFitted > 0 ? (
-              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-stage-text text-[12px]">
+              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
                 <span className="font-mono tabular">{plan.palletsFitted}</span> pallets
               </span>
             ) : null}
             {plan.ldm > 0 ? (
-              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-stage-text text-[12px]">
+              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
                 LDM <span className="font-mono tabular ml-1">{plan.ldm.toFixed(1)}</span>
               </span>
             ) : null}

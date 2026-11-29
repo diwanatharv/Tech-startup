@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Brand } from "@/components/brand";
+import { KeycapSwatch } from "@/components/keycap-swatch";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TOKENS } from "@/lib/theme-tokens";
 
 export const metadata: Metadata = {
   title: "Design · Loadplot",
@@ -12,15 +14,14 @@ export const metadata: Metadata = {
 
 export default function DesignPage() {
   return (
-    <main className="max-w-[1100px] mx-auto px-4 py-10 space-y-16">
+    <main className="max-w-[1100px] mx-auto px-4 py-10 space-y-14">
       <header>
-        <div className="section-label">Design system</div>
-        <h1 className="font-display font-extrabold text-32 mt-2">
-          Loadplot tokens &amp; components
-        </h1>
-        <p className="text-steel-700 mt-2 max-w-2xl">
-          Every colour, type size and primitive. Designers and engineers cross-check
-          against this page. Tokens are CSS variables (see <code>globals.css</code>);
+        <div className="text-[12.5px] font-semibold text-lilac">Design system</div>
+        <h1 className="font-bold text-32 mt-2 text-milk">Loadplot tokens and components</h1>
+        <p className="text-[13.5px] font-medium text-lilac mt-2 max-w-2xl leading-relaxed">
+          Light lavender ground, white cards, plum ink, lilac for navigation and
+          secondary text, one lime for on and the main action. Surfaces separate by
+          tone, not borders. The 3D stage stays dark. Tokens are CSS variables in <code>globals.css</code>, with
           Tailwind utilities under the same names.
         </p>
       </header>
@@ -29,205 +30,136 @@ export default function DesignPage() {
         <div className="flex flex-wrap items-center gap-10">
           <Brand variant="lockup" />
           <Brand variant="mark" />
-          <div className="bg-stage rounded-lg px-4 py-3">
-            <Brand variant="lockup" tone="white" />
-          </div>
+          <Brand variant="mark" size={84} />
         </div>
       </Section>
 
-      <Section title="Colour · pages">
+      <Section title="Surfaces">
         <SwatchRow
           items={[
-            ["paper", "#F4F2EE"],
-            ["surface", "#FFFFFF"],
-            ["ink", "#0E1116"],
-            ["steel-700", "#2B3440"],
-            ["steel-500", "#5B6675"],
-            ["steel-300", "#A9B2BE"],
-            ["steel-200", "#D3D9E0"],
-            ["steel-100", "#EBEEF2"],
+            ["plum", TOKENS.plum],
+            ["plum2", TOKENS.plum2],
+            ["plum3", TOKENS.plum3],
+            ["control", TOKENS.control],
+            ["control-selected", TOKENS.control_selected],
           ]}
         />
       </Section>
 
-      <Section title="Colour · brand">
+      <Section title="Text and accents">
         <SwatchRow
           items={[
-            ["orange-600", "#E8590C"],
-            ["orange-700", "#C2410C"],
-            ["orange-800", "#9A3412"],
-            ["select", "#2F81F7"],
-            ["success-text", "#1A7F37"],
-            ["warning-text", "#8A5A00"],
-            ["danger", "#CF222E"],
-          ]}
-        />
-      </Section>
-
-      <Section title="Colour · 3D stage" dark>
-        <SwatchRow
-          dark
-          items={[
-            ["stage", "#12161C"],
-            ["stage-floor", "#1B222B"],
-            ["stage-grid", "#2B3440"],
-            ["stage-raised", "#1B212A"],
-            ["stage-line", "#323C49"],
-            ["stage-text", "#E6EAF0"],
-            ["stage-muted", "#8B95A3"],
+            ["milk", TOKENS.milk],
+            ["lilac", TOKENS.lilac],
+            ["lilac-text", TOKENS.lilac_text],
+            ["muted-text", TOKENS.muted_text],
+            ["lime", TOKENS.lime],
+            ["on-accent", TOKENS.on_accent],
+            ["warning", TOKENS.warning],
+            ["danger", TOKENS.danger],
           ]}
         />
       </Section>
 
       <Section title="Typography">
-        <div className="space-y-4">
-          <div className="font-display font-extrabold text-48" style={{ lineHeight: 1 }}>
-            Display 48 · Archivo 800
-          </div>
-          <div className="font-display font-bold text-32">Display 32</div>
-          <div className="font-sans text-20">Body 20 · Plex Sans 400</div>
-          <div className="font-sans text-16">Body 16 · Plex Sans 400</div>
-          <div className="font-sans text-14 text-steel-500">
-            Secondary 14 · Plex Sans 500
-          </div>
-          <div className="section-label">Section label 12 · Plex Sans 600</div>
-          <div className="font-mono tabular text-16">
-            Mono tabular · 12.03 × 2.35 × 2.69 m · 87.3 %
-          </div>
+        <div className="space-y-4 text-milk">
+          <div className="font-bold text-48">Display 48, bold</div>
+          <div className="font-bold text-[24px]">Page title 24, bold</div>
+          <div className="font-bold text-[15px]">Card emphasis 15, bold</div>
+          <div className="font-bold text-[13.5px]">Row title 13.5, bold</div>
+          <div className="font-semibold text-[13.5px]">Label 13.5, semibold</div>
+          <div className="font-medium text-[12.5px] text-lilac">Body 12.5, medium, lilac</div>
+          <div className="font-medium text-[11.5px] text-lilac-text">Caption 11.5, medium</div>
+          <div className="font-mono text-16">Tabular figures · 12.03 × 2.35 × 2.69 m · 87.3 %</div>
         </div>
       </Section>
 
       <Section title="Components">
-        <div className="grid gap-8 md:grid-cols-2">
-          <Card>
-            <div className="space-y-3">
-              <Label>Buttons</Label>
-              <div className="flex flex-wrap gap-2">
-                <Button>Primary</Button>
-                <Button variant="outline">Outline</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="destructive">Destructive</Button>
-              </div>
+        <div className="grid gap-[18px] md:grid-cols-2">
+          <Card className="space-y-3">
+            <div className="section-label">Buttons</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button size="lg">Open the calculator</Button>
+              <Button variant="outline" size="sm">Choose file…</Button>
+              <Button variant="ghost" size="sm">Settings</Button>
             </div>
           </Card>
-          <Card>
-            <div className="space-y-3">
-              <Label htmlFor="d-input">Input</Label>
-              <Input id="d-input" placeholder="40 × 30 × 20 cm" />
-              <p className="text-xs text-steel-500">
-                Supports paste of &quot;40x30x20&quot;.
-              </p>
+          <Card className="space-y-3">
+            <Label htmlFor="d-input">Box size</Label>
+            <Input id="d-input" placeholder="40 × 30 × 20 cm" />
+            <p className="text-[12px] font-medium text-lilac">Paste 40x30x20 to fill all three.</p>
+          </Card>
+          <Card className="space-y-3">
+            <div className="section-label">Keys</div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="key h-7 px-2.5 rounded-md bg-lilac-fill text-on-accent text-[11.5px] font-semibold inline-flex items-center">
+                All
+              </span>
+              <span className="key h-7 px-2.5 rounded-md bg-control text-lilac text-[11.5px] font-semibold inline-flex items-center">
+                Containers
+              </span>
+              <span className="key h-7 px-2.5 rounded-md bg-control text-lilac text-[11.5px] font-semibold inline-flex items-center">
+                Trucks
+              </span>
             </div>
           </Card>
-          <Card>
-            <div className="space-y-2">
-              <Label>Chips</Label>
-              <div className="flex flex-wrap gap-1.5">
-                <span className="h-7 px-2.5 rounded-chip bg-steel-100 text-ink text-xs inline-flex items-center">
-                  Default chip
-                </span>
-                <span className="h-7 px-2.5 rounded-chip border border-steel-200 bg-surface text-steel-500 text-xs inline-flex items-center">
-                  Outline chip
-                </span>
-                <span className="h-7 px-2.5 rounded-chip bg-orange-700 text-white text-xs inline-flex items-center">
-                  Pro
-                </span>
-              </div>
+          <Card className="space-y-3">
+            <div className="section-label">Fill bar</div>
+            <div className="h-2.5 w-full rounded-chip bg-plum3 overflow-hidden">
+              <div className="h-full w-[87%] rounded-chip bg-lime" />
+            </div>
+            <p className="text-[12px] font-medium text-lilac">87 % volume used</p>
+          </Card>
+          <Card className="space-y-3">
+            <div className="section-label">Item keycaps</div>
+            <div className="flex gap-3">
+              {/* Item colours are data, not chrome. */}
+              <KeycapSwatch colour="#56B4E9" size={26} />
+              <KeycapSwatch colour="#009E73" size={26} />
+              <KeycapSwatch colour="#F0E442" size={26} />
+              <KeycapSwatch colour="#D55E00" size={26} />
+              <KeycapSwatch colour="#CC79A7" size={26} />
             </div>
           </Card>
-          <Card>
-            <div className="space-y-2">
-              <Label>Fill bar</Label>
-              <div className="h-2 w-full rounded-full bg-steel-100 overflow-hidden">
-                <div className="h-full w-[87%] rounded-full bg-success" />
-              </div>
-              <p className="text-xs text-steel-500">87 % volume used</p>
+          <Card className="space-y-3">
+            <div className="section-label">Stage chips</div>
+            <div className="flex flex-wrap gap-1.5 rounded-[14px] bg-paper p-3">
+              <span className="h-7 px-3 rounded-chip bg-stage-raised text-stage-text text-[12px] font-semibold inline-flex items-center">
+                <span className="font-mono mr-1">120/140</span> fit
+              </span>
+              <span className="h-7 px-3 rounded-chip bg-stage-raised text-success-stage text-[12px] font-semibold inline-flex items-center">
+                Vol <span className="font-mono ml-1 text-stage-text">87 %</span>
+              </span>
+              <span className="h-7 px-3 rounded-chip bg-stage-raised text-warning-stage text-[12px] font-semibold inline-flex items-center">
+                <span className="font-mono text-stage-text mr-1">20</span>
+                left out
+              </span>
             </div>
           </Card>
-        </div>
-      </Section>
-
-      <Section title="Stage HUD" dark>
-        <div className="bg-stage rounded-lg border border-stage-line p-6 space-y-3">
-          <div className="flex flex-wrap gap-1.5">
-            <span className="h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-stage-text text-[12px] inline-flex items-center">
-              <span className="font-mono tabular mr-1">120/140</span> fit
-            </span>
-            <span className="h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-success-stage text-[12px] inline-flex items-center">
-              Vol <span className="font-mono tabular ml-1 text-stage-text">87 %</span>
-            </span>
-            <span className="h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-warning-stage text-[12px] inline-flex items-center">
-              <span className="font-mono tabular text-stage-text mr-1">20</span>
-              left out
-            </span>
-          </div>
         </div>
       </Section>
     </main>
   );
 }
 
-function Section({
-  title,
-  children,
-  dark,
-}: {
-  title: string;
-  children: React.ReactNode;
-  dark?: boolean;
-}) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <div className="section-label mb-4">{title}</div>
-      <div
-        className={
-          dark
-            ? "rounded-lg border border-stage-line bg-stage p-6 text-stage-text"
-            : ""
-        }
-      >
-        {children}
-      </div>
+      <h2 className="text-[24px] font-bold text-milk mb-4">{title}</h2>
+      {children}
     </section>
   );
 }
 
-function SwatchRow({
-  items,
-  dark,
-}: {
-  items: Array<[string, string]>;
-  dark?: boolean;
-}) {
+function SwatchRow({ items }: { items: Array<[string, string]> }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       {items.map(([name, hex]) => (
-        <div
-          key={name}
-          className={
-            dark
-              ? "rounded-md border border-stage-line overflow-hidden"
-              : "rounded-md border border-steel-200 overflow-hidden"
-          }
-        >
+        <div key={name} className="rounded-xl bg-surface overflow-hidden">
           <div className="h-14" style={{ background: hex }} />
-          <div
-            className={
-              dark
-                ? "px-3 py-2 bg-stage-raised"
-                : "px-3 py-2 bg-surface"
-            }
-          >
-            <div className="text-xs font-medium">{name}</div>
-            <div
-              className={
-                dark
-                  ? "text-[10px] font-mono text-stage-muted"
-                  : "text-[10px] font-mono text-steel-500"
-              }
-            >
-              {hex}
-            </div>
+          <div className="px-4 py-3">
+            <div className="text-[13.5px] font-bold text-milk">{name}</div>
+            <div className="text-[11.5px] font-medium font-mono text-lilac-text">{hex}</div>
           </div>
         </div>
       ))}

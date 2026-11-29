@@ -12,7 +12,7 @@ export function PackResultPanel({ result, isLoading }: PackResultPanelProps) {
   if (isLoading) return <SkeletonPanel />;
   if (!result) {
     return (
-      <Card className="text-sm text-muted-foreground">
+      <Card className="text-[12.5px] font-medium text-lilac">
         Enter dimensions to see fit stats.
       </Card>
     );
@@ -49,7 +49,7 @@ export function PackResultPanel({ result, isLoading }: PackResultPanelProps) {
 
       <FillBar pct={util} />
 
-      <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
+      <div className="grid grid-cols-3 gap-4 pt-1">
         <MiniStat
           label="CBM used"
           value={`${usedM3.toFixed(2)} m³`}
@@ -68,9 +68,9 @@ export function PackResultPanel({ result, isLoading }: PackResultPanelProps) {
       </div>
 
       {noFit ? (
-        <p className="text-sm text-warning">{strings.result.boxTooLarge}</p>
+        <p className="text-[12.5px] font-semibold text-warning">{strings.result.boxTooLarge}</p>
       ) : partial ? (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-[12.5px] font-medium text-lilac">
           {result.unfit_count.toLocaleString()} unit
           {result.unfit_count === 1 ? "" : "s"} did not fit. Try a larger container
           or fewer units.
@@ -89,7 +89,7 @@ function countLayers(result: PackResult): number {
 function FillBar({ pct }: { pct: number }) {
   const clamped = Math.max(0, Math.min(100, pct));
   const tone =
-    clamped >= 80 ? "bg-success" : clamped >= 50 ? "bg-primary" : "bg-warning";
+    "bg-select";
   return (
     <div
       role="progressbar"
@@ -97,7 +97,7 @@ function FillBar({ pct }: { pct: number }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={`Volume used ${clamped.toFixed(1)}%`}
-      className="h-2 w-full rounded-full bg-surface-2 overflow-hidden"
+      className="h-2.5 w-full rounded-chip bg-plum3 overflow-hidden"
     >
       <div
         className={cn("h-full rounded-full transition-[width] duration-300", tone)}
@@ -120,19 +120,19 @@ function Stat({
 }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
+      <div className="text-[12.5px] font-semibold text-lilac">
         {label}
       </div>
       <div
         className={cn(
-          "text-3xl font-semibold tabular-nums mt-1",
+          "text-[28px] leading-[1.2] font-bold tabular-nums mt-1",
           tone === "warning" ? "text-warning" : "text-foreground",
         )}
       >
         {value}
       </div>
       {hint ? (
-        <div className="text-xs text-muted-foreground tabular-nums mt-0.5">
+        <div className="text-[11.5px] font-medium text-lilac-text tabular-nums mt-0.5">
           {hint}
         </div>
       ) : null}
@@ -151,12 +151,12 @@ function MiniStat({
 }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+      <div className="text-[11.5px] font-semibold text-lilac">
         {label}
       </div>
-      <div className="text-base font-medium tabular-nums mt-0.5">{value}</div>
+      <div className="text-[15px] font-bold text-milk tabular-nums mt-0.5">{value}</div>
       {hint ? (
-        <div className="text-[11px] text-subtle-foreground">{hint}</div>
+        <div className="text-[11px] font-medium text-muted-text">{hint}</div>
       ) : null}
     </div>
   );
@@ -170,8 +170,8 @@ function SkeletonPanel() {
         <SkeletonStat label={strings.result.didntFit} />
         <SkeletonStat label={strings.result.utilization} />
       </div>
-      <div className="h-2 rounded-full bg-surface-2 animate-pulse" />
-      <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
+      <div className="h-2.5 rounded-chip bg-plum3 animate-pulse" />
+      <div className="grid grid-cols-3 gap-4 pt-1">
         <SkeletonMini />
         <SkeletonMini />
         <SkeletonMini />
@@ -183,7 +183,7 @@ function SkeletonPanel() {
 function SkeletonStat({ label }: { label: string }) {
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
+      <div className="text-[12.5px] font-semibold text-lilac">
         {label}
       </div>
       <div className="h-9 w-20 mt-1 rounded bg-surface-2 animate-pulse" />

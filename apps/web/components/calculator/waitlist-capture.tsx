@@ -40,21 +40,28 @@ export function WaitlistCapture() {
   }
 
   return (
-    <Card className="max-w-md">
-      <div className="text-lg font-semibold">{strings.waitlist.heading}</div>
-      <p className="text-sm text-muted-foreground mt-1">{strings.waitlist.body}</p>
+    <Card className="max-w-lg p-5 md:p-6">
+      <div className="text-[17px] font-bold text-milk">{strings.waitlist.heading}</div>
+      <p className="mt-1.5 text-[13.5px] font-medium leading-relaxed text-lilac">
+        {strings.waitlist.body}
+      </p>
       {done ? (
-        <div className="mt-4 text-sm text-success">{strings.waitlist.success}</div>
+        <div className="mt-4 text-[13.5px] font-semibold text-success-text" role="status">
+          {strings.waitlist.success}
+        </div>
       ) : (
-        <form onSubmit={onSubmit} className="mt-4 flex gap-2">
+        <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row">
           <Input
             type="email"
             required
+            autoComplete="email"
+            aria-label="Email address"
             placeholder={strings.waitlist.inputPlaceholder}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            className="h-11 min-w-0 flex-1"
           />
-          <Button type="submit" disabled={submitting}>
+          <Button type="submit" disabled={submitting} className="h-11 px-5">
             {strings.waitlist.cta}
           </Button>
         </form>

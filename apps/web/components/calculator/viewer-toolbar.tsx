@@ -29,7 +29,7 @@ export function ViewerToolbar({
   return (
     <div className="absolute bottom-7 left-3 right-3 flex flex-wrap items-center gap-2 pointer-events-auto">
       <ViewGroup value={view} onChange={onView} />
-      <div className="flex-1 min-w-0 flex items-center gap-2 bg-stage-raised border border-stage-line rounded-md px-2 py-1">
+      <div className="flex-1 min-w-0 flex items-center gap-2 bg-paper rounded-lg p-1 pr-3">
         <IconButton
           label={playing ? "Pause" : "Play"}
           onClick={onPlay}
@@ -95,7 +95,7 @@ function ViewGroup({
     <div
       role="tablist"
       aria-label="Camera view"
-      className="inline-flex rounded-md border border-stage-line bg-stage-raised p-0.5"
+      className="inline-flex gap-1 rounded-lg bg-paper p-1"
     >
       {views.map(({ v, label, key }) => (
         <button
@@ -106,10 +106,10 @@ function ViewGroup({
           onClick={() => onChange(v)}
           title={`${label} (${key})`}
           className={cn(
-            "px-2.5 h-7 text-[11px] font-medium rounded transition-colors",
+            "key px-2.5 h-7 text-[11.5px] font-semibold rounded-md",
             value === v
-              ? "bg-orange-700 text-white"
-              : "text-stage-muted hover:text-stage-text",
+              ? "bg-lilac-fill text-on-accent"
+              : "bg-stage-raised text-lilac hover:text-milk",
           )}
         >
           {label}
@@ -138,7 +138,7 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex items-center justify-center h-7 w-7 rounded-md border border-stage-line bg-stage-raised text-stage-text hover:text-orange-600 disabled:opacity-50 disabled:cursor-not-allowed",
+        "key inline-flex items-center justify-center h-8 w-8 rounded-md bg-stage-raised text-stage-text hover:bg-control-selected disabled:opacity-50 disabled:cursor-not-allowed",
       )}
     >
       {children}

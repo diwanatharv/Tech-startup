@@ -198,12 +198,12 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
 
   const manifestBody = (
     <>
-      <div className="px-4 pt-4 pb-3 flex items-center justify-between border-b border-steel-200">
+      <div className="px-4 pt-4 pb-1 flex items-center justify-between">
         <div className="section-label">Manifest</div>
         <button
           type="button"
           onClick={() => setPalette(true)}
-          className="text-[11px] font-mono text-steel-500 border border-steel-200 rounded-md px-1.5 py-0.5 hover:text-ink"
+          className="key h-7 px-2 rounded-md bg-control text-[12px] font-semibold text-milk hover:bg-control-selected"
           title="Open command palette"
         >
           ⌘K
@@ -219,7 +219,7 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
         />
         <ItemRows result={result} focusName={focusName} onFocus={setFocusName} />
       </div>
-      <div className="px-4 py-3 border-t border-steel-200">
+      <div className="px-4 pb-4">
         <ShareButton />
       </div>
     </>
@@ -227,7 +227,7 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
 
   const stage = (
     <>
-      <div className="relative rounded-lg overflow-hidden border border-stage-line bg-stage h-[60vh] min-h-[460px] shadow-stage">
+      <div className="theme-dark relative rounded-xl overflow-hidden bg-stage h-[60vh] min-h-[460px]">
         <ContainerViewer
           ref={viewerRef}
           result={result}
@@ -271,11 +271,11 @@ export function CalculatorIsland({ initial }: CalculatorIslandProps) {
         <PlotRulers containerM={previewContainer.l / 100} />
         {tool === "measure" ? (
           <div className="absolute top-14 left-3 pointer-events-none">
-            <span className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip bg-stage-raised border border-orange-700 text-stage-text text-[12px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-600" />
+            <span className="inline-flex items-center gap-2 h-7 px-2.5 rounded-chip bg-stage-raised text-stage-text text-[12px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
               Measure — click two boxes
               {measureDistanceM != null ? (
-                <span className="font-mono tabular text-orange-600 ml-1">
+                <span className="font-mono tabular font-semibold text-lime ml-1">
                   {measureDistanceM.toFixed(2)} m
                 </span>
               ) : null}
@@ -397,7 +397,7 @@ function Chip({
           : "text-stage-text";
   return (
     <span
-      className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-chip bg-stage-raised border border-stage-line text-[12px] ${color}`}
+      className={`inline-flex items-center gap-1 h-7 px-3 rounded-chip bg-stage-raised text-[12px] font-semibold ${color}`}
     >
       {children}
     </span>
@@ -407,7 +407,7 @@ function Chip({
 function ViewCube() {
   return (
     <div
-      className="absolute top-3 right-3 h-16 w-16 rounded-md border border-stage-line bg-stage-raised/80 backdrop-blur text-stage-text pointer-events-none"
+      className="absolute top-3 right-3 h-16 w-16 rounded-[14px] bg-stage-raised text-lilac pointer-events-none"
       aria-hidden
     >
       <svg viewBox="-20 -20 100 100" className="h-full w-full">
@@ -429,11 +429,12 @@ function ViewCube() {
           x="40"
           y="48"
           fontSize="8"
-          fontFamily="var(--font-mono)"
-          fill="white"
+          fontFamily="var(--font-sans)"
+          fontWeight={700}
+          fill="var(--on-accent)"
           textAnchor="middle"
         >
-          FRONT
+          Front
         </text>
       </svg>
     </div>

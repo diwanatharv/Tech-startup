@@ -3,55 +3,115 @@
 @tailwind utilities;
 
 @layer base {
+  /* Brand: Clicky's palette, run light. Lavender-white ground, white cards,
+     plum ink, lilac for navigation and secondary text, one lime for "on" and
+     the primary action. Surfaces separate by tone, not borders.
+     Token names are roles: `--milk` is primary text, `--plum` the ground.
+     `.theme-dark` restores the dark palette for the 3D stage and the floor
+     plan, which read as screens inside the light page. */
   :root {
-    /* Light mode tokens (default). */
-    --paper: #F4F2EE;
-    --surface: #FFFFFF;
-    --ink: #0E1116;
-    --steel-700: #2B3440;
-    --steel-500: #5B6675;
-    --steel-300: #A9B2BE;
-    --steel-200: #D3D9E0;
-    --steel-100: #EBEEF2;
+    --plum: #F4F1FA;
+    --plum2: #FFFFFF;
+    --plum3: #DCD3EF;
+    --control: #ECE7F7;
+    --control-selected: #DFD8F2;
+    --segment-divider: #CBC0E4;
+    --milk: #1C1231;
+    --lilac: #4A3C78;
+    --lilac-fill: #CEBDFC;
+    --lilac-text: #5E5289;
+    --muted-text: #6E6496;
+    --select: #6A4FD6;
+    --success-text: #4C6A00;
+    --warning: #8A5A00;
+    --danger: #C2244A;
+    /* Keycap shading on light faces: a plum-tinted lip, a bright rim. */
+    --key-lip: rgb(60 40 110 / 0.2);
+    --key-rim: rgb(255 255 255 / 0.85);
+    --key-edge: rgb(28 18 49 / 0.08);
+    /* Colour bands, from the Clicking site. */
+    --band-lilac: #C9B8FA;
+    --band-soft: #E8E0FB;
+    --pink: #FFB3D9;
+    --grape: #6A4BD6;
+    /* Keycap sides: a darker tint of each face. */
+    --edge-light: #CFC2EE;
+    --edge-lime: #8AA51E;
+    --edge-plum: #6E57A8;
+    --edge-lilac: #8E76DC;
+    --edge-danger: #8F1A36;
+    --edge-dark: #120B21;
+    color-scheme: light;
+  }
 
-    --orange-600: #E8590C;
-    --orange-700: #C2410C;
-    --orange-800: #9A3412;
-    --accent-text: #9A3412;
+  .theme-dark {
+    --plum: #1C1231;
+    --plum2: #2A1C48;
+    --plum3: #3A2A62;
+    --control: #392E56;
+    --control-selected: #52486B;
+    --segment-divider: #4B4068;
+    --milk: #F5F1FF;
+    --lilac: #CEBDFC;
+    --lilac-fill: #CEBDFC;
+    --lilac-text: #B3A4DB;
+    --muted-text: #9689BB;
+    --select: #CEBDFC;
+    --success-text: #D6F74C;
+    --warning: #F5C451;
+    --danger: #FF6B85;
+    --key-lip: rgb(0 0 0 / 0.36);
+    --key-rim: rgb(255 255 255 / 0.12);
+    --key-edge: rgb(255 255 255 / 0.05);
+    color-scheme: dark;
+    color: var(--milk);
+  }
 
-    --input-border: #7D8796;
+  /* Roles shared by both palettes. Declared on both scopes so each resolves
+     against its own brand values. */
+  :root,
+  .theme-dark {
+    --lime: #D6F74C;
+    --lime-press: #C4E43F;
+    --lime-dark: #85992E;
+    --icon-face: #DAF85E;
+    --icon-rim: #EEFF9C;
+    /* Text and glyphs on lime and lilac fills. */
+    --on-accent: #1C1231;
+    /* Descriptions on a lime (selected) fill: on-accent at 62%. */
+    --on-accent-62: #1C12319E;
 
-    --select: #2F81F7;
-    --success: #2DA44E;
-    --success-text: #1A7F37;
-    --warning: #BF8700;
-    --warning-text: #8A5A00;
-    --danger: #CF222E;
-    --danger-text: #B42318;
+    --paper: var(--plum);
+    --surface: var(--plum2);
+    --ink: var(--milk);
+    --steel-700: var(--lilac);
+    --steel-500: var(--lilac-text);
+    --steel-300: var(--segment-divider);
+    --steel-200: var(--plum3);
+    --steel-100: var(--control);
 
-    /* 3D stage (unchanged in dark mode). */
-    --stage: #12161C;
-    --stage-floor: #1B222B;
-    --stage-grid: #2B3440;
-    --stage-raised: #1B212A;
-    --stage-line: #323C49;
-    --stage-text: #E6EAF0;
-    --stage-muted: #8B95A3;
-    --success-stage: #5CD07A;
-    --warning-stage: #FFB86B;
-    --danger-stage: #FF7B72;
+    --orange-600: var(--lime);
+    --orange-700: var(--lime);
+    --orange-800: var(--lime-press);
+    --accent-text: var(--lilac);
+    --input-border: var(--segment-divider);
 
-    /* Motion */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --dur-press: 140ms;
-    --dur-tooltip: 150ms;
-    --dur-menu: 180ms;
-    --dur-drawer: 280ms;
-    --dur-camera: 400ms;
+    --success: var(--lime);
+    --warning-text: var(--warning);
+    --danger-text: var(--danger);
 
-    /* Legacy aliases — map to tokens. Dark overrides below cascade through. */
+    /* 3D stage: always dark. */
+    --stage: #2A1C48;
+    --stage-floor: #1C1231;
+    --stage-grid: #41335F;
+    --stage-raised: #392E56;
+    --stage-line: #4B4068;
+    --stage-text: #F5F1FF;
+    --stage-muted: #B3A4DB;
+    --success-stage: #D6F74C;
+    --warning-stage: #F5C451;
+    --danger-stage: #FF6B85;
+
     --background: var(--paper);
     --foreground: var(--ink);
     --surface-1: var(--surface);
@@ -59,80 +119,67 @@
     --border: var(--steel-200);
     --border-strong: var(--steel-300);
     --muted-foreground: var(--steel-500);
-    --subtle-foreground: var(--steel-500);
-    --primary: var(--orange-700);
-    --primary-foreground: #FFFFFF;
+    --subtle-foreground: var(--muted-text);
+    --primary: var(--lime);
+    --primary-foreground: var(--on-accent);
     --destructive: var(--danger);
   }
 
-  /* Dark mode. Driven by `data-theme="dark"` on <html>; picked up before
-     first paint by the inline script in `app/layout.tsx`. */
-  :root[data-theme="dark"] {
-    --paper: #0D1015;
-    --surface: #151A21;
-    --steel-100: #1C222B;
-    --steel-200: #2A323D;
-    --steel-300: #3C4553;
-    --input-border: #6E7988;
-    --ink: #E8ECF1;
-    --steel-700: #C2C9D2;
-    --steel-500: #8D97A5;
-    --accent-text: #FF8C4D;
-    --select: #4C93FF;
-    --success-text: #5CD07A;
-    --warning-text: #FFB86B;
-    --danger: #FF7B72;
-    --danger-text: #FF7B72;
-    /* Button fill unchanged — stays #C2410C with white text in both modes. */
-    --primary: var(--orange-700);
-    --primary-foreground: #FFFFFF;
-    /* Stage keeps its dark palette unchanged; only add a subtle border
-       visible against the dark page in dark mode. */
-  }
+  :root {
+    /* Motion: springy and short. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-spring: cubic-bezier(0.3, 1.3, 0.5, 1);
+    --dur-press: 200ms;
+    --dur-tooltip: 150ms;
+    --dur-menu: 180ms;
+    --dur-drawer: 280ms;
+    --dur-camera: 400ms;
 
-  :root[data-theme="dark"] .bg-stage {
-    border-color: var(--stage-line);
-  }
-
-  html {
-    color-scheme: light;
-  }
-  html[data-theme="dark"] {
-    color-scheme: dark;
-  }
-
-  /* Disable transitions during a theme flip so the swap is instant. */
-  html.theme-switching *,
-  html.theme-switching *::before,
-  html.theme-switching *::after {
-    transition: none !important;
+    /* Body: Hanken Grotesk. Display: Bricolage Grotesque, condensed. */
+    --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-display-stack: var(--font-display), var(--font-sans);
   }
 
   body {
     background: var(--paper);
     color: var(--ink);
-    font-feature-settings: "ss01", "cv11", "tnum" 0, "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3 {
-    font-family: var(--font-display, var(--font-sans));
-    font-feature-settings: "ss01", "kern" 1, "liga" 1;
+  /* Headlines: heavy, condensed, tight. */
+  h1, h2 {
+    font-family: var(--font-display-stack);
+    font-weight: 800;
+    font-stretch: 85%;
+    letter-spacing: -0.025em;
   }
-  h1 { letter-spacing: -0.02em; }
-  h2 { letter-spacing: -0.015em; }
-  h3 { letter-spacing: -0.01em; }
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
 
   /* Readable body sizing scale. */
   .text-16 { font-size: 16px; line-height: 1.55; }
   .text-15 { font-size: 15px; line-height: 1.55; }
 
+  /* Anything that counts uses tabular figures. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 2px ring outside the control, 3:1 or better on every surface. */
   :focus-visible {
     outline: 2px solid var(--select);
     outline-offset: 2px;
-    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--lilac-fill);
+    color: var(--on-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -151,29 +198,162 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  /* Card title: sentence case, bold, milk. Never uppercase or tracked. */
   .section-label {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: var(--steel-500);
+    font-size: 13.5px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  /* Floor plan: cartons appear column by column from the door, with a lime
+     "now" column riding the loading front, then the front fades. */
+  .floor-fill {
+    animation: floor-reveal var(--dur) steps(var(--cols), jump-start) both;
+  }
+  .floor-front {
+    animation:
+      floor-front var(--dur) steps(var(--cols), jump-start) both,
+      floor-front-out 300ms ease-out var(--dur) forwards;
+  }
+  /* Plot sheets on the home page: covers step away column by column (and
+     layer by layer), pallets and boxes drop into place in loading order.
+     Finished by default; `.reveal` pauses them until scrolled into view. */
+  .plot-drop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .plot-cover-x {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    transform: scaleX(0);
+  }
+  .plot-cover-y {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+  }
+  .reveal[data-in="false"] .plot-drop {
+    opacity: 0;
+  }
+  .reveal[data-in="false"] .plot-cover-x {
+    transform: scaleX(1);
+  }
+  .reveal[data-in="false"] .plot-cover-y {
+    transform: scaleY(1);
+  }
+  .reveal[data-in="true"] .plot-drop {
+    animation: plot-drop 420ms var(--ease-out) calc(var(--i, 0) * 34ms) both;
+  }
+  .reveal[data-in="true"] .plot-cover-x {
+    animation: cover-x 1100ms steps(var(--n), jump-end) both;
+  }
+  .reveal[data-in="true"] .plot-cover-y {
+    animation: cover-y 900ms steps(var(--n), jump-end) 250ms both;
+  }
+  /* Entrance: rise in once, short and soft. */
+  .rise {
+    animation: rise 0.4s var(--ease-out) var(--d, 0s) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .floor-fill,
+    .rise {
+      animation: none;
+    }
+    .floor-front {
+      display: none;
+    }
+  }
+  /* Extruded keycap for every button: the element's background is the
+     face, and a solid side in a darker tint of it sits underneath. Pressing
+     sinks the key into its side; a selected key stays latched half-down. */
+  .key {
+    --lip: 4px;
+    --side: var(--edge-light);
+    box-shadow:
+      0 var(--lip) 0 var(--side),
+      inset 0 1px 0 var(--key-rim);
+    transition:
+      transform 110ms var(--ease-out),
+      box-shadow 110ms var(--ease-out),
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .key-lg {
+    --lip: 6px;
+  }
+  .key.bg-lime,
+  .key.hover\:bg-lime-press:hover,
+  .group:hover .key[class*="group-hover:bg-lime"] {
+    --side: var(--edge-lime);
+  }
+  .key.bg-on-accent {
+    --side: var(--edge-plum);
+  }
+  .key.bg-lilac-fill,
+  .group[open] .key[class*="group-open:bg-lilac-fill"] {
+    --side: var(--edge-lilac);
+  }
+  .key.bg-danger {
+    --side: var(--edge-danger);
+  }
+  .theme-dark .key {
+    --side: var(--edge-dark);
+  }
+  .theme-dark .key.bg-lilac-fill {
+    --side: var(--edge-lilac);
+  }
+  .key[aria-pressed="true"],
+  .key[aria-checked="true"],
+  .key[aria-selected="true"],
+  .key[aria-current="page"] {
+    transform: translateY(calc(var(--lip) / 2));
+    box-shadow:
+      0 calc(var(--lip) / 2) 0 var(--side),
+      inset 0 1px 0 var(--key-rim);
+  }
+  .key:active:not(:disabled) {
+    transform: translateY(var(--lip));
+    box-shadow:
+      0 0 0 var(--side),
+      inset 0 1px 0 var(--key-rim);
   }
 }
 
+@keyframes floor-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes floor-front {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(calc((var(--cols) - 1) * 100%)); }
+}
+
+@keyframes floor-front-out {
+  to { opacity: 0; }
+}
+
+@keyframes plot-drop {
+  from { opacity: 0; transform: translateY(-40%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cover-x {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes cover-y {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media print {
-  /* PDF / print always renders the light theme regardless of chosen mode. */
-  :root,
-  :root[data-theme="dark"] {
-    --paper: #F4F2EE;
-    --surface: #FFFFFF;
-    --ink: #0E1116;
-    --steel-700: #2B3440;
-    --steel-500: #5B6675;
-    --steel-300: #A9B2BE;
-    --steel-200: #D3D9E0;
-    --steel-100: #EBEEF2;
-    color-scheme: light;
-  }
   /* Plot-sheet print stylesheet (brief §9). Hides chrome, prints the plan and
      result on A4/Letter with a title block in the bottom-right. */
   header,
