@@ -1,7 +1,7 @@
 name: deploy-web
 
-# Push to main → build static Next.js export → cloudflare/wrangler-action deploys
-# the out/ dir as Workers static assets.
+# Push to main → build static Next.js export → wrangler deploys apps/web/out
+# as Cloudflare Workers static assets.
 #
 # Required repo secrets:
 #   CLOUDFLARE_API_TOKEN   — Cloudflare → My Profile → API Tokens (Edit Workers template)
@@ -48,11 +48,18 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: pnpm build
 
+      - name: List build output
+        working-directory: apps/web
+        run: |
+          echo "out/ contents:"
+          ls -la out/ | head -40
+          echo "wrangler.jsonc:"
+          cat wrangler.jsonc
+
       - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: apps/web
-          command: deploy
-          packageManager: pnpm
+        working-directory: apps/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_LOG: debug
+        run: pnpm exec wrangler deploy
