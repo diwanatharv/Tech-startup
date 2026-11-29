@@ -47,9 +47,23 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: pnpm build
 
+      - name: wrangler version
+        working-directory: apps/web
+        run: pnpm exec wrangler --version
+
       - name: Deploy to Cloudflare Workers
         working-directory: apps/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler deploy
+          WRANGLER_LOG: debug
+        run: |
+          echo "----- out/ tree -----"
+          ls -la out | head -20
+          echo "----- wrangler deploy -----"
+          set +e
+          pnpm exec wrangler deploy 2>&1 | tee /tmp/wrangler.log
+          code=${PIPESTATUS[0]}
+          echo "----- exit: $code -----"
+          tail -60 /tmp/wrangler.log
+          exit $code
