@@ -216,8 +216,7 @@ export default function HomePage() {
               className="h-1.5 w-1.5 rounded-full bg-on-accent"
               aria-hidden
             />
-            Free load calculator for containers, trucks and pallets ·
-            deploy-check
+            Free load calculator for containers, trucks and pallets
           </h1>
           <div className="mt-5">
             <FitQuestion />
