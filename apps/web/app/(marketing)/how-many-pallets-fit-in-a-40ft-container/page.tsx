@@ -53,6 +53,21 @@ function floorOf(plan: TruckPlan) {
   };
 }
 
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Container load calculator",
+      item: `${SITE}/container-load-calculator/`,
+    },
+    { "@type": "ListItem", position: 3, name: "40 ft pallet fit", item: URL },
+  ],
+};
+
 export default function Page() {
   // Re-use the pallet planner on top of each 40ft container preset.
   const makeContainer = (c: SpacePreset): SpacePreset => ({ ...c });
@@ -124,6 +139,10 @@ export default function Page() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <FaqStructuredData items={faq} />
       <LandingShell
         eyebrow="Container loading · 40 ft"

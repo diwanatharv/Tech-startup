@@ -42,6 +42,31 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Loadplot Pallet Loading Calculator",
+  url: URL,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Truck load calculator",
+      item: `${SITE}/truck-load-calculator/`,
+    },
+    { "@type": "ListItem", position: 3, name: "Pallet loading", item: URL },
+  ],
+};
+
 export default function Page() {
   // Example: 33 EUR 1 pallets (not stacked) into a 13.6 m curtainsider.
   const ldmExample = planTruck({
@@ -119,6 +144,14 @@ export default function Page() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <FaqStructuredData items={faq} />
       <LandingShell
         eyebrow="Pallet loading · LDM"
