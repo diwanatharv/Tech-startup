@@ -1,11 +1,6 @@
 /* Loadplot service worker — minimal offline shell. */
-const VERSION = "loadplot-v1";
-const SHELL = [
-  "/",
-  "/container-load-calculator",
-  "/icon.svg",
-  "/manifest.webmanifest",
-];
+const VERSION = "loadplot-v2";
+const SHELL = ["/", "/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -45,7 +40,21 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
-  // Stale-while-revalidate for static GETs.
+  // Navigations: network-first so deploys don't serve stale HTML pointing
+  // at missing hashed assets.
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((r) => {
+          const copy = r.clone();
+          caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => undefined);
+          return r;
+        })
+        .catch(() => caches.match(req).then((r) => r ?? Response.error())),
+    );
+    return;
+  }
+  // Stale-while-revalidate for static hashed GETs.
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
