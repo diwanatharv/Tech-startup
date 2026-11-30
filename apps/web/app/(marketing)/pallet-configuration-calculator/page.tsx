@@ -41,6 +41,31 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Loadplot Pallet Configuration Calculator",
+  url: URL,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Pallet calculator",
+      item: `${SITE}/pallet-calculator/`,
+    },
+    { "@type": "ListItem", position: 3, name: "Pallet configuration", item: URL },
+  ],
+};
+
 export default function Page() {
   // Engine-computed worked example — never typed by hand.
   const example = planPallet({
@@ -91,6 +116,14 @@ export default function Page() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <FaqStructuredData items={faq} />
       <LandingShell
         eyebrow="Pallet configuration · Ti × Hi"
