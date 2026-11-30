@@ -45,12 +45,21 @@ export const metadata: Metadata = {
     title: "Loadplot — Free Container, Truck & Pallet Load Calculator",
     description:
       "Plan loads in seconds. Live 3D fit, Ti × Hi, LDM and pallet counts. 20 ft / 40 ft containers, US & EU trucks, EUR & US pallets.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Loadplot — free load calculator for containers, trucks and pallets",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Loadplot — Free Load Calculator",
     description:
       "Container, truck and pallet load planning in 3D. Free, no sign-up.",
+    images: ["/og.png"],
   },
   robots: {
     index: true,
